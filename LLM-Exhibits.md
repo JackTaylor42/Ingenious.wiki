@@ -1,6 +1,6 @@
 # LLM Exhibits
 
-The record of how the project's requirements were produced and criticized with large language models: an audit table, a one-page summary, and the full exhibits **E-A to E-G and G-A to G-E** in chronological order. Exhibits from the Story Map assignment are listed at the end.
+The three items from the Scoping exercise, in one file: (1) a one-page audit table, (2) a one-page summary of each of Exhibits E-A to E-G and G-A to G-E in chronological order, and (3) the full Exhibits E-A to E-G and G-A to G-E in chronological order.
 
 ## 1. Audit table: critiques, adjustments, outcomes
 
@@ -12,31 +12,289 @@ The record of how the project's requirements were produced and criticized with l
 | **E-D** Unit-testable features | No separate review. Inherits the E-C weaknesses above. | Earlier updated to match E-C changes (blocks, notifications, new checks). Used as the source of Rigorous Features. | 123 features, 19 exclusion checks. **Not independently reviewed.** |
 | **E-E** Top 3 Base Scopes (critiqued in G-D, 2 rounds) | R1: nodes bundle several jobs; missing Zoom permission, scheduler, change detection, attendance; counts too low; top three unstable. R2: Arc C inconsistent with its own note and fell out of the top three; T = 4 counts the stack; tie broken two inconsistent ways; bases overlap. | Added missing nodes; reworded arcs F and B; corrected Arc C; stated an evidence-order tie rule; named pivotal nodes; stated limits and node union. | Top 3: F, A, D (B the alternate). Provisional. Still Substantial after 2 rounds; third version not re-reviewed. |
 | **E-F, E-G** Stretch goals (critiqued in G-E, 2 rounds) | R1: "0 net-new" hides work; shared access, push and Zoom parts have no owner; B-A-G "lowest risk" unsupported. R2: unannounced ties; Arcs C and A lacked data sources; H on A needs a task store; one Zoom login serves three features. | Regenerated on corrected arcs; cautions and a single recommended path written in (Arc D, then F, then G); weakest pairing named. | Stretch goals G and D for F, H and G for A, F and G for D. Provisional; third versions not re-reviewed. |
-| **E-H, E-I** Scope summary and technical proposal (received from the project partner) | Not critiqued on their own; Goldfish 6 reviewed E-I with E-J, and Goldfish 7 reviewed the architecture page against both. | None. Values E-I left open are recorded as defaults DD-1 to DD-24 in the architecture page. | Source of truth for the Story Map and architecture page. |
-| **E-J** Gherkin acceptance criteria (Goldfish 6, one round; then amended) | 45 findings, 5 Critical: required leadership and membership operations could be skipped; weaker logging rule than E-I; no failure or concurrency scenarios; no limit on what the model may receive as evidence; no list, search or immediacy scenarios. Also vague terms and boundary gaps. | **E-J v2 Amendments** (E-J itself unchanged): observation points, defined terms, rewritten Critical scenarios, new features F74 to F92; 3 team decisions applied, 8 left open. | Critical, curable by amendment. Not re-reviewed by a fresh Goldfish; a consistency check against the architecture page fixed about ten gaps in the page and three in the amendments. |
-| **Architecture page** (Goldfish 7, three rounds) | R1 Critical (29 findings, 3 Critical): first draft used containers, an ORM and Celery against the course rules; permission and concurrency holes. R2 Substantial (20). R3 Substantial, no Critical (15): intent versus written parameters, a policy trap in one default, a broker setting capping a tuning value. | Stack replaced (bare-metal Ubuntu, plain SQL, asyncio workers); lock order, fenced writes, loadable evidence-time sentinel, a permission leak closed, many smaller fixes; every default listed as DD-n. | Skeletal tier ready; MVP ready after three named fixes, applied. No fourth round. |
-| **Architecture page** (Goldfish 8, three rounds; a senior engineer given only the page) | R1: 2 of 13 cards Blocked, about 120 gaps. R2: none Blocked, 5 Ready. R3: none Blocked, 7 Ready, 6 needing minor clarification. | Questions answered inside the document (columns, formats, SQL, error codes, start-up variables, diagram labels). | No card Blocked. DD-3, DD-22, DD-23 still need a team ruling. |
-| **Story Map** (Elephant) | No separate Goldfish review. | Sixteen cards; tier, sprint and member are Trello labels, criteria and steps are in the descriptions; amendment scenarios added. | 6 Skeletal Product, 7 MVP, 3 Stretch Goals. |
 
-**Process notes.** The E-A/E-B review loop was stopped after three rounds because critiques began to contradict each other and three form responses cannot settle the disagreements. The scoping reviews (G-D, G-E) stopped after two rounds each because of time. Goldfish 1 ran as separate new sessions; Goldfish 2 to 8 ran as isolated sub-agent sessions launched from the coordinating session, each given only the documents named for it. Where this table says "not reviewed again", the final version has not been checked by a fresh reviewer. The documents from the Story Map assignment (E-H to E-J, the E-J v2 Amendments, the Goldfish 6 to 8 reports and the review audit) are in the repository's [`docs/` folder](https://github.com/JackTaylor42/Ingenious/tree/main/docs); see the last section of this page.
+**Process notes.** The E-A/E-B review loop was stopped after three rounds because critiques began to contradict each other and three form responses cannot settle the disagreements. The scoping reviews (G-D, G-E) stopped after two rounds each because of time. Goldfish 1 ran as separate new sessions; Goldfish 2 to 5 ran as isolated sub-agent sessions launched from the coordinating Claude Code session, each given only the exhibits named for it. Every Goldfish and Elephant prompt included the "no code" instruction and a plain-English instruction. Where this table says "not reviewed again", the final version has not been checked by a fresh reviewer.
 
-## 2. One-page summary (Exhibits E-A to E-G and G-A to G-E, chronological)
+## 2. One-page summary of each exhibit (chronological)
 
-**Inputs.** Three short written questionnaire responses from student-organization members (not spoken interviews, all from one circle of acquaintances) and the project proposal deck. Every exhibit says how thin that evidence is.
+Each summary below fits on one page. Two supplementary summaries, for the Goldfish 2 review and the Phase 2 extraction, are included because they are steps of the same process that have no exhibit letter.
 
-**E-A and G-A (three rounds).** E-A ranks the stakeholders' pain points. Each is reported by one of three respondents, and "missed meeting and the week's task overview" and "a planned event cancelled" tie for first. A product-manager reviewer (Goldfish 1, a fresh session each round) kept finding Substantial problems: a merged top item, a misquoted cell, a scale that measured specificity rather than severity. The revisions began to contradict one another, so the loop stopped after three rounds and E-A shows alternatives instead of one order.
+### Summary: Exhibit E-A: Interview pain points, ranked
 
-**E-B and G-B (three rounds).** E-B orders the proposal's features by the pain points they address, with each link marked Direct or Partial. No interviewee asked for any feature. Meeting notices come first although they sit outside the value proposition, and summaries rest on one respondent. Still Substantial after three rounds; limits stated.
+Produced by the Elephant (original draft, then three revisions after Goldfish 1 critiques G-A). Inputs: the stakeholder questionnaire responses and the project proposal deck.
 
-**E-C, Goldfish 2 and G-C.** E-C is the team's settled design: organizations and roles, a Zoom-transcript pipeline, summaries and tasks, reminders, search. Goldfish 2 could say what E-C builds but not why (24 gaps). Goldfish 3 found most design effort going to access control nobody asked for. A new Section 3 (provenance, glossary, map to E-A and E-B, seven open questions) was added; no design decision was changed.
+**What it is.** A ranked list of the problems stakeholders described that relate to the app's value proposition (task and meeting tracking, structured summaries, a searchable memory bank). It rests on **three short written form responses**, not spoken interviews, and says so first: all three came from one circle of acquaintances, one respondent's answers are partly joking, and only one respondent is a general member.
 
-**E-D.** E-C restated as 123 unit-testable features and 19 exclusion checks. Not independently reviewed.
+**Final ranking (each 1 of 3 respondents).**
 
-**E-E and G-D (two rounds).** Nine Story Arcs were scored (weight divided by 1 plus the distance of its feature count from 4) to choose the Top 3 Base Scopes: F (meeting summary for any member), A (meeting notice before it starts) and D (meeting to task list), with B as alternate. An architect reviewer found bundled nodes and missing Zoom-permission and scheduler nodes. The exhibit was corrected twice and stays provisional.
+1.  **Missed meeting and the week's task overview** (`V2`), tied for first.
+2.  **A planned event cancelled** (`V3`), tied for first. Whether "the organization" was an outside group or the respondent's own club is ambiguous.
+3.  **Delegated work left undone** (`V4`), from the row-4 respondent only (0 of 2 without that row).
+4.  **Difficulty learning decision details** (`Q2`, `W2`), the only "ongoing difficulty" rather than a specific incident.
 
-**E-F, E-G and G-E (two rounds).** Stretch goals chosen by the same leverage measure. An engineering-manager reviewer showed that "0 new features" hid real work: shared access checks, notifications, one Zoom login serving three features. Cautions and a single recommended path (Arc D, then F, then G) were written in; provisional.
+**Other sections.** *Gaps with no reported harm* (not ranked): no summaries in one club, extra meetings for different schedules, decisions seldom revisited, and nobody reading minutes often. *Engagement and attendance* (a theme not counted, since the value proposition mostly does not address it): all three clubs described engagement efforts, two use points, two track attendance. *Counter-signals:* the only general member reports the pain while the two leaders say they know every decision, and one leader keeps decisions need-to-know on purpose. A slide-by-slide check shows several claims in the proposal deck's stakeholder slides are not supported by the responses.
 
-**Outcome.** The exhibits narrowed a broad product to a few defensible slices and recorded, round by round, where the reviewers disagreed with the author. The team then scoped the project as the Zoom-transcript pipeline with role-aware summaries, tasks and grounded answers (Exhibits E-H, E-I and E-J, audited in the last rows of the table above).
+**How fragile it is.** The exhibit states that the order depends on three responses, one joking row and the reading of a few ambiguous cells. A table shows the order without row 4 and the alternative counts if `V3` and `V4` were merged (2 of 3).
+
+**Use downstream.** E-A's ranking sets the weights of the Story Arcs in Phase 2.
+
+---
+
+### Summary: Exhibit E-B: Value-proposition features, prioritized
+
+Produced by the Elephant (original draft, then three revisions after Goldfish 1 critiques G-B). Inputs: E-A and proposal slides 6 to 11.
+
+**What it is.** The features from the proposal ordered by how they relate to E-A's ranked pain points. It is an analytical priority, **not a preference order stated by interviewees**: the questionnaire asked what clubs do today, so no feature was requested by an interviewee and no one mentioned AI.
+
+**Ordering rule.** A feature's position follows the highest-ranked pain point it directly addresses or partly mitigates. Every link is labeled **Direct** or **Partial**. Ties go to Direct links, then to the feature linked to more distinct respondents.
+
+**Final order.**
+
+1.  **Meeting notices with time and purpose**, delivered in the chat apps clubs use (Slack, GroupMe). The only Direct link (to `V2`), but *not in the value proposition*.
+2.  **Delegated-task list**: Partial links to `V2` and `V4`.
+3.  Tied: **meeting summaries**, **searchable decision and task history**, **shared schedule**, **task reminders**. All rest on respondent 2 alone, with Partial links.
+
+**What the rule finds.** No feature acts on the cancelled event (`V3`), and delegated work left undone (`V4`) has only one weak link. The proposal's own features address the top-ranked incidents weakly or not at all. Without row 4, the task list falls into the tie.
+
+**Other sections.** Practices clubs already use but the proposal does not offer (attendance tracking, points, incentives). Unranked: the availability heat map (its only support is a gap), Discord, Zoom, file organizing, file upload. A *How fragile this ranking is* section warns that a different reasonable reading of E-A changes the order.
+
+**Use downstream.** E-B's links decide which arcs inherit which weight in Phase 2.
+
+---
+
+### Summary: Exhibit G-A: Critiques of Exhibit E-A (three rounds)
+
+Produced by Goldfish 1: three brand-new sessions acting as a senior product manager, each checking E-A against the questionnaire and deck.
+
+**Round 1 (8 problems, Substantial).** The top pain point merged two different problems and counted the missed-meeting incident twice; "no summaries" described a situation, not a complaint; the cancellation was outside the value proposition; respondent 4's partly joking answers were not checked; engagement and attendance were missing; the weakest ranks padded the list; "importance" was undefined; the tiny sample was not stated. *Adjustment:* split the merged item, added a row-4 reliability note and counts with and without it, added an engagement theme and a sample warning.
+
+**Round 2 (12 problems, Substantial).** The key cell `V2` was misquoted and has two readings; `V3` was dropped by a test `V4` would also fail; "no harm" was applied unevenly; a better reason was needed for leaving out `L4`; ties ignored the without-row-4 count; slide-claim failures were not listed. *Adjustment:* quoted `V2` exactly, merged `V3` and `V4`, created a "gaps with no reported harm" list, listed failing slide claims.
+
+**Round 3 (11 problems, Substantial).** The reviewer partly *reversed* round 2: the merge pulled an out-of-scope incident to first place; the importance scale measures how specific an answer is, not how bad it was; the order without row 4 was not shown; the leader-versus-member counter-signal was buried; a third reading of `V2`; smaller wording and slide-check points. *Adjustment (final pass):* undid the merge, renamed the scale, added the without-row-4 order, the counter-signals section and a "how fragile this ranking is" section, and fixed the small items.
+
+**Final outcome.** Critiques stayed Substantial after three rounds and began to contradict each other, because three form responses cannot settle the disagreements. The loop was stopped and the exhibit now shows its alternatives instead of one order.
+
+---
+
+### Summary: Exhibit G-B: Critiques of Exhibit E-B (three rounds)
+
+Produced by Goldfish 1: three brand-new sessions acting as a senior product manager, each checking E-B against E-A, the questionnaire, and the deck.
+
+**Round 1 (8 problems, Substantial).** The top feature rested on an inflated count; the headline summary feature had the weakest evidence; the order broke its own rule (notifications ranked too low); needs asked for and the author's inferences were not separated; one row used evidence that cut the other way; a channel-integration row had no pain point; low use was treated as unmet demand; points and attendance sat in a footnote. *Adjustment:* restated counts, added a "Requested by an interviewee?" column (No for every row), moved notices up, rewrote the ordering rule.
+
+**Round 2 (9 problems, Substantial).** The rule was misapplied (a task list that "does not act on the cause" ranked above a schedule); weak links beat direct ones; chat delivery was left unranked though the evidence pointed to it; the top row bundled a promised feature with an inferred one; the notes on delegated work were too generous. *Adjustment:* re-derived the order, split task reminders from meeting notices, ranked chat delivery with notices.
+
+**Round 3 (11 problems, Substantial).** The reviewer reversed parts of round 2: ranking by pain-point position put weak links above direct ones; the rule was loosened so that rank 1 would get a feature; reminders' link to `V4` was unsupported; chat delivery is a channel for notices, not a feature; the effect of row 4 was only described in words; ties counted one person twice. *Adjustment (final pass):* dropped reminders' link to `V4`, folded chat delivery into meeting notices, broke ties by distinct respondents, added the order without row 4, and stated the finding that the proposal's features address the top incidents only weakly.
+
+**Final outcome.** Still Substantial after three rounds, with later rounds partly contradicting earlier ones. The loop was stopped and the exhibit states how fragile its order is.
+
+---
+
+### Summary: Exhibit E-C: Agreed feature designs and ruled-out options
+
+Produced by the Elephant in a long design discussion with the team's design lead; reviewed by Goldfish 2 and Goldfish 3 (G-C). Section 3 was added after review.
+
+**What it is.** The team's settled design for a student-organization mobile app with a backend AI agent, plus a list of options explicitly ruled out. "Agreed" means agreed by the project team; nothing here has been tested with stakeholders.
+
+**Main parts of the design.**
+
+- **Organizations and access:** any user creates an organization and becomes its leader; executives, department leaders and members; access by department and individual grants, blocks (scoped to the organization that issues them), mandatory visibility for executives and department leaders, and private saved groups.
+- **Meetings:** create or register Zoom meetings, optional departments and people, sharing across organizations, cancellation and agent actions with human approval.
+- **Content pipeline:** Zoom notifies the backend when a transcript is ready; duplicates are ignored; failures become "source error" records; members can upload minutes or transcripts. The language model turns content into task-based summaries and creates or updates tasks automatically; uncertain assignments stay unresolved.
+- **Tasks:** versioned history with manual undo, newer evidence applied automatically, assignees notified of reversals, daily reminders from seven days before a due date, meeting-change notices and a weekly digest.
+- **Search and agent:** access filtering first, then meaning, keyword and metadata ranking; a streamed chat agent. Google Calendar availability heat map for leaders.
+
+**Ruled out:** other meeting platforms and chat integrations (GroupMe, Discord), guessing an organization from a Zoom account, treating a meeting link as permission, replacing uploads with later automatic transcripts, agenda drafting, organization-wide blocks, and several earlier access schemes.
+
+**Added after review (Section 3).** Provenance, a glossary, a map to E-A and E-B, the three functionality levels, the reviewers' main findings, and seven open questions for the team. **No design decision was changed.**
+
+---
+
+### Summary: Goldfish 2 review: Can E-C be explained from E-A, E-B and E-C alone?
+
+Supplementary summary (a review step in the assignment that has no exhibit letter). Produced by Goldfish 2, a brand-new session acting as a staff software engineer, given only E-A, E-B and E-C.
+
+**What the Goldfish said E-C is.** A mobile app for student organizations that schedules meetings, tracks tasks, turns meeting content into structured summaries, and keeps a searchable memory bank. All AI work runs on a server; the phone takes questions and shows answers. Members register Zoom meetings or upload minutes; the server turns the content into task-based summaries, creates and updates tasks (versioned, with manual undo), sends reminders and notices, and shows a Google Calendar availability heat map to leaders. Most of the document is detailed rules for who can see what. The Goldfish also described what E-C deliberately leaves out (GroupMe and Discord, guessing a club from a Zoom account, treating a link as permission).
+
+**Result: "Mostly" for what, "No" for why.** It could explain what E-C builds but not why, because E-C never connected to E-A or E-B. It listed **24 gaps**, rated Substantial overall:
+
+- No mapping from E-C features to pain points or to E-B's features; the biggest parts (Zoom, cross-club sharing, the detailed access system) had no support in the documents.
+- E-C excluded chat-app delivery that E-B's top feature needs, and never said whether in-app push was the only channel or whether notices include the meeting's purpose.
+- Undefined terms: skeletal product, MVP, memory bank, source error, mandatory visibility, BM25, pgvector, meeting-instance UUID, "clear" versus "uncertain" assignment.
+- Unexplained origin of the 50/25/25 targets; unclear who "agreed" the decisions; unstated primary user.
+- Missing items: platform, privacy and consent for recording, language-model failure handling, how availability turns into a scheduled meeting, how and whom the agent asks for clarification.
+
+**Adjustment made.** A new Section 3 was added to E-C: provenance ("agreed" means the project team; untested with stakeholders), the origin of the 50/25/25 targets (course requirements), a glossary, the two release stages, a table mapping each E-C area to E-A and E-B (including "no interview support"), the functionality levels, and open questions for the team. Design decisions were not changed.
+
+**Outcome.** The "explain E-C" test is now satisfiable for the what and, with the mapping, the why. The reviewer's gaps that needed team decisions (primary user, platform, consent) remain listed as open questions.
+
+---
+
+### Summary: Exhibit G-C: Critique of Exhibit E-C
+
+Produced by Goldfish 3 (a fresh session acting as a senior product manager, given E-A, E-B and E-C). Goldfish 2, a staff engineer asked to explain E-C from the documents alone, found that it could say *what* E-C builds but not *why*, and listed 24 gaps.
+
+**Goldfish 2 result.** E-C never cited E-A or E-B, used undefined terms (skeletal product, MVP, memory bank), and left the stages and the origin of the 50/25/25 targets unexplained. *Adjustment:* a new Section 3 in E-C supplies provenance, a glossary, a mapping to E-A and E-B, and the functionality levels.
+
+**Goldfish 3 critique (15 problems; 11 Substantial).**
+
+- Most design effort goes to access control and cross-organization sharing that no respondent asked for.
+- The top-ranked pain points are barely addressed, and the one Direct feature (meeting notices with time and purpose, delivered in chat apps) is not met; in-app push only, GroupMe and Discord excluded.
+- The design depends on Zoom transcripts although no respondent mentioned Zoom, and on clubs producing minutes that the evidence says they may not have.
+- The main user (leaders or general members) is undecided; the only member reporting pain gets the least access.
+- The scope is too large for a small team in one semester; a thin first slice is suggested. Search is over-engineered for a club's small data.
+- Several access rules conflict or could leak restricted content; automatic reversal of a human's edit could hurt trust; the success criteria are not measurable.
+- Minor: functionality levels unmapped (fixed), approval flow, reminder overload, leader turnover, data retention.
+
+**What is solid.** Honest handling of failures and uncertainty, access filtering before search, the duplicate-transcript rule, rejecting "link equals permission", and the central AI idea (extract tasks and people, answer questions about them).
+
+**Outcome.** Verdict Substantial. The critique was recorded and became the open questions in E-C Section 3.6; design decisions are the team's and were not changed. The scoping step (E-E to E-G) chooses a small slice, which responds to the scope and evidence concerns.
+
+---
+
+### Summary: Exhibit E-D: Unit-testable feature list
+
+Produced by the Elephant from E-C. Not independently reviewed by a separate Goldfish; updated when E-C's rules changed.
+
+**What it is.** E-C translated into **123 features and 19 exclusion checks**. Each row has an ID, a plain feature name, a pass condition that a unit test could check, and its prerequisite features. No code is included.
+
+**The 13 groups.** Mobile interface and backend agent (6); accounts, organizations and roles (13); content grants, visibility and blocks (25); private groups (6); meeting calendar and Zoom operations (12); shared meetings and tasks (6); Zoom authorization, ingestion and duplicates (7); source errors and uploads (10); summaries, task extraction and revisions (16); reminders, notifications and the weekly digest (5); search, indexing and agent context (10); Google Calendar availability and heat map (7); and 19 negative checks, one per ruled-out option in E-C.
+
+**How tests are meant to work.** Tests use isolated records, a controlled clock, and stand-ins for the language model, embeddings, Zoom, Google Calendar, notifications and streaming. They check processing of defined inputs and outputs, matching, prompt context and permissions. They do not prove that a live model is accurate or that stakeholders are better served; that needs separate validation.
+
+**Coverage table.** A final table maps each MVP success criterion from E-C to the feature IDs that deliver it.
+
+**Changes after E-C was refined.** Added: blocks scoped to the issuing organization and the effect on shared tasks, assignment-removal notices, who resolves unclear assignments, the rule for newer evidence reversing a manual edit, meeting-change and weekly-digest notifications, and four new exclusion checks.
+
+**Limit.** The list follows E-C, so it inherits E-C's weaknesses (access control and Zoom dominate; little interview support). It is the source of the Rigorous Features used in the scoping step.
+
+---
+
+### Summary: Phase 2 extraction: Story Arcs, weights and Rigorous Features
+
+Supplementary summary (the data-extraction step that feeds E-E). Produced by an Elephant-role "deterministic data parser" sub-agent given E-A to E-D and the assignment's definitions, then the scoping script.
+
+**Method.** The parser grouped E-A's pain points and E-B's features into nine Story Arcs (start-to-finish user journeys), assigned each a weight from E-A's rank (tied pain points share a weight; arcs resting only on gaps are lower), and listed the smallest set of Rigorous Features each needs. It was told to output only a dictionary. The script (T = 4) scored the arcs.
+
+| Arc | Weight | Features (final) |
+|----|----|----|
+| A: Meeting Notice Before It Starts | 100 | push, access filtering, scheduler |
+| B: Cancelled Event Alert | 100 | Zoom OAuth, push, access filtering |
+| C: Delegated Work Follow-Through | 70 | Zoom signal, Zoom OAuth, LLM extraction, access, push, scheduler |
+| D: Meeting To Task List | 100 | Zoom signal, Zoom OAuth, LLM extraction, task versioning, access |
+| E: Decision Detail Lookup | 50 | hybrid search, access, streaming agent |
+| F: Meeting Summary For Any Member | 100 | Zoom signal, Zoom OAuth, LLM extraction, access |
+| G: Shared Meeting Schedule | 100 | Zoom OAuth, access |
+| H: Task Due-Date Reminders | 100 | scheduler, push |
+| I: Availability Heat Map Scheduling | 75 | Google Calendar sync, scheduler, access |
+
+**Three runs of the script.**
+
+1.  *First run (parser's raw output):* Top 3 were D (100), B (50), F (50); Arc A, C and others had missing nodes.
+2.  *After the first architect review:* added Zoom OAuth to D and F, a scheduler to A and C; Top 3 became F (100), C (70), A (50).
+3.  *After the second review:* Arc C corrected (Zoom nodes and access filtering added, task history removed), which dropped it to 23.3; ties broken by a stated evidence order. Top 3: **F (100), A (50), D (50)**, with B the alternate.
+
+**What this step shows.** The weights are flat (six of nine arcs are 100, because E-A ties the top two pain points and most E-B features link only to the missed meeting), so scores mostly measure how close an arc's feature count is to the target of 4. The selection changed twice under small corrections, so it is provisional.
+
+**Process disclosures.** The parser's output was copied unchanged into the script for the first run, with a typo in the assignment's script fixed (a newline printed as the letter n). Later versions were edited by the coordinating session after reviewer findings; every version is kept in the project archive.
+
+---
+
+### Summary: Exhibit E-E: Top 3 Base Scopes
+
+Produced by an Elephant-role extraction (Story Arcs and Rigorous Features from E-A to E-D), then the scoping script, then three versions after architect reviews (G-D). The full exhibit is in section 3 below.
+
+**What it is.** Nine Story Arcs (start-to-finish user journeys), each weighted by the E-A pain point it serves and each listing the smallest set of Rigorous Features it needs (outside services, saved state, database joins; not screens or plain create/read/update/delete). The script scores each arc as weight ÷ (1 + \|features − T\|) with **T = 4**, because the stack combines a mobile client, a backend agent, a database, and several outside services.
+
+**The Top 3 Base Scopes.**
+
+1.  **Arc F: Meeting Summary For Any Member**, score 100.0 (4 nodes): Zoom connection, Zoom transcript signal, language-model extraction, access filtering. Pivotal node: the language-model step.
+2.  **Arc A: Meeting Notice Before It Starts**, score 50.0 (3 nodes): push notifications, scheduled jobs, access filtering. Matches E-B's top feature, the only Direct link to the missed meeting. Pivotal node: the scheduled job.
+3.  **Arc D: Meeting To Task List**, score 50.0 (5 nodes): F's nodes plus task history and undo. Pivotal node: the language-model step.
+
+Arcs A, D and B tie at 50.0. A stated tie rule (arcs listed by strength of evidence) puts B as the **alternate**; E-B finds no feature that acts on B's pain point.
+
+**How it changed.** The architect reviews (Goldfish 4, two rounds) found missing nodes: Zoom's permission to fetch transcripts (added to D and F), scheduled jobs (added to A and C), and Zoom plus access filtering for Arc C, which then fell out of the top three. The first tie-break was arbitrary input order; it is now a stated rule.
+
+**Honest limits.** Six of nine weights are 100, so scores mostly measure closeness to T, not strength of evidence. Counts are minimums (reviewers estimated 1.5 to 2 times). The three bases are not independent: F sits inside D, and with A the union is 7 of the 10 nodes. The selection changed twice under small corrections, so it is provisional. Evidence is thin and Zoom was never mentioned by a respondent.
+
+---
+
+### Summary: Exhibit G-D: Critique of Exhibit E-E
+
+Produced by Goldfish 4: two brand-new sessions acting as a senior systems architect, each given only E-E (an earlier and a later version).
+
+**Round 1 (6 Substantial problems).** The nodes were mostly genuine, but several bundle more than one job (Zoom ingestion, extraction, access filtering, push). Missing: Zoom permission to fetch transcripts (Arcs D and F), scheduled jobs (Arcs A and C), change detection (B), attendance and a decision-summary step (F), background processing, human review of extracted tasks, consent. Realistic counts were roughly double the listed ones; the scoring rewards landing on exactly 4; the top three would change with small fixes; Arc F "adds nothing once Arc D is built" was not true; no pivotal node was named per arc.
+
+*Adjustment:* added `zoom_oauth` to D and F and `scheduler_cron` to A and C, reworded F and B so they need no attendance or change-detection node, named supporting steps as limits instead of counting them, corrected the weight-100 count, re-ran the script.
+
+**Round 2 (5 Substantial problems).** Pivotal nodes named: F and D, the language-model step; A, the scheduled job. Arc C was inconsistent with E-E's own note that it rests on Zoom transcripts and lacked access filtering; correcting it drops C below the 50.0 tie. T = 4 counts stack components, not rigorous features per journey. The three-way tie was resolved two inconsistent ways (input order, then prose). The Top 3 is not three independent scopes. Weights carry almost no information.
+
+*Adjustment:* corrected Arc C (it fell to 23.3), replaced the arbitrary tie-break with a stated evidence-order rule, named pivotal nodes, stated that the bases overlap and the union is 7 nodes, renamed Arc F. Top 3 became F, A, D with B the alternate.
+
+**Final outcome.** Still Substantial after two rounds. The corrected third version was **not reviewed again**; E-E states that its selection is provisional.
+
+---
+
+### Summary: Exhibit E-F: Stretch Goal 1 for each Base Scope
+
+Produced by the scoping script (greedy expansion), reviewed in G-E. The full exhibit is in section 3 below.
+
+**What it is.** For each base scope, the other arc with the best leverage, meaning its weight divided by the number of *new* rigorous features it would add. The other two bases are in the candidate pool.
+
+| Base | Stretch Goal 1 | New features |
+|----|----|----|
+| Arc F: Meeting Summary For Any Member | Arc G: Shared Meeting Schedule | 0 |
+| Arc A: Meeting Notice Before It Starts | Arc H: Task Due-Date Reminders | 0 |
+| Arc D: Meeting To Task List | Arc F: Meeting Summary For Any Member | 0 |
+
+**Cautions recorded in the exhibit.**
+
+- "0 new features" is not "no new work." Arc G needs one stored meeting status and will not see changes made inside Zoom; it should cover only meetings created or registered in the app. Arc F on Arc D adds a second output per transcript and a new access question.
+- **Arc H on Arc A is the weakest pairing.** Arc A has no task records or owners, so reminders need task entry screens built by hand. A safer first stretch goal for A is Arc G, or build H after Arc D.
+- **Arc D then F is the cleanest path:** one source of meeting data, one extraction step, no notification traffic.
+- Pick one base, not three; the bases overlap on access filtering, push, scheduled jobs and the Zoom connection.
+
+**Status.** This is the third version, produced after two review rounds. It was not reviewed again.
+
+---
+
+### Summary: Exhibit E-G: Stretch Goal 2 for each Base Scope
+
+Produced by the scoping script (second greedy step), reviewed in G-E. The full exhibit is in section 3 below.
+
+**What it is.** After Stretch Goal 1 is added to the base, the best remaining arc by the same leverage measure, counting only features not already present.
+
+| Base  | SG1   | Stretch Goal 2                 | New features        |
+|-------|-------|--------------------------------|---------------------|
+| Arc F | Arc G | Arc D: Meeting To Task List    | 1 (task history)    |
+| Arc A | Arc H | Arc G: Shared Meeting Schedule | 1 (Zoom connection) |
+| Arc D | Arc F | Arc G: Shared Meeting Schedule | 0                   |
+
+**Combined builds.** Arc F + G + D: 5 rigorous features. Arc A + H + G: 4. Arc D + F + G: 5, the same five as Arc D alone. Arc F + G + D and Arc D + F + G are nearly the same build reached in a different order.
+
+**Cautions recorded in the exhibit.**
+
+- **Shared pieces need one owner:** one access check every feature calls; one notification step that decides who is told and re-checks access and meeting status at the moment of sending; one rule that ignores repeated Zoom signals so repeated transcripts never duplicate tasks or overwrite a person's edits.
+- **One Zoom connection serves summaries, the schedule and any cancellation.** An expired login or an absent host stops all three; show a "connection broken" state. Cancelling needs broader Zoom permission than reading a transcript.
+- Arc A + H + G is the only path with no language-model content, so it is the weakest on the course's novel-functionality requirement, though the smallest.
+- Ranking is by cheapness, not user value. If only one path is built: Arc D, then F, then G.
+
+**Status.** Third version after two review rounds; not reviewed again.
+
+---
+
+### Summary: Exhibit G-E: Critique of Exhibits E-F and E-G
+
+Produced by Goldfish 5: two brand-new sessions acting as a lead engineering manager, given E-E, E-F and E-G (earlier and later versions).
+
+**Round 1 (7 Substantial risks).** Treating "no new feature name" as "no new risk" is wrong: every arc shares access filtering, push, the Zoom connection and the transcript pipeline. Findings: duplicate handling must cover every Zoom signal; access filtering has several readers with different questions and must be re-checked at send time; notices can leak or go stale; "0 or 1 net-new feature" hides real parts (A's start-time source and timed job, B's change signal, G's stored status, F's attendance); meeting data has no single owner; task history and summaries can disagree; one Zoom login serves two jobs. The "lowest risk" label on the B-A-G path was unsupported. *Adjustment:* regenerated E-E, E-F and E-G after the architect review and added the cautions and a single recommended path.
+
+**Round 2 (7 Substantial risks).** Three of six picks were unannounced ties; Arc C and Arc A lacked data sources. Per base: F then G Medium, then B High (first push sender, broader Zoom permission, status conflict with G); C then H Low, then A High (no access filtering in the base); A then H Medium (no task records), then B Medium. Risks: the access rule is not defined once; one Zoom connection serves three features; meeting status has two writers and a missing source; notices share one sender; re-reading a transcript can duplicate or overwrite tasks; greedy tie-breaking hides safer picks (D for F's second step, G for A's second step). Recommended: write the access rules and one check first, build one notification step with duplicate protection, request all Zoom permissions at once; safest single path F then D.
+
+*Adjustment:* re-ran the script with corrected arcs and a stated tie rule, which changed the bases to F, A and D; wrote the shared-piece cautions into E-F and E-G; named H on A as the weakest pairing and D then F as the cleanest path.
+
+**Final outcome.** Still Substantial after two rounds. The corrected third versions were **not reviewed again**; the exhibits mark their picks as provisional.
 
 ## 3. Full exhibits (chronological)
 
@@ -1104,25 +1362,3 @@ The script repeats the greedy step after Stretch Goal 1 has been added to the ba
 **Adjustment made (third versions of E-F and E-G).** After the arcs were corrected and the tie rule stated, the script was re-run: bases F, A and D; stretch goals G and D for F, H and G for A, F and G for D. E-F and E-G state the hidden work, name Arc H on Arc A as the weakest pairing, name D then F as the cleanest path, and note the shared Zoom connection, status, notification and duplicate-handling risks. **The third versions were not reviewed again;** the loop stopped there.
 
 ---
-
----
-
-## 4. Exhibits from the Story Map assignment
-
-These are long and are kept in the repository, not repeated here.
-
-| Exhibit | What it is |
-| --- | --- |
-| [E-H](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-H.md) | Milestone summary (scope) — received |
-| [E-I](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-I.md) | Technical proposal — received |
-| [E-J](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-J.md) | Gherkin acceptance criteria (73 features, 147 scenarios) — received |
-| [Goldfish 6](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%206%20-%20Round%201.md) | Senior-QA-lead critique of E-J and E-I |
-| [E-J v2 Amendments](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-J%20Amendments.md) | The updated acceptance criteria (amendments to E-J; features F74 to F92) |
-| [Goldfish 7, round 1](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%207%20-%20Round%201.md) | Expert technical review of the architecture page |
-| [Goldfish 7, round 2](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%207%20-%20Round%202.md) | Fresh review of the revised page |
-| [Goldfish 7, round 3](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%207%20-%20Round%203.md) | Fresh review of the twice-revised page |
-| [Goldfish 8, round 1](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%208%20-%20Round%201.md) | Senior-engineer implementation-readiness review |
-| [Goldfish 8, round 2](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%208%20-%20Round%202.md) | Fresh readiness review |
-| [Goldfish 8, round 3](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Goldfish%208%20-%20Round%203.md) | Fresh readiness review |
-| [Review audit](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Review%20Audit.md) | How every critique was answered, round by round, and the consistency check against the amendments |
-| [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md) | The sixteen feature cards (the image is the cover of the top Trello card) |

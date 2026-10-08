@@ -8,15 +8,15 @@ This page says how to build and run the project and lists its **direct** depende
 
 | Need | Version | Why |
 | --- | --- | --- |
-| Operating system | **Ubuntu 24.04 LTS** for deployment. Local development may use macOS or Linux. | The back end deploys to bare metal with `systemd`. **No Docker or other containers anywhere.** |
-| Python | 3.12 or newer | Language for the API and the workers. |
-| `uv` (or `python -m venv`) | current | Creates the virtual environment and installs dependencies. |
-| PostgreSQL | 16 or newer, with the extensions `vector` (pgvector), `pg_trgm`, `citext`, `pgcrypto` | The only database. Ubuntu packages: `postgresql-16`, `postgresql-16-pgvector`. |
-| RabbitMQ | 3.12 or newer | The job queues. Ubuntu package: `rabbitmq-server`. |
-| A public HTTPS address for the webhook | any (for example `caddy` in production, an HTTPS tunnel in development) | Zoom must reach `POST /v1/zoom/webhook` and requires an answer within 3 seconds. |
+| Operating system | [**Ubuntu 24.04 LTS**](https://ubuntu.com/server) for deployment. Local development may use macOS or Linux. | The back end deploys to bare metal with `systemd`. **No Docker or other containers anywhere.** |
+| [Python](https://www.python.org/) | 3.12 or newer | Language for the API and the workers. |
+| [`uv`](https://docs.astral.sh/uv/) (or `python -m venv`) | current | Creates the virtual environment and installs dependencies. |
+| [PostgreSQL](https://www.postgresql.org/) | 16 or newer, with the extensions [`vector` (pgvector)](https://github.com/pgvector/pgvector), [`pg_trgm`](https://www.postgresql.org/docs/current/pgtrgm.html), [`citext`](https://www.postgresql.org/docs/current/citext.html), [`pgcrypto`](https://www.postgresql.org/docs/current/pgcrypto.html) | The only database. Ubuntu packages: `postgresql-16`, `postgresql-16-pgvector`. |
+| [RabbitMQ](https://www.rabbitmq.com/) | 3.12 or newer | The job queues. Ubuntu package: `rabbitmq-server`. |
+| A public HTTPS address for the webhook | any (for example [Caddy](https://caddyserver.com/) in production, an HTTPS tunnel in development) | Zoom must reach `POST /v1/zoom/webhook` and requires an answer within 3 seconds. |
 | A Zoom **host** account | cloud recording and **audio transcript** enabled | The data source. Without them Zoom sends no transcript. |
-| A Zoom Marketplace **user-managed OAuth app** | — | Provides the client ID, secret, webhook secret token and the `recording.transcript_completed` event subscription. |
-| An LLM endpoint and an embedding endpoint | an OpenAI-style HTTPS JSON API that supports a JSON-schema response format | Summaries, task extraction, matching and answers. The provider and model are configuration, not code. |
+| A Zoom Marketplace **user-managed OAuth app** ([OAuth docs](https://developers.zoom.us/docs/integrations/oauth/)) | — | Provides the client ID, secret, webhook secret token and the `recording.transcript_completed` event subscription. |
+| An LLM endpoint and an embedding endpoint | an OpenAI-style HTTPS JSON API ([chat](https://platform.openai.com/docs/api-reference/chat) and [embeddings](https://platform.openai.com/docs/api-reference/embeddings) shapes, used as a reference for the format, not as a choice of provider) that supports a JSON-schema response format | Summaries, task extraction, matching and answers. The provider and model are configuration, not code. |
 
 ## 2. Build and run (local development)
 
@@ -60,41 +60,41 @@ Commands apply once the card that delivers them has shipped.
 
 | Library | Used for |
 | --- | --- |
-| `fastapi`, `uvicorn` | The HTTP API (`async def` endpoints) and its server |
-| `psycopg` 3 (async), `psycopg_pool` | PostgreSQL access with plain parameterized SQL (no ORM) |
-| `pgvector` (Python package) | Reading and writing vector columns |
-| `aio-pika` | RabbitMQ consumers and the outbox publisher (plain asyncio, no task framework) |
-| `httpx` | Calls to Zoom and to the LLM and embedding endpoints |
-| `pydantic-settings` | Reading configuration from the environment |
-| `email-validator` | Validating sign-up emails |
-| `jsonschema` | Validating LLM output against its full schema |
-| `cryptography` (Fernet) | Encrypting Zoom tokens at rest |
-| `argon2-cffi` | Password hashing |
-| `PyJWT` | Access tokens |
+| [`fastapi`](https://fastapi.tiangolo.com/), [`uvicorn`](https://uvicorn.dev/) | The HTTP API (`async def` endpoints) and its server |
+| [`psycopg` 3](https://www.psycopg.org/psycopg3/docs/) (async), [`psycopg_pool`](https://www.psycopg.org/psycopg3/docs/advanced/pool.html) | PostgreSQL access with plain parameterized SQL (no ORM) |
+| [`pgvector`](https://github.com/pgvector/pgvector-python) (Python package) | Reading and writing vector columns |
+| [`aio-pika`](https://aio-pika.readthedocs.io/) | RabbitMQ consumers and the outbox publisher (plain asyncio, no task framework) |
+| [`httpx`](https://www.python-httpx.org/) | Calls to Zoom and to the LLM and embedding endpoints |
+| [`pydantic-settings`](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) | Reading configuration from the environment |
+| [`email-validator`](https://github.com/JoshData/python-email-validator) | Validating sign-up emails |
+| [`jsonschema`](https://python-jsonschema.readthedocs.io/) | Validating LLM output against its full schema |
+| [`cryptography`](https://cryptography.io/) (Fernet) | Encrypting Zoom tokens at rest |
+| [`argon2-cffi`](https://argon2-cffi.readthedocs.io/) | Password hashing |
+| [`PyJWT`](https://pyjwt.readthedocs.io/) | Access tokens |
 
 ### Development and test tools
 
-`pytest`, `pytest-asyncio`, `respx` (HTTP fakes), `hypothesis` (property tests), `ruff` (lint and format), `mypy --strict`.
+[`pytest`](https://docs.pytest.org/), [`pytest-asyncio`](https://pytest-asyncio.readthedocs.io/), [`respx`](https://lundberg.github.io/respx/) (HTTP fakes), [`hypothesis`](https://hypothesis.readthedocs.io/) (property tests), [`ruff`](https://docs.astral.sh/ruff/) (lint and format), [`mypy --strict`](https://mypy.readthedocs.io/).
 
 ### Services
 
 | Service | Role |
 | --- | --- |
-| PostgreSQL 16 with `vector`, `pg_trgm`, `citext`, `pgcrypto` | Records, job state, embeddings, exact vector search |
-| RabbitMQ 3.12+ | Durable job queues and delay queues for retries |
-| A TLS reverse proxy (for example Caddy) | HTTPS in production |
+| [PostgreSQL](https://www.postgresql.org/) 16 with [`vector`](https://github.com/pgvector/pgvector), [`pg_trgm`](https://www.postgresql.org/docs/current/pgtrgm.html), [`citext`](https://www.postgresql.org/docs/current/citext.html), [`pgcrypto`](https://www.postgresql.org/docs/current/pgcrypto.html) | Records, job state, embeddings, exact vector search |
+| [RabbitMQ](https://www.rabbitmq.com/) 3.12+ | Durable job queues and delay queues for retries |
+| A TLS reverse proxy (for example [Caddy](https://caddyserver.com/)) | HTTPS in production |
 
 ### External APIs and SDKs
 
 | API | Used for |
 | --- | --- |
-| **Zoom** OAuth, REST and webhook APIs (`recording.transcript_completed`, `app_deauthorized`) | Authorizing a host, verifying a meeting, receiving the transcript-ready notice, downloading the transcript. No Zoom SDK is used. |
-| An **LLM chat API** (OpenAI-style shape; provider not yet chosen) | Summaries, task facts, task matching, task updates, grounded answers |
-| An **embedding API** (same shape; provider not yet chosen) | Vectors for task chunks and questions |
+| **Zoom** [OAuth](https://developers.zoom.us/docs/integrations/oauth/), [REST](https://developers.zoom.us/docs/api/) and [webhook](https://developers.zoom.us/docs/api/meetings/events/) APIs (`recording.transcript_completed`, `app_deauthorized`) | Authorizing a host, verifying a meeting, receiving the transcript-ready notice, downloading the transcript. No Zoom SDK is used. |
+| An **LLM chat API** ([OpenAI-style shape](https://platform.openai.com/docs/api-reference/chat); provider not yet chosen) | Summaries, task facts, task matching, task updates, grounded answers |
+| An **embedding API** ([same shape](https://platform.openai.com/docs/api-reference/embeddings); provider not yet chosen) | Vectors for task chunks and questions |
 
 ### Front end
 
-None in this delivery. A mobile client (React Native with Expo) is a draft recommendation only and is not built.
+**None in this delivery**: the project has no user interface, so there are no front-end libraries to install. A mobile client built with [React Native](https://reactnative.dev/) and [Expo](https://expo.dev/) is a draft recommendation for a later assignment and is not built or depended on yet.
 
 ## 4. Configuration you must supply
 

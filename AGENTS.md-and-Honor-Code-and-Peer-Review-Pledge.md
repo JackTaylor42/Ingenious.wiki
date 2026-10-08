@@ -2,7 +2,7 @@
 
 ## AGENTS.md
 
-The rules every coding agent (and every contributor) follows in this repository. It is the course template plus a project section, and it is also kept at the root of the repository as `AGENTS.md`. It states the two required stipulations: **use the latest language features and toolchains** ("Cutting-Edge Platforms", "Universal Language Compliance" and "Modern-only patterns"), and **do not over-engineer** ("Craftsman's Creed" and "Do not over-engineer").
+The rules every coding agent (and every contributor) follows in this repository. It is the course template plus a project section, and it is also kept at the root of the repository as `AGENTS.md`. Its "Course stipulations" section holds the two required stipulations: **follow the latest language features and libraries**, and **do not over-engineer beyond a proof of concept**.
 
 ````markdown
 ## Execution & Scope
@@ -24,6 +24,10 @@ The rules every coding agent (and every contributor) follows in this repository.
 ## Style & Documentation
 * **Semantic Variables:** Name elements by functional, system-level purpose—-never implementation details. Per Swift naming scheme, names should read as nouns, not meaningless tags. Match existing style, even if you'd do it differently.
 * **Strategic Comments:** Document exclusively *why* an algorithm exists. Never comment on *what* syntax does. Don't remove existing comments, leave them dangling if matching code removed.
+
+## Course stipulations (required for every team)
+* **Latest language features and libraries:** Follow the latest Compose, Go, Kotlin, Python, Rust, Swift, SwiftUI and TypeScript language features and their respective latest libraries and SDKs, to prevent outdated, inefficient or mixed-language code with legacy patterns. For this repository that means current Python 3.12+ idioms (see "Modern-only patterns" below).
+* **Proof of concept, not enterprise:** Do not over-engineer to industry-standard concurrency, scalability or security requirements, nor to enterprise-level robustness, beyond the level implemented in the course tutorials and required by the specs. The deliverable is a proof of concept: bypass offline sync, battery optimization, network-latency handling and complex authorization flows unless a spec requires them. (The two-role, two-visibility rules in the architecture page are a specified requirement, not an optional extra.)
 
 ## Project: Meeting-to-Task Assistant (backend)
 * **What this repository is:** the backend only. A Zoom "transcript completed" webhook triggers a transcript download; an LLM turns the transcript into a meeting summary and one-task-per-chunk task evidence; results are stored under two roles (executive, ordinary) and two visibilities (executive-only, everyone-in-the-organization); later cards add task matching, dated task versions, embeddings, permission-filtered exact vector search and grounded answers. **There is no UI/UX in scope** — build no screens, navigation, or streaming interface.
