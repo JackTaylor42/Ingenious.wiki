@@ -4,8 +4,8 @@
 
 | Member | GitHub | Trello | Contribution |
 | --- | --- | --- | --- |
-| [Full name — to fill in] | [JackTaylor42](https://github.com/JackTaylor42) | taylojt | *To be described at the end of the term.* |
-| [Full name — to fill in] | [benyirao](https://github.com/benyirao) | benyirao | *To be described at the end of the term.* |
+| Christopher Taylor | [JackTaylor42](https://github.com/JackTaylor42) | taylojt | *To be described at the end of the term.* |
+| Ben Rao | [benyirao](https://github.com/benyirao) | benyirao | *To be described at the end of the term.* |
 
 ## How work is assigned
 

@@ -42,7 +42,8 @@ The rules every coding agent (and every contributor) follows in this repository.
 
 ## Honor Code and Peer-Review Pledge
 
-We, the undersigned, [ HAVE / HAVE NOT ] received aid from one or more LLMs or automated coding assistants on this submitted work. If we received aid, the specific tools used were (specify models and versions): [____________________]. Regardless of assistance, we fully understand and can defend all code and design choices within this submission. We further stipulate that we have peer reviewed every file in the submitted project code base and confirm that every team member understands the execution paths of their assigned modules. We have not concealed any violations of the Honor Code.
+We, the undersigned, **HAVE** received aid from one or more LLMs or automated coding assistants on this submitted work. If we received aid, the specific tools used were (specify models and versions): **Claude Sonnet 5.5 (model ID `claude-sonnet-5-5`), used through Claude Code; and an OpenAI Codex-based coding assistant used in Ben Rao's sessions for Exhibits E-A to E-J [Ben: confirm the exact model and version].** Regardless of assistance, we fully understand and can defend all code and design choices within this submission. We further stipulate that we have peer reviewed every file in the submitted project code base and confirm that every team member understands the execution paths of their assigned modules. We have not concealed any violations of the Honor Code.
 
-Signed: _________________________  Date: ___________________
-Signed: _________________________  Date: ___________________
+Signed: _________________________ (Christopher Taylor)  Date: ___________________
+
+Signed: _________________________ (Ben Rao)  Date: ___________________
