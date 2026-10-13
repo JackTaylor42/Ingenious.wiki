@@ -1,6 +1,6 @@
 # LLM Exhibits
 
-The three items from the Scoping exercise, in one file: (1) a one-page audit table, (2) a one-page summary of each of Exhibits E-A to E-G and G-A to G-E in chronological order, and (3) the full Exhibits E-A to E-G and G-A to G-E in chronological order.
+The three items from the Scoping exercise, in one file: (1) a one-page audit table, (2) a one-page summary of each of Exhibits E-A to E-G and G-A to G-E in chronological order, and (3) the full Exhibits E-A to E-G and G-A to G-E in chronological order. The UI/UX exercise adds Exhibits E-DA, E-DB, G-DA, G-DB and G-DC to each of the three parts, after the scoping exhibits.
 
 ## 1. Audit table: critiques, adjustments, outcomes
 
@@ -12,8 +12,11 @@ The three items from the Scoping exercise, in one file: (1) a one-page audit tab
 | **E-D** Unit-testable features | No separate review. Inherits the E-C weaknesses above. | Earlier updated to match E-C changes (blocks, notifications, new checks). Used as the source of Rigorous Features. | 123 features, 19 exclusion checks. **Not independently reviewed.** |
 | **E-E** Top 3 Base Scopes (critiqued in G-D, 2 rounds) | R1: nodes bundle several jobs; missing Zoom permission, scheduler, change detection, attendance; counts too low; top three unstable. R2: Arc C inconsistent with its own note and fell out of the top three; T = 4 counts the stack; tie broken two inconsistent ways; bases overlap. | Added missing nodes; reworded arcs F and B; corrected Arc C; stated an evidence-order tie rule; named pivotal nodes; stated limits and node union. | Top 3: F, A, D (B the alternate). Provisional. Still Substantial after 2 rounds; third version not re-reviewed. |
 | **E-F, E-G** Stretch goals (critiqued in G-E, 2 rounds) | R1: "0 net-new" hides work; shared access, push and Zoom parts have no owner; B-A-G "lowest risk" unsupported. R2: unannounced ties; Arcs C and A lacked data sources; H on A needs a task store; one Zoom login serves three features. | Regenerated on corrected arcs; cautions and a single recommended path written in (Arc D, then F, then G); weakest pairing named. | Stretch goals G and D for F, H and G for A, F and G for D. Provisional; third versions not re-reviewed. |
+| **E-DA** UX interactions specification (critiqued in G-DA by Goldfish 1, 6 rounds) | R1: "hidden means absent" contradicted by History, chips and passages; controls named but not placed; save, confirm and absent-versus-disabled differed from sheet to sheet. R2: hidden content handled three ways; who may remove a member; manual task changes versus "left out"; missing state machines. R3: prototype data and behavior unspecified; Switch user wiped the data. R4: red line collided with helper text; custom parts versus "standard controls only"; an Ask thread leaked an executives-only answer; no passage text. R5: mostly internal contradictions and test-data mistakes; unreachable error states; wireframes requested. R6: small contradictions and wrong examples; one product decision flagged by the spec. | One rule for what a member may learn about an executives-only meeting; one confirm-and-save pattern; "the app never switches tabs by itself"; a status table of words, symbols and colors; a full prototype section (seed data, timers, Ask answers, Demo only controls); tab badges as the only notifications; empty-state grids; a Zoom gate; wireframes. | Version 9. Critiques stayed Substantial through round 6, but the reviewer judged about 80 percent buildable; the loop was stopped for time. The round-6 fixes (v7) were not re-reviewed. One decision remains for the team: whether task text from an executives-only meeting may be shown to members. |
+| **E-DA** (audited in G-DB by Goldfish 2, 3 rounds) | R1: Zoom was only a repair screen, not a required step; no reaction to a failure for whoever added the meeting; thin processing report; no "also apply to tasks" choice; no leave action for the leader; three equal blue buttons; extra colors; errors that vanish after five seconds; a forced tab switch. R2: all 16 StoryMap cards map to screens; a count that could include an executives-only task; contradictory data; red used outside the color rule; the gate had no exit; unreachable failure states. R3: no screen for organization creation and choice; more colors than one accent; contrast; custom error line; scripted failures made the main flow look broken; Proposal items left out. | Zoom connection became a required gate; the processing report gained tasks found, items left out and not-applied assignments, filtered by role; the meeting badge and "For you" tag; "also apply to tasks"; palette cut to red for problems, orange for the banner, gray otherwise; unified confirmations; scripted failures moved behind Demo only switches; excluded Proposal items listed with reasons. | Substantial after 3 rounds; stopped for time; the v7 fixes were not audited again. Creating and choosing organizations is not designed (stated in E-DA). |
+| **E-DB** Screen mockups (critiqued in G-DC by Goldfish 3, 2 rounds) | R1 (169 screens): History counts that did not add up; one visibility screen staged with the wrong item; inline titles that named the item; expanding rows that looked like pushing rows; custom colors for tags, disabled buttons and switches; three different empty and error patterns; many missing states. R2 (213 screens): text matched E-DA almost word for word; no file showed a task, meeting or Source pushed from another screen with the right Back label; two Stretch files unreachable with the scripted data; Ask, Try again and Show more under 44 points; gray Cancel on the Zoom sheet; no Done key on the number pad; shortened inline titles; loading and error files missing for six screens. | Rebuilt from 169 to 213 screens (E-DA v8); after round 2, E-DA v9 (seven clarifications) and 242 screens, including cross-tab navigation, loading and error files, meeting versions of the visibility sheet states, pull to refresh and two more larger-text screens. | Minor after round 2; the final pass was not re-reviewed. Kept on purpose and listed: gray Tasks badge, blue Welcome rows, no Leave alert (Stretch), two illustrative Stretch files. |
 
-**Process notes.** The E-A/E-B review loop was stopped after three rounds because critiques began to contradict each other and three form responses cannot settle the disagreements. The scoping reviews (G-D, G-E) stopped after two rounds each because of time. Goldfish 1 ran as separate new sessions; Goldfish 2 to 5 ran as isolated sub-agent sessions launched from the coordinating Claude Code session, each given only the exhibits named for it. Every Goldfish and Elephant prompt included the "no code" instruction and a plain-English instruction. Where this table says "not reviewed again", the final version has not been checked by a fresh reviewer.
+**Process notes.** The E-A/E-B review loop was stopped after three rounds because critiques began to contradict each other and three form responses cannot settle the disagreements. The scoping reviews (G-D, G-E) stopped after two rounds each because of time. Goldfish 1 ran as separate new sessions; Goldfish 2 to 5 ran as isolated sub-agent sessions launched from the coordinating Claude Code session, each given only the exhibits named for it. Every Goldfish and Elephant prompt included the "no code" instruction and a plain-English instruction. Where this table says "not reviewed again", the final version has not been checked by a fresh reviewer. The UI/UX reviews (Goldfish 1 and 2 of E-DA, Goldfish 3 of E-DB) also ran as isolated sub-agent sessions given only the files named for them; Goldfish 1 and 2 were stopped at "Substantial" and Goldfish 3 at "Minor" because the work was due, and the last fixes in each case were not reviewed by a further fresh session.
 
 ## 2. One-page summary of each exhibit (chronological)
 
@@ -296,9 +299,60 @@ Produced by Goldfish 5: two brand-new sessions acting as a lead engineering mana
 
 **Final outcome.** Still Substantial after two rounds. The corrected third versions were **not reviewed again**; the exhibits mark their picks as provisional.
 
+---
+
+### Summary: Exhibit E-DA: UX interactions specification (iOS)
+
+Produced by the Elephant (a new context), then revised through six Goldfish 1 rounds (G-DA), three Goldfish 2 rounds (G-DB) and the review of the mockups (G-DC); the current version is 9. Inputs: the StoryMap and its acceptance criteria, the Project Proposal, and the choices of iPhone, Apple Human Interface Guidelines and a neutral system look.
+
+**What it is.** A plain-text description of what a person sees and does in the prototype of Ingenious Meetings: the purpose, the scope (which StoryMap cards are designed, what is left out, what is Stretch), 17 rules that apply to every screen, the roles, the prototype's demo users and scripted behavior, the app structure (four tabs: Meetings, Tasks, Ask, Organization), nine flows, 20 screens with goal, rationale, layout, actions, states and roles, a table from the 16 StoryMap cards to screens, and a short list of assumptions for the team to check.
+
+**Rules that matter most.**
+- The app never switches tabs by itself; Back retraces the stack of the tab the person is in.
+- Hidden means absent: a member is never told that an executives-only meeting exists; the line "Update on Oct 14" is all a member learns about a hidden origin.
+- One confirm-and-save pattern for every sheet; removing a person and handing over leadership use a single alert.
+- Status is a word plus a symbol, never color alone; red marks only problems, overdue items and destructive actions; the tab badges are the only notifications.
+- A recovery table says what each person may do when a meeting fails, by role and by who registered it.
+
+**The prototype.** Demo users Alex Kim (executive and leader), Sam Rivera (executive), Jordan Lee (member) and Priya Nair (a person who has not signed in), a fixed "today" of Oct 16, seed meetings, tasks, overviews and passages, scripted timers and Ask answers, and a Demo only section (Switch user keeps the data; Next question fails; Next Process again fails; Reset demo data). The Zoom sign-in is a stand-in sheet.
+
+**Scope and limits.** All 16 StoryMap cards map to screens. Creating and choosing organizations is not designed. Conversations, leaving, removing and transferring leadership are marked Stretch. One decision is left to the team: whether task text that came from an executives-only meeting may be shown to members.
+
+**Use downstream.** E-DB is drawn from it screen by screen, and the usability test is written against it.
+
+---
+
+### Summary: Exhibit E-DB: Screen mockups for usability testing
+
+Produced by the Elephant in a new context from E-DA (version 9) and reviewed by Goldfish 3 (G-DC). The full exhibit is in section 3 below, and the screens are in the repository under `docs/ux/screens/`.
+
+**What it is.** 242 standalone, low-fidelity iPhone screens (390 by 844 points), one file per screen state, as SVG with a PNG preview of each, with no arrows or annotations, plus an index that says which E-DA section each file shows. A UI/UX flow map shows 20 of the screens as real screenshots joined by the taps between them.
+
+**Conventions.**
+- Neutral system look: blue only on tappable things, red only for problems, overdue and destructive actions, orange only for the banner fill and its warning symbol, gray otherwise.
+- Rows at least 60 points tall, controls at least 44 points; text wraps instead of truncating; screens longer than the phone have a `-scrolled` companion; two screens also appear at an accessibility text size.
+- Empty, error and Not found states share one pattern; rows that push show a right chevron and rows that expand show a down chevron.
+- Stretch states are marked in the index.
+
+**How it was reviewed.** Goldfish 3 saw each version as contact sheets with E-DA and nothing else. Round 1 (169 screens) was Substantial; the mockups were rebuilt to 213 screens. Round 2 was Minor; a last pass added E-DA clarifications and 29 screens (242 in total).
+
+**Limits.** Two Stretch files (three "Right now" lines, a long passage with Show more) are illustrative because the scripted data cannot produce them. The last pass was not reviewed by a further Goldfish. The clickable prototype is not part of these files.
+
+---
+
+### Summary: Exhibits G-DA, G-DB and G-DC: the UI/UX reviews
+
+These three exhibits are themselves one-page summaries of what the fresh reviewers returned, so they are given in full in section 3 rather than shortened again here.
+
+| Exhibit | Reviewer | Looked at | Rounds | Last verdict |
+| --- | --- | --- | --- | --- |
+| G-DA | Goldfish 1, Principal Native Mobile UI/UX Developer | E-DA only: per screen, its purpose, the obvious tap and up to three confusions | 6 | Substantial (stopped for time) |
+| G-DB | Goldfish 2, Product Quality Auditor | E-DA with the Proposal, the StoryMap and the look and feel: coverage, conflicts, extras | 3 | Substantial (stopped for time) |
+| G-DC | Goldfish 3, Principal Native Mobile UI/UX Developer | E-DB screens with E-DA: contradictions, non-native patterns, small or low-contrast items, missing states | 2 | Minor |
+
 ## 3. Full exhibits (chronological)
 
-The exhibits appear in the order they were produced. E-A and E-B are shown in their final (revised) form; each Goldfish critique that led to a revision follows them.
+The exhibits appear in the order they were produced. E-A and E-B are shown in their final (revised) form; each Goldfish critique that led to a revision follows them. The UI/UX exhibits (E-DA, G-DA, G-DB, E-DB, G-DC) come last, in the order they were produced.
 
 | Exhibit | What it is |
 | --- | --- |
@@ -318,6 +372,11 @@ The exhibits appear in the order they were produced. E-A and E-B are shown in th
 | [Exhibit E-F](#exhibit-e-f-stretch-goal-1-for-each-base-scope) | Stretch Goal 1 for each Base Scope |
 | [Exhibit E-G](#exhibit-e-g-stretch-goal-2-for-each-base-scope) | Stretch Goal 2 for each Base Scope |
 | [Exhibit G-E](#exhibit-g-e-critique-of-exhibits-e-f-and-e-g) | Critique of E-F and E-G (Goldfish 5) |
+| [Exhibit E-DA](#exhibit-e-da-ux-interactions-specification-ios) | UX interactions specification (version 9) |
+| [Exhibit G-DA](#exhibit-g-da-summary-of-all-goldfish-1-output-usability-critique-of-e-da) | Goldfish 1 summary and round records |
+| [Exhibit G-DB](#exhibit-g-db-summary-of-all-goldfish-2-output-product-quality-audit-of-e-da) | Goldfish 2 summary and round records |
+| [Exhibit E-DB](#exhibit-e-db-screen-mockups-for-usability-testing-index) | Screen mockups: index of 242 screens |
+| [Exhibit G-DC](#exhibit-g-dc-summary-of-all-goldfish-3-output-review-of-the-e-db-mockups-against-e-da) | Goldfish 3 summary and round records |
 
 ---
 
@@ -1360,5 +1419,1110 @@ The script repeats the greedy step after Stretch Goal 1 has been added to the ba
 **Overall verdict: Substantial.** Some picks were ties or lacked data sources, and the cautions were placed too late.
 
 **Adjustment made (third versions of E-F and E-G).** After the arcs were corrected and the tie rule stated, the script was re-run: bases F, A and D; stretch goals G and D for F, H and G for A, F and G for D. E-F and E-G state the hidden work, name Arc H on Arc A as the weakest pairing, name D then F as the cleanest path, and note the shared Zoom connection, status, notification and duplicate-handling risks. **The third versions were not reviewed again;** the loop stopped there.
+
+---
+
+### Exhibit E-DA: UX Interactions Specification (iOS)
+
+**Team:** Ingenious · **App name (prototype):** Ingenious Meetings · **Version:** 9 (after Goldfish 1 round 6, Goldfish 2 round 3 and Goldfish 3 rounds 1 and 2) · **Platform:** iPhone, portrait, current iOS and the previous major version, Apple Human Interface Guidelines · **Look and feel:** neutral system look
+
+---
+
+#### 1. What this document is
+
+This is the plain-text specification of the app's screens and how people move between them. It says what each screen is for, what is on it, what happens at each tap, how the screen changes when something goes wrong, and how the prototype behaves so it can be tested. It contains no code and no finished artwork. Simple Mermaid diagrams show the main flows.
+
+**What the app does.** A student organization registers its Zoom meetings. When a meeting ends, the service behind the app reads the transcript and produces a plain-language summary and a list of tasks with the people responsible. Executives see everything. Ordinary members see only what has been opened to everyone. Members ask questions in everyday language and get answers that cite the tasks they came from, or are told plainly that the records do not say.
+
+**Sources.** The Project Proposal deck (value proposition on slides 6 to 8, functionality on slides 9 to 11), the StoryMap's sixteen cards (SM-01 to SM-16), and the platform and look-and-feel choices above. Citations to slides and cards in the rationale lines explain why a screen exists; they are not needed to build it.
+
+---
+
+#### 2. Scope: what is designed and what is left out
+
+| StoryMap card | What the person does in the app |
+| --- | --- |
+| SM-01 Zoom account connection | Must connect Zoom before using the app; checks or reconnects it later |
+| SM-02 Meeting registration and organization routing | Registers a Zoom meeting for their organization |
+| SM-03, SM-04 Notice intake, transcript storage | Sees whether a meeting is waiting, processing, ready, or has a problem |
+| SM-05 Structured summary and task chunks | Reads the meeting summary, the tasks it produced and a short processing report |
+| SM-06 Role-based visibility | Sees only what their role allows; executives see an "Executives only" label |
+| SM-07 Resilient processing and recovery | Sees what went wrong with a meeting, is told about it, and asks for another try |
+| SM-08 Cross-meeting task matching | Sees that a meeting updated an existing task or created a new one |
+| SM-09 Executive controls and assignment rules | Changes visibility, assigns people, edits who is an executive |
+| SM-10 Task tracking with dated versions | Reads a task's current state and its dated history |
+| SM-11, SM-12 Embedding and search | No screen of their own; used by the Ask screen |
+| SM-13 Grounded answering | Asks a question and reads a cited answer |
+| SM-14 Conversation history (Stretch) | Asks follow-ups in a saved conversation |
+| SM-15 Current-task enrichment (Stretch) | An answer shows the task's current state |
+| SM-16 Leadership transfer and member removal (Stretch) | Leader hands over leadership; an executive removes a member; a member leaves |
+
+**Left out on purpose.** Account sign-up, sign-in and password reset (a demo user replaces them); creating or choosing an organization (one organization is active); adding people to an organization; bug reporting; reviews and feedback; payments and subscriptions; push notifications and reminders; creating events, a calendar view and calendar integration (the StoryMap excludes calendar sync and meeting creation); availability heat maps; chat-app integrations; points systems and third-party event trackers; editing summaries, uploading files and organizing files; iPad and landscape; editing a task's state, due date or to-dos by hand (tasks reflect what was said in meetings; the only manual change is who is assigned); security, scale and reliability hardening beyond the visible behavior described here. The StoryMap also excludes manual transcript upload and a full membership-management interface.
+
+**Stretch-only behavior** (not part of the baseline build): Conversations and Start over on Ask, follow-up questions, the "Right now" line in answers (SM-14, SM-15); Transfer leadership, Remove from organization, Leave, and the Remove option for non-leader executives (SM-16); swipe to delete a conversation.
+
+---
+
+#### 3. Rules that apply to every screen
+
+1. **Structure.** A bottom tab bar with four tabs. Each tab holds its own navigation stack. Tab root screens use a large title that shrinks when the list scrolls; pushed detail screens use a small inline title that names the kind of screen ("Meeting", "Task", "Source", "History", "People", "Processing details", "Zoom connection") and show the item's full name as the first line of content, so a long name never competes with the Back label. Creating or deciding something opens a sheet from the bottom with Cancel at top left and the confirming action at top right. A sheet may hold its own navigation stack.
+2. **Navigation.** A detail screen is pushed onto the stack of the tab the person is in. **The app never switches tabs by itself.** Back returns to the previous screen of the same tab; tapping the selected tab icon returns to its root. A person may move from a task to a meeting to a task without limit; Back retraces the steps. The Zoom connection screen (SCR-16) can be pushed from the Meetings banner, from the Organization tab, from Processing details, or inside the Register sheet.
+3. **Controls.** Standard system controls: lists, disclosure groups, segmented controls (short labels), text fields, buttons, alerts, action sheets and sheets. A row that pushes a screen shows a right-pointing chevron, with its current value on the right where it has one; an action row that pushes a screen (Connect Zoom, Reconnect Zoom) has a blue title and a chevron. A row that expands in place shows a down chevron that turns up when it is open. **A row that opens a sheet or performs an action has a blue title, no chevron, and its current value on the right in gray.** **Custom parts** are built from these and are described once here: a **tag** is a small rounded rectangle with Footnote text in the primary label color on a light gray fill (New, Updated, Just registered, For you, Current); the tag **Executives only** also carries its symbol; a **banner row** is the first row of a list with a light orange fill, an orange warning symbol and primary-color text; a **card** is a rounded rectangle with the system secondary background; the **input bar** is a standard text field with an **Ask** button docked above the tab bar. Fills use system colors that adapt to dark mode.
+4. **Touch.** Every tappable thing is at least 44 by 44 points.
+5. **Type and color.** System font with Dynamic Type; rows grow taller and wrap instead of truncating (inline titles truncate at the end); system colors. **Blue appears only on things that can be tapped.** Status is never shown by color alone: each status has a word and a symbol, and VoiceOver reads the status word first. Secondary text uses the system secondary label color or darker, at Footnote size or larger. A disabled button keeps secondary-label text with a thin outline, so the reason beside it is still tied to it; a disabled text button in a navigation bar (Register, Save) is just secondary-label text, as on the system. System controls keep their system colors (a switch is green when on).
+6. **Light mode first.** Dark mode follows the system but is not tested.
+7. **Language.** Plain English. No code names, no error numbers, no words such as "job", "chunk", "embedding" or "version". People are shown by name, tasks and meetings by title. Names inside messages are filled in from the data; the examples in this document use the demo people.
+8. **Empty, loading and error states.** Every list and every screen that loads data has an empty state, a loading state (system spinner) and an error state ("Couldn't load this." with **Try again**, which reloads). Empty and error states use one pattern, the same as Not found: a centered symbol, one sentence, and where it helps one blue button. Where a Save, Register or Ask button already exists, it is the retry and no second button appears. The one exception is an Ask answer card, which carries its own **Try again** because the input bar may already hold a new question.
+9. **Refreshing.** Every list and detail screen supports pull to refresh. While a screen shows a meeting that is Waiting or Processing the app re-checks every 10 seconds; while Ask is Working it re-checks every 2 seconds. It stops when the status is final or the screen is closed.
+10. **Confirmation and saving.** Changes to who can see something and to someone's role show a consequence line and are confirmed by **Save**. Removing a person and handing over leadership ask once in an alert whose title names the person and whose button is a specific verb. Assigning and unassigning ask nothing. On success every sheet closes and the screen behind it already shows the new value; there is no extra message. The one exception is **Register a meeting** opened from the Organization tab, where the new row is on another tab: that screen shows the plain, non-tappable line "Registered. It is in your Meetings list." at the top until the person leaves the tab. **On failure the sheet stays open and a red line appears directly under the navigation bar, above the sheet's content; it stays until the person taps the button again, closes the sheet or taps its own Dismiss.** On a full screen the same red line appears under the navigation bar with a **Dismiss** button. A message about one field appears under that field.
+11. **Unsaved changes.** On any sheet with unsaved changes, Cancel or swiping down shows an action sheet with **Discard Changes** (red) and **Keep Editing**.
+12. **Absent or disabled.** If the person has no right to an action at all, the control is **absent**, so the screen does not reveal what others can do. If the person has the right but a rule blocks the action now, or blocks one specific item, it is shown **disabled with a one-line reason**.
+13. **Hidden means absent, and one rule for origins.** A member never sees a lock, a count of hidden items, or a message that something was hidden. The title, people and summary of a meeting are shown only to people who may see that meeting. Wherever a task's information comes from a meeting the person may not see (History, Where this came from, a Source) the app shows only "Update on Oct 14" in the primary label color without a chevron, with no title, no link and no word "meeting". **The text recorded about a task (its state, overview, to-dos, people, and the passage in a Source) belongs to the task and is shown to anyone who may see the task, even when it came from an executives-only meeting.** This is intended. Counts and lists on a screen include only items the person may see. If a person opens something that has become unavailable to them (for example after a role change, from a list loaded earlier) they see **Not found** (SCR-17).
+14. **Status words, symbols and colors.** Red marks problems, overdue and destructive actions (Leave, Remove, Transfer, and Restore in the demo reset alert). Orange appears only as the banner fill and on the warning symbol (also used on the Zoom connection row). Everything else is gray or the primary label color.
+
+| Thing | Word | Symbol (SF Symbols) | Color |
+| --- | --- | --- | --- |
+| Meeting | Waiting for transcript | clock | Gray |
+| Meeting | Processing | arrow.triangle.2.circlepath | Gray |
+| Meeting | Ready | checkmark.circle | Gray |
+| Meeting | Problem | exclamationmark.triangle | Red |
+| Task | Open | circle | Gray |
+| Task | In progress | circle.lefthalf.filled | Gray |
+| Task | Done | checkmark.circle.fill | Gray |
+| Visibility | Executives only | person.2.badge.key | Gray |
+| Tabs | Meetings, Tasks, Ask, Organization | calendar, checklist, bubble.left.and.bubble.right, building.2 | |
+
+15. **Text sizes and rows.** Row titles use the system Body style in semibold; secondary lines use Footnote; status uses Subheadline with its symbol. A list row has at most three lines at the default text size (an Updated task in a Ready meeting adds its "Changed:" line as a fourth) and is at least 60 points tall; at larger text sizes the same three parts simply wrap and the row grows.
+16. **Tab badges.** The **Meetings** tab shows a number badge for the Problem meetings the person registered (for executives, all Problem meetings); it goes away when the problem is fixed, not when the meeting is viewed. The **Tasks** tab shows a number badge for tasks newly assigned to the person since they last opened the Tasks tab; those rows carry the tag **For you** until the row is opened; the badge clears when the Tasks tab is opened, even if a row still carries the tag.
+17. **Recovery actions for a failed meeting.** What a person can do depends on who they are and why it failed (the table follows).
+
+| Why it failed | Registrant | Executive who did not register it | Anyone else |
+| --- | --- | --- | --- |
+| Not the lost-Zoom case | **Process again** | **Process again** | Reason only |
+| Zoom access was lost | **Reconnect Zoom** (no Process again) | **Process again**, disabled, with "Waiting for Jordan Lee to reconnect Zoom." | Reason only: "Zoom access was lost. Jordan Lee needs to reconnect Zoom." | These badges are the app's only notifications.
+
+---
+
+#### 4. People and roles
+
+| Role | Who | What changes in the app |
+| --- | --- | --- |
+| **Member** | An ordinary member | Sees only everyone-visible meetings and tasks. No visibility, assignment or role controls. |
+| **Executive** | A member the leader has made an executive | Sees everything. Changes visibility, assigns and unassigns people, registers executives-only meetings. (Stretch) removes ordinary members. |
+| **Leader** | The one executive who founded the organization | Everything an executive can do, plus edits who is an executive and (Stretch) hands over leadership. |
+
+---
+
+#### 5. The prototype: demo users, data and scripted behavior
+
+##### 5.1 Demo users and controls
+
+The app opens on **Welcome** (SCR-01), a list of three prepared demo users who can sign in; a fourth person, Priya Nair, appears only in lists and as an assignee. All belong to **Demo Student Club**. "Today" in the demo is the fixed date Oct 16, not the device clock. Roles shown in the list are the current roles. At the bottom of the Organization tab (SCR-13) a **Demo only** section holds these rows:
+
+- **Switch user.** Returns to Welcome. It **keeps** all data changes, but clears the Ask thread, the All/My choice, every navigation stack and the selected tab, so a tester can compare what two roles see without one person's screens leaking to the next.
+- **Zoom link state.** A row with the current value that opens a list: Connected / Needs reconnecting / Not connected. It applies to the signed-in person. Needs reconnecting shows the banner at once. Not connected makes registering fail with "Zoom isn't connected." at once, and shows the Connect Zoom gate (SCR-18) at the next sign-in.
+- **Next question fails** and **Next Process again fails.** Switches that make the next Ask question, or the next Process again, fail once so the error states can be tested.
+- **Reset demo data.** Asks "Restore the demo data?" with **Restore** and **Cancel**; then restores the starting data, restarts the scripted timers, sets every Zoom link to Connected, and returns to Welcome.
+
+Every Zoom link starts Connected, so no one sees the banner or the gate at first launch. "Zoom access was lost" is the recorded reason for the Volunteer social meeting; its registrant can still tap **Reconnect Zoom**, which re-confirms the link and processes the meeting again. The system web sign-in sheet that Zoom would show is replaced in the demo by a stand-in sheet (SCR-20) with **Allow** and **Cancel**, so both outcomes can be tested. Dates show month and day; the demo year is not displayed.
+
+| Person | Role | Signs in |
+| --- | --- | --- |
+| Alex Kim | Executive and leader | Yes |
+| Sam Rivera | Executive (not the leader) | Yes |
+| Jordan Lee | Member | Yes |
+| Priya Nair | Member | No |
+
+##### 5.2 Starting data
+
+| Meeting | Visible to | State | Registered by |
+| --- | --- | --- | --- |
+| Weekly exec meeting (Oct 14) | Executives only | Ready | Alex |
+| General meeting (Oct 7) | Everyone | Ready; two items left out; one assignment not applied | Alex |
+| Fundraiser planning (Oct 15) | Everyone | Processing | Alex |
+| Alumni mixer (Oct 8) | Everyone | Problem: Zoom has no transcript for this meeting | Alex |
+| Volunteer social (Oct 9) | Everyone | Problem: Zoom access was lost | Jordan |
+| Open house planning (Oct 20) | Everyone | Waiting for transcript | Jordan |
+
+| Task | Visible to | State | People | Due | Overview | To-dos |
+| --- | --- | --- | --- | --- | --- | --- |
+| Book the venue | Everyone | In progress | Alex | Oct 23 | Alex is booking the venue; the deposit was approved on Oct 14. | Pay the deposit; Confirm the date with the venue |
+| Order T-shirts | Everyone | Open | Jordan | Oct 30 | Jordan will order the club T-shirts once the budget is confirmed. | Get the final headcount; Place the order |
+| Confirm the AV rental | Everyone | Open (overdue) | Sam | Oct 15 | Sam is confirming the AV equipment for the fundraiser. | Call the rental company |
+| Send the follow-up email | Everyone | Done | Sam | Oct 9 | Sam sent the follow-up email to all members. | (none) |
+| Review sponsor contracts | Executives only | Open | Alex | Nov 4 | Alex is reviewing the three sponsor contracts before signing. | Read each contract; Flag changes to the executives |
+
+| Task | Came from |
+| --- | --- |
+| Book the venue | General meeting (New); Weekly exec meeting (Updated: state, overview) |
+| Order T-shirts, Confirm the AV rental, Send the follow-up email | General meeting (New) |
+| Review sponsor contracts | Weekly exec meeting (New) |
+
+| Ready meeting | Topics | Decisions | People mentioned |
+| --- | --- | --- | --- |
+| General meeting (Oct 7) | Fall recruitment; Venue for the fundraiser; T-shirt order | Hold the fundraiser on Oct 23; Order T-shirts after the budget is confirmed | Alex Kim, Jordan Lee, Sam Rivera |
+| Weekly exec meeting (Oct 14) | Budget; Sponsors | Approve the venue deposit | Alex Kim, Priya Nair |
+
+"Book the venue" has two history entries. First, from the General meeting on Oct 7: "Created: Open · Due: Oct 23 · People: Alex". Second, from the Weekly exec meeting on Oct 14: "State: Open → In progress · Overview updated". Its Where this came from list shows both meetings.
+
+**Passages shown in Sources.** Book the venue, recorded Oct 14: "Alex will book the venue now that the deposit has been approved. Target date is Oct 23." Book the venue, recorded Oct 7: "Alex agreed to look into booking the venue for the fundraiser on Oct 23." Order T-shirts, recorded Oct 7: "Jordan will order T-shirts once the budget is confirmed." Review sponsor contracts, recorded Oct 14: "Alex will review the sponsor contracts and report back by Nov 4."
+
+**Processing report of the General meeting (SCR-05).** Meeting: Oct 7, 6:00 PM. Tasks found: 4 created, 0 changed. Items left out: 2. Not applied: "Order T-shirts: 'Chris' was also named, but the name didn't match anyone in the club, so that person was not assigned."
+
+##### 5.3 Scripted behavior
+
+Timers run only while the app is open and count from app launch. Switch user does not pause or restart them; Reset restarts them. New tasks take the visibility of the meeting that created them.
+
+- **Meeting status.** Fundraiser planning becomes Ready 20 seconds after the app opens, with the task **Prepare the sponsor pitch** (New, Sam, due Oct 28; "Sam is preparing the pitch deck for sponsors."; to-do "Draft the slides"; Topics: Sponsor pitch; Decisions: Pitch to three sponsors; People: Priya Nair). **Process again** on Alumni mixer makes it Processing, then Ready after 10 seconds (the Demo only row **Next Process again fails** makes the next attempt fail once with "Couldn't start another try."), with the task **Book the alumni speaker** (New, Sam, due Nov 1; "Sam is lining up a speaker for the alumni mixer."; to-do "Email the speaker"; Topics: Alumni speaker; Decisions: Invite one speaker; People: Sam Rivera). Reconnecting Zoom as Jordan restarts Volunteer social: Processing, then Ready after 10 seconds, with the task **Recruit volunteers** (New, Jordan, due Oct 25; "Jordan is collecting volunteer sign-ups for the social."; to-do "Share the sign-up form"; Topics: Volunteer sign-ups). A newly registered meeting stays Waiting.
+- **Registering** (spaces and dashes ignored; 9 to 11 digits): 987 654 321 creates the meeting "Ingenious planning session", Oct 21, 6:00 PM, Waiting, registered by the signed-in person; 111 111 111 and any number not listed here are unknown to Zoom; 222 222 222 belongs to another host; 333 333 333 is already registered (so a second 987 654 321 is too); 444 444 444 is the person's personal meeting number. A title the person types replaces the title Zoom supplies; if neither exists the title is "Untitled meeting".
+- **Ask** (each answer appears 3 seconds after **Ask**; the real service may take longer; matching ignores case; if a question contains several keywords the first in this order wins): "venue": "Alex Kim is booking the venue. The deposit was approved on Oct 14 and the target date is Oct 23." with sources Book the venue (Oct 14) and Book the venue (Oct 7); "shirt": "Jordan Lee is ordering the T-shirts, due Oct 30." with source Order T-shirts (Oct 7); "sponsor": for executives "Alex Kim is reviewing the sponsor contracts, due Nov 4." with source Review sponsor contracts (Oct 14), for members the not-enough-information answer; a question containing "decid": "The group decided to hold the fundraiser on Oct 23 and to order T-shirts after the budget is confirmed." with source Book the venue (Oct 7); anything else: not enough information. Failures are never forced in the main flow. To test the Error state, the Demo only row **Next question fails** makes the next question fail once. The two tappable examples on the empty Ask screen are "Who is booking the venue?" and "What is the budget for the fundraiser?".
+- **Badges.** Meetings badge: Alex 2 and Sam 2 (all Problem meetings), Jordan 1 (Volunteer social). Jordan's Tasks badge shows 1 after Recruit volunteers appears; Sam's shows 1 after Prepare the sponsor pitch or Book the alumni speaker appears.
+- **Data lives in memory** and survives Switch user, but not closing the app.
+
+---
+
+#### 6. App structure
+
+```mermaid
+flowchart TD
+    W[SCR-01 Welcome] --> G[SCR-18 Connect Zoom gate]
+    W --> T
+    G --> T
+    G --> S[SCR-20 Zoom sign-in stand-in sheet]
+    subgraph T[Tab bar]
+        M[Meetings SCR-02]
+        K[Tasks SCR-06]
+        A[Ask SCR-11]
+        O[Organization SCR-13]
+    end
+    M --> M1[Meeting detail SCR-04]
+    M1 --> M2[Processing details SCR-05]
+    M2 --> Z
+    M1 --> Z
+    M --> R[Register a meeting SCR-03 sheet]
+    R --> Z[Zoom connection SCR-16]
+    M --> Z
+    M1 --> K1
+    K --> K1[Task detail SCR-07] --> K2[History SCR-08]
+    M1 --> K3
+    K1 --> M1
+    K1 --> K3[Who can see this SCR-09 sheet]
+    K1 --> K4[Assign people SCR-10 sheet]
+    A --> A1[Source SCR-12] --> K1
+    A1 --> M1
+    A --> A2[Conversations SCR-19 sheet, Stretch]
+    O --> O1[People SCR-14] --> O2[Person SCR-15 sheet]
+    O --> Z
+    O --> R
+    O --> W
+    Z --> S
+    X[Not found SCR-17] -.-> M1
+    X -.-> K1
+    X -.-> A1
+```
+
+| Tab | Purpose | Root screen |
+| --- | --- | --- |
+| Meetings | See the organization's meetings and what came out of them | SCR-02 |
+| Tasks | See every task, who has it and what state it is in | SCR-06 |
+| Ask | Ask a question and get a cited answer | SCR-11 |
+| Organization | Who you are, people, Zoom connection, register a meeting | SCR-13 |
+
+---
+
+#### 7. Flows
+
+##### Flow 1. Connect Zoom, and repair the link later (SM-01)
+*Why:* The StoryMap's first stage is "Link my Zoom", and an account is only active once Zoom is connected. No transcript arrives without it, so this is core.
+1. A person whose Zoom is **Not connected** signs in and sees the gate (SCR-18): **Connect Zoom**. Until it succeeds they cannot reach the tabs. In the demo, **Back to demo users** returns to Welcome.
+2. Tap **Connect Zoom**: the Zoom sign-in sheet opens (SCR-20 in the demo). **Allow** connects; **Cancel** returns to the gate with "Zoom was not connected."
+3. Later, a banner at the top of the Meetings list and the Organization screen appears when the person's own link **needs reconnecting**. Tap it to push SCR-16 on the current tab, then tap **Reconnect Zoom**. Success: SCR-16 shows **Connected as** the person's name and, if meetings were waiting on it, "Meetings that were waiting on this will be tried again."
+
+##### Flow 2. Register a meeting (SM-02)
+*Why:* "Tell the app which meeting is the club's." Registration decides who may see everything the meeting produces.
+1. Meetings tab **+**, or Organization tab **Register a meeting**.
+2. Enter the Zoom meeting number; optionally a title. Executives choose who can see it; members have no choice (everyone).
+3. Tap **Register**. Success: the sheet closes. The new meeting is in the Meetings list at its date position, tagged **Just registered**, as **Waiting for transcript**; if the person registered from the Organization tab they see the line "Registered. It is in your Meetings list." and find it by opening the Meetings tab. Failure: the sheet stays open with a sentence under the number field.
+
+##### Flow 3. Read what a meeting produced (SM-03 to SM-05, SM-08)
+*Why:* "Know what was decided and who owes what" (deck slides 6 and 8).
+1. Meetings tab, tap a meeting (SCR-02, then SCR-04).
+2. See the tasks the meeting produced (tagged **New** or **Updated**) and tap one (SCR-07), or scroll to read the summary below them.
+3. Tap **Processing details** (SCR-05) to see a short report of how the meeting was processed.
+
+##### Flow 4. Recover a failed meeting (SM-07)
+*Why:* A failed transcript must not be a dead end, and whoever registered the meeting must be told (deck slide 4: last-minute scrambling).
+1. The Meetings tab badge counts the Problem meetings the person registered. The row shows **Problem**.
+2. Open it. The reason is shown right there. What the person can do depends on who they are and why it failed (the table is in section 3, rule 17).
+3. After the registrant reconnects Zoom, the meeting is processed again by itself.
+4. Everyone who can see the meeting can tap **Processing details** (SCR-05) to read the report.
+
+##### Flow 5. See who has a task and what changed (SM-05, SM-10)
+*Why:* "Tracker for delegated task, people in charge, and completion state" (deck slide 6), and "app notification for delegated tasks" (slide 7).
+1. The Tasks tab badge counts tasks newly assigned to the person. Open the tab, scan the list (SCR-06); new ones carry **For you**. Tap a task (SCR-07).
+2. Read state, due date, people, overview and to-dos. Tap **History** (SCR-08) for dated entries.
+
+##### Flow 6. Ask a question (SM-12, SM-13)
+*Why:* "AI-powered memory bank for meeting summary, decision extraction, and query" (deck slide 6).
+1. Ask tab. Type a question or tap an example (which fills the field), then tap **Ask**. The field clears and the keyboard closes.
+2. A working state shows while the answer is prepared. One question runs at a time.
+3. The answer appears with its sources. Tap a source (SCR-12), read the passage, then tap **Open task** (SCR-07, on the Ask tab's stack).
+4. If the records do not say, the app says so and shows no sources.
+
+##### Flow 7. Decide who can see something and who is responsible (SM-09)
+*Why:* "Transferring executive-level organization to members" (deck slide 4) needs executives to control access and ownership.
+1. An executive opens a task (SCR-07) or a meeting (SCR-04).
+2. **Who can see this** (in **Executive controls** at the bottom of both): tap the row, choose, read the consequence line, tap **Save** (SCR-09). Save is the confirmation.
+3. **Assign**: tap **Assign** next to People on the task (SCR-10), tick people, tap **Save**.
+
+##### Flow 8. Manage people (SM-09, SM-16)
+1. Organization tab, **People** (SCR-14). The leader taps **Manage** on another person (SCR-15), changes **Role** between Member and Executive, reads the consequence line and taps **Save**.
+2. (Stretch) The leader may tap **Transfer leadership**. (Stretch) Any executive may open an ordinary member and tap **Remove from organization**. To remove an executive the leader first sets them to Member and saves.
+3. (Stretch) A member leaves with **Leave Demo Student Club**, near the bottom of the Organization tab above the Demo only section; the leader must transfer leadership first.
+
+##### Flow 9. Follow up in a conversation (SM-14, Stretch)
+In the baseline build each question is answered on its own and a follow-up is treated as a new question. In the Stretch build the field reads "Ask a follow-up", an answer is added to the same thread, **Start over** (top right) clears the thread, and **Conversations** (top left) opens the saved conversations (SCR-19).
+
+---
+
+#### 8. Screens
+
+For every screen: **Goal**, **Rationale**, **Layout** (top to bottom), **Actions** (tap by tap), **States**, **Roles**. Anything marked (Stretch) is not part of the baseline build. Tab root screens are titled with the tab's name, except Organization, which is titled with the organization's name.
+
+##### SCR-01 Welcome (demo entry)
+- **Goal.** Get a test person signed in as a prepared demo user with one tap.
+- **Rationale.** The app needs a signed-in person to show anything, but sign-in is outside the value (the StoryMap starts after sign-in). Demo users keep the executive, non-leader executive and member views, which drive the design.
+- **Layout.** A root screen (no Back). Large title **Choose a demo user**; a grouped list of three rows, each with the person's name and, below it in gray, the current role ("Executive and leader", "Executive", "Member"); a footnote "Ingenious Meetings · Demo organization: Demo Student Club".
+- **Actions.** Tap a row. If the person's Zoom is Connected, the tab bar replaces this screen and the Meetings tab opens signed in as that person. If it is Not connected, SCR-18 opens first.
+- **States.** None; no text fields.
+- **Roles.** Not applicable.
+
+##### SCR-02 Meetings (list)
+- **Goal.** See every meeting the person may see and where each stands.
+- **Rationale.** StoryMap stages 3 and 4 ("Transcript arrives on its own", "Know what was decided"). Status on each row answers "has it been processed?" without opening anything.
+- **Layout.** Large title **Meetings**; **+** top right (blue); the Meetings tab shows its badge. When relevant, the first item is the "Zoom needs reconnecting" banner row. One list ordered by the meeting's date, latest first (a future meeting is at the top). Each occurrence of a recurring meeting is its own row, with the same title and its own date, added when Zoom delivers that occurrence's transcript. Each row, top to bottom: title (with the tag **Just registered** until the person opens a meeting they registered); status word with symbol; date and time, and **Executives only** after it for executives.
+- **Actions.** Tap a row: SCR-04. Tap **+**: SCR-03. Tap the banner: SCR-16.
+- **States.** Empty: "No meetings yet. Register your first Zoom meeting." with a blue **Register a meeting** button (rule 8). Loading and error per section 3.
+- **Roles.** Members never see executives-only meetings, and never see that any exist. The banner appears only for the signed-in person's own link, and only when it needs reconnecting.
+
+##### SCR-03 Register a meeting (sheet)
+- **Goal.** Tell the app which Zoom meeting belongs to the organization and who may see what it produces.
+- **Rationale.** SM-02. A meeting has exactly one owning organization and a visibility, and everything produced from it inherits those rules.
+- **Layout.** Navigation bar: Cancel (top left), title **Register a meeting**, **Register** (top right, enabled when the number has 9 to 11 digits). Below the bar, when there is a failure, the red line (rule 10). Then the form, in the system inset grouped style with the label on the left of each row. First row: **Zoom meeting number** (number pad, placeholder "9 to 11 digits"; a **Done** button above the pad, or tapping outside the field, closes the keyboard; spaces and dashes are ignored if pasted), with the hint under it: "A scheduled meeting you host, not your personal number." (the hint is hidden while a number error shows) Then **Title** (optional, placeholder "Use Zoom's title"). Executives also see **Who can see it** as a segmented control (**Everyone** selected by default / **Executives only**); members see no such control and a plain line: "Visible to everyone in Demo Student Club." Last, a footnote: "One registration covers every repeat of a recurring meeting. Only the meeting's host can register it."
+- **Actions.** Fill in the number, tap **Register**.
+- **States.** Registering: **Register** is replaced by a spinner and fields are locked. Problems with the number appear in red under the number field when **Register** is tapped: "Zoom doesn't know this meeting for your account." / "You are not the host of this meeting." / "This is your personal meeting number, which Zoom reuses for every meeting. Use a scheduled meeting's number." / "This meeting is already registered." / "Zoom isn't connected." with the action row **Connect Zoom**, which pushes SCR-16 inside the sheet so the typed values are kept; when the link is connected there, it returns to the form. A failure that is not about the number ("Couldn't register. Check your connection.") appears as the red line under the navigation bar.
+- **Roles.** Executives choose visibility; members do not see the choice.
+
+##### SCR-04 Meeting detail
+- **Goal.** Read what happened in the meeting and what came of it.
+- **Rationale.** SM-05's output: the tasks derived from it (deck slide 6) and a structured summary (topic, decision, people; slide 8). Tasks come first because they are the payoff.
+- **Layout.** Inline title **Meeting**; first line of content: the full meeting title; status word with symbol; date and time; for executives the tag **Executives only** after the date when the meeting is executives-only. Then by state:
+  - **Ready:** **Tasks from this meeting** (rows: task name with the tag **New** or **Updated**; then state word with symbol; then people by first name; for an updated task a line "Changed: state, overview"; if there are no tasks to show: "No tasks to show for this meeting."). **Summary** lists with no entries are not shown; **Summary** with three short lists: **Topics**, **Decisions**, **People mentioned**; a **Processing details** row.
+  - **Waiting for transcript:** "No transcript yet. It appears here after the meeting has ended and Zoom has finished processing the recording. This needs cloud recording with an audio transcript turned on in Zoom." and the **Processing details** row.
+  - **Processing:** spinner, "Reading the transcript.", and the **Processing details** row.
+  - **Problem:** "This meeting couldn't be processed." and the reason line from SCR-05 ("Zoom has no transcript for this meeting. Cloud recording and audio transcript must be on."); then the action from the table in rule 17; then the **Processing details** row.
+  - In every state, for executives only, a last section **Executive controls** with the row **Who can see this** (blue title, current value on the right).
+- **Actions.** Tap a task: SCR-07. Tap **Processing details**: SCR-05. **Process again**: the button shows a spinner, then the status changes to Processing. **Reconnect Zoom**: SCR-16. **Who can see this**: SCR-09.
+- **States.** Loading; Not found (SCR-17). If **Process again** cannot be started: red line "Couldn't start another try." under the navigation bar with **Dismiss**.
+- **Roles.** Members get Not found for an executives-only meeting, and never see an executives-only task listed under a meeting they can see.
+
+##### SCR-05 Processing details
+- **Goal.** Explain what happened to a meeting and, when it failed, offer the way forward.
+- **Rationale.** SM-05, SM-07 and SM-08: anyone who can see a meeting must be able to see what was found and what went wrong, and the person responsible must be able to act (deck slide 4: last-minute scrambling when things are not communicated).
+- **Layout.** Inline title **Processing details**; the full meeting title and its date and time. Rows in this fixed order: **Transcript** (Stored / Not received yet / Could not be retrieved, with one reason line); **Summary** (Done / In progress / Not started / Could not be completed, with a reason line if it failed); **Tasks found** ("4 created, 0 changed", counting only tasks the person may see); **Items left out** ("2 things said in this meeting couldn't be turned into tasks and are left out. Nothing needs to be done."), shown only above zero; **Not applied**, lines such as "Order T-shirts: 'Chris' was also named, but the name didn't match anyone in the club, so that person was not assigned.", shown only for tasks the person may see; **Registered by** (name). Each row starts with its status symbol (checkmark.circle for good, exclamationmark.triangle in red for a failed row, clock for waiting). Last, below the rows, the action from the table in rule 17 (for the registrant of a lost-Zoom meeting this is the single **Reconnect Zoom** row that also follows the reason line).
+- **Reasons shown (Transcript):** "Zoom has no transcript for this meeting. Cloud recording and audio transcript must be on." / "Zoom did not respond." / "The transcript was empty." / "The transcript was too large." / "Zoom access was lost. Jordan Lee needs to reconnect Zoom." (for the registrant: "Zoom access was lost. Reconnect Zoom to try again." with the action row **Reconnect Zoom**, which pushes SCR-16). Summary failed: "The summary could not be completed." Waiting: "No transcript yet."
+- **Actions.** **Process again** asks the service to repeat only the step that failed; SCR-05 is popped and SCR-04 shows Processing.
+- **States.** While the request is being accepted, **Process again** shows a spinner. If the request fails: red line "Couldn't start another try." under the navigation bar with **Dismiss**.
+- **Roles.** The screen is open to everyone who can see the meeting. The action follows rule 17.
+
+##### SCR-06 Tasks (list)
+- **Goal.** See every task the person may see, who has it and whether it is done.
+- **Rationale.** The to-do list offering (deck slide 6), the delegated-task notification (slide 7) and StoryMap stage 6 ("See each task's current state and history").
+- **Layout.** Large title **Tasks**; the Tasks tab shows its badge; segmented control **All tasks** / **My tasks**. Two disclosure groups: **Open and in progress** (expanded; soonest due first, no due date last) and **Done** (collapsed, with a count in its header; most recently due first; with a count of 0 the header has no chevron and does nothing). Each row, at most three lines: (1) task name with the tag **For you** if new to the person; (2) state word with symbol, and for tasks with a due date "· Due Oct 23", written "· Overdue Oct 15" in red when the task is not done and past due; (3) people by first name in alphabetical order, at most two then "+N" ("Alex, Jordan +2"; if two people share a first name their full names are used), then the **Executives only** tag for executives.
+- **Actions.** Tap a row: SCR-07. Tap a group header to expand or collapse it.
+- **States.**
+
+| Situation | What shows |
+| --- | --- |
+| All tasks, none at all | "No tasks yet. Tasks appear after a meeting is processed." |
+| All tasks, none open | Open group reads "Nothing open."; Done group shown |
+| My tasks, none at all | "Nothing is assigned to you." |
+| My tasks, none open | Open group reads "Nothing open is assigned to you."; Done group shown |
+
+  Loading and error per section 3.
+- **Roles.** Members never see executives-only tasks.
+
+##### SCR-07 Task detail
+- **Goal.** See one task's current state and who is responsible; executives can act on it.
+- **Rationale.** SM-10 (current state, dated history) and SM-09 (executive controls). It answers "track tasks and person in charge" (deck slide 7).
+- **Layout.** Inline title **Task**; first line of content: the task name, with the tag **Executives only** after it for executives when the task is executives-only. Then: **State** (word and symbol) with the gray line "State and due date come from meetings."; **Due date** ("No due date" if none); **People** (full names, or "No one is assigned yet."; for executives the action text **Assign** at the trailing edge, and the whole row opens SCR-10); **Overview**; **To-dos** (plain bullet list, not tickable; "No to-dos" if none); **History** row ("History · 2 entries" or "History · 1 entry", the number of entries the task has; chevron); **Where this came from** (rows "Weekly exec meeting · Oct 14", tappable with a chevron, or "Update on Oct 14", not tappable and without a chevron; absent if empty); and, for executives only, a last section **Executive controls** with the row **Who can see this** (blue title, current value on the right).
+- **Actions.** **History**: SCR-08. A tappable origin row: SCR-04. **Assign**: SCR-10. **Who can see this**: SCR-09.
+- **States.** Loading; Not found.
+- **Roles.** Members see everything except the executive controls. Origins follow rule 13.
+
+##### SCR-08 History
+- **Goal.** See how the task changed over time.
+- **Rationale.** SM-10, "Task tracking with dated versions". An entry is recorded when a meeting changes the task, or when a person's assignment changes (including people removed when a task becomes executives-only or when a person loses executive status), because the person in charge is part of the record. Changing visibility alone records nothing. Names of people appear because every member can see the People list.
+- **Layout.** Inline title **History**; the task name as the first line of content; entries with the newest date first; the top entry carries the tag **Current**. Each row, top to bottom: the change line, then the source and date. The change line lists only what changed, old value then new: "State: Open → In progress", "Due: Oct 20 → Oct 23", "People: Alex → Alex, Jordan", "Overview updated", "To-dos updated". The first entry reads "Created: Open · Due: Oct 23 · People: Alex". The source is "Weekly exec meeting · Oct 14", or "Changed by Alex Kim · Oct 16" for an assignment change (not tappable), or "Update on Oct 14" when the person may not see the meeting.
+- **Actions.** Tap anywhere on a row: it expands in place (the chevron turns) to show that entry's state, overview, due date, to-dos and people. Several rows can be open. The source line is plain text and does not open the meeting (use Where this came from on the task).
+- **States.** A task with one entry shows just its Created row.
+- **Roles.** Same as the task. Origins follow rule 13.
+
+##### SCR-09 Who can see this (sheet)
+- **Goal.** Let an executive decide who can see a meeting or a task, knowing the consequence first.
+- **Rationale.** SM-09 and SM-06: visibility is the control that makes the app safe for leadership content. For meetings it includes the card's optional "also apply to the tasks this meeting created".
+- **Layout.** Navigation bar: Cancel, title **Who can see this?**; the item's name is the first line of content below the bar, **Save** (disabled until the choice or the switch changes). Below, the red line when there is a failure. A segmented control **Everyone** / **Executives only**. For a meeting only: a switch **Also apply to tasks created from this meeting** (off). Below, a consequence area of reserved height; a line appears only while something differs from what is saved and disappears if the person changes it back:
+  - Task to Executives only (for Order T-shirts): "These members will be removed from this task: Jordan Lee." (or "No one will be removed.") "The removal is recorded in the task's history."
+  - Task to Everyone: "Everyone in Demo Student Club will be able to read this task. People who were removed earlier are not put back."
+  - Meeting to Executives only: "Members will no longer see this meeting at all."
+  - Meeting to Everyone: "Everyone in Demo Student Club will be able to read this meeting."
+  - With the switch on, one more line lists every task created from the meeting, Done ones included, and the effect: "These 4 tasks will also become Executives only: Book the venue, Order T-shirts, Confirm the AV rental, Send the follow-up email. Members removed from them: Jordan Lee." Going to Everyone: "These 4 tasks will also become Everyone: …". Without the switch: "Tasks from this meeting keep who can see them."
+- **Actions.** Choose, tap **Save**. Save is the only confirmation. On success the sheet closes and the screen behind shows the new value.
+- **States.** Saving: spinner on **Save**. Failure: the sheet stays open with the red line "Nothing was changed." under the navigation bar; **Save** can be tapped again.
+- **Roles.** Executives only; members never reach it.
+
+##### SCR-10 Assign people (sheet)
+- **Goal.** Let an executive put people on a task or take them off.
+- **Rationale.** SM-09: assignments are the "person in charge" the proposal promises (slide 6).
+- **Layout.** Navigation bar: Cancel, title **Assign people**, **Save**. Below: the red line when there is a failure; the task name; a search field only when the organization has more than 8 members (so it is not visible in the demo); two groups headed **Assigned** and **Others**, each alphabetical by first name. Each row: name; role label on the right; a checkmark for assignees. On an executives-only task, an ordinary member's row is disabled and shows a second line "Can't hold an executives-only task". Executives may assign themselves. A task that is Done can be assigned. Rows stay in place while editing and move between groups only after **Save**, so the list does not jump under the finger.
+- **Actions.** Tap a row to toggle its checkmark. **Save** saves all changes at once and closes the sheet.
+- **States.** Saving: spinner on **Save**. Failure: the sheet stays open with the red line "Couldn't save changes.".
+- **Roles.** Executives only.
+
+##### SCR-11 Ask
+- **Goal.** Get a trustworthy answer in everyday language, with where it came from.
+- **Rationale.** SM-12 and SM-13; the memory bank offering (slide 6) and semantic search (slide 11). Showing sources and an honest "not enough information" is what makes the answers believable.
+- **Layout.** Large title **Ask**; (Stretch) **Conversations** top left and **Start over** top right. A thread of question and answer cards, newest at the bottom, scrolling under the title; the thread is kept while the app is open and until Switch user. At the bottom, above the tab bar, the input bar: a text field "Ask about meetings and tasks" (typing stops at 1,000 characters) and **Ask** (disabled while the field is empty or an answer is Working); under it a gray line "Follow-up questions aren't remembered yet, so ask each question in full." (not shown in the Stretch build). When the keyboard is open the input bar sits directly above it and the tab bar stays behind the keyboard; a new answer scrolls into view; the thread keeps the last 20 questions. In the empty state, above the input bar: a centered line "Ask what was decided or who is doing what. Answers come from your meetings and tasks." and, under the heading **Try asking**, the two example questions as list rows (tapping a row fills the field).
+- **Actions.** Type and tap **Ask**; the field clears and the keyboard closes. Tapping an example fills the field and does not send it. Tap a row under **Sources** on an answer: SCR-12.
+- **States.** **Working:** the question appears with "Looking through your meetings and tasks…"; the field accepts text but **Ask** stays disabled. If the person leaves the tab the answer still arrives and is shown on return; after 2 minutes the card turns to the Error state. **Answered:** the answer text; (Stretch, SM-15) one line per cited task, at most three, "Right now: Book the venue is In progress, due Oct 23, Alex"; then **Sources** as rows, most relevant first, at most five. Each source row has two lines: "Book the venue · Oct 14" (the task name and the date it was recorded), then the start of the passage, "Alex will book the venue now that…". **Not enough information:** "The available records don't contain enough information to answer that." with no sources. **Error:** "Couldn't get an answer." with **Try again**, which sends the same question again and replaces the failed card's content.
+- **Roles.** Answers draw only on what the person may see, with no sign that anything was left out.
+
+##### SCR-12 Source
+- **Goal.** Show the written passage an answer relied on, and lead to the task.
+- **Rationale.** SM-13: a cited source must be readable under the task's rules without opening a meeting the person may not see.
+- **Layout.** Inline title **Source**; the task name as the first line of content; "Recorded Oct 14"; the passage in a card (the one or two sentences recorded about this task from a meeting; the demo passages are short; a longer passage shows six lines, then **Show more**, which expands the card in place); the button **Open task** (the main action, blue); a section **Where this came from** with one row: "Weekly exec meeting · Oct 14" (tappable with a chevron only if the person may see that meeting; otherwise a gray "Update on Oct 14" with no chevron).
+- **Actions.** **Open task** pushes SCR-07 onto the Ask tab's stack. A tappable origin row pushes SCR-04 on the same stack. Back returns here.
+- **States.** If the source can no longer be opened, the app shows Not found (SCR-17).
+- **Roles.** Origins follow rule 13.
+
+##### SCR-13 Organization
+- **Goal.** One place for who you are, the people, the Zoom link and registering a meeting.
+- **Rationale.** Keeps setup-like actions in one tab so the three working tabs stay about the value.
+- **Layout.** Large title (organization name); line "Signed in as Alex Kim · Leader"; the "Zoom needs reconnecting" banner row when relevant. Rows: **People** (count of everyone; chevron); **Zoom connection** (status as value, with the orange warning symbol before it when it needs attention; chevron); **Register a meeting** (action row). (Stretch) **Leave Demo Student Club** (red; for the leader disabled, shown in gray, with "Transfer leadership first, in People"). A separated section **Demo only**: **Switch user**; **Zoom link state** (value on the right); **Next question fails** and **Next Process again fails** (switches); **Reset demo data**.
+- **Actions.** Tap a row to open it. **Switch user** returns to SCR-01. **Reset demo data** asks "Restore the demo data?" with **Restore** and **Cancel**.
+- **States.** Loading, error.
+- **Roles.** Everyone sees all rows. The banner and the Zoom connection row show the same problem on purpose: the banner is a prompt, the row is the place to fix it.
+
+##### SCR-14 People
+- **Goal.** See who is in the organization and what role each has.
+- **Rationale.** SM-09: roles are the basis of visibility (deck slide 4, "Transferring executive-level organization").
+- **Layout.** Inline title **People**; a list with section headers **Leader**, **Executives**, **Members**, each ordered by name. Each row: name and, for the person's own row, "(You)" (which never opens anything); on tappable rows the blue action text **Manage** on the right; the whole row is tappable.
+- **Actions.** Tap a row with **Manage** to open SCR-15. Rows without **Manage** do nothing:
+
+| Viewer | Rows with Manage (baseline) | Rows with Manage (Stretch) |
+| --- | --- | --- |
+| Leader | Every other person | Every other person |
+| Executive, not the leader | None | Ordinary members |
+| Member | None | None |
+
+- **States.** Loading, error.
+- **Roles.** Members see the list read-only.
+
+##### SCR-15 Person (sheet)
+- **Goal.** Change a person's role or remove them.
+- **Rationale.** SM-09 (executive list) and SM-16 (Stretch).
+- **Layout.** For the leader viewing another person: navigation bar with Cancel, the person's name, **Save** (disabled until something changes); the red line when there is a failure; a segmented control **Role** (**Member** / **Executive**); a consequence line that appears after a change: to Executive: "Jordan Lee will see executives-only meetings and tasks and can change who sees what."; to Member: "Jordan Lee will lose access to executives-only meetings and tasks and will be removed from executives-only tasks."; (Stretch) below, the red action rows **Transfer leadership** (any member or executive) and **Remove from organization** (ordinary members only; for an executive it is shown disabled, with the reason "Set the role to Member and save first."). The red rows act at once and drop any unsaved role change. For a non-leader executive viewing an ordinary member (Stretch): the navigation bar has **Done** instead of Cancel and Save, and the sheet shows only the person's name, role and the red row **Remove from organization**.
+- **Actions.** **Save** applies the role. **Transfer leadership** opens an alert, title "Transfer leadership to Jordan Lee?", message "Jordan becomes the leader and an executive, and you stay an executive. Only the new leader can hand it back.", buttons **Transfer** and **Cancel**. **Remove from organization** opens an alert, title "Remove Jordan Lee?", message "Jordan loses access to Demo Student Club and is removed from its tasks.", buttons **Remove** and **Cancel**.
+- **States.** Saving: spinner on **Save**. Failure: the sheet stays open with the red line "Nothing was changed.". After a leadership transfer the sheet closes and the People list shows the new leader under **Leader** and the former leader (the viewer) under **Executives**.
+- **Roles.** Leader and (Stretch) executives only.
+
+##### SCR-16 Zoom connection
+- **Goal.** Know whether meetings can be received and fix it if not.
+- **Rationale.** SM-01: the pipeline depends on this link, and failure must be visible (SM-07).
+- **Layout.** Inline title **Zoom connection**; a status line (**Connected as** name / **Needs reconnecting** / **Not connected**); the sentence "Meetings are received through your Zoom account. If it isn't connected, new transcripts won't arrive."; **Connect Zoom** when not connected; **Reconnect Zoom** when it needs reconnecting, and as a secondary action row when connected (it asks Zoom to confirm the link again; it does not disconnect); footnote: "Each meeting uses the Zoom link of the person who registered it. This is your link."
+- **Actions.** Tap the button: the Zoom sign-in sheet opens (SCR-20 in the demo).
+- **States.** Waiting for Zoom: the button is replaced by a spinner. Cancelled: red line "Zoom was not connected." ("Zoom was not reconnected." when it needed reconnecting) with **Dismiss**; failed: "Zoom did not confirm."; the status is unchanged. Success: the status line shows **Connected as**, plus "Meetings that were waiting on this will be tried again." only if some were; the screen stays open, and Back returns to where the person came from (when it was pushed inside the Register sheet, it returns to the form by itself).
+- **Roles.** Each person manages only their own connection.
+
+##### SCR-17 Not found
+- **Goal.** Show the same screen for something that is gone and something the person may not see.
+- **Rationale.** SM-06 requires access to be denied without substituting another record; the hidden-means-absent rule (section 3, rule 13) makes the words give nothing away.
+- **Layout.** A pushed screen shown in place of the one the person tried to open (that screen is not left on the stack), with the system Back button; symbol "questionmark.circle"; title **Not found**; "This item isn't available."
+- **Actions.** Back (system) returns to the screen before it, refreshed. If the item becomes unavailable while a sheet is open, the sheet shows its failure line instead ("Nothing was changed." or "Couldn't save changes.").
+- **States.** None.
+- **Roles.** All.
+
+##### SCR-18 Connect Zoom (gate)
+- **Goal.** Make connecting Zoom the one required step before the app can be used.
+- **Rationale.** SM-01: an account is active only after Zoom consent, and sign-in alone does not count. Zoom is the data source, so this step is part of the value.
+- **Layout.** A root screen with an inline title **Connect Zoom**; the sentence "Ingenious Meetings reads your Zoom meeting transcripts. Connect your Zoom account to continue."; **Connect Zoom** (the only blue button); a blue action row **Back to demo users** (demo only).
+- **Actions.** Tap **Connect Zoom**: the Zoom sign-in sheet opens (SCR-20). **Allow**: the Meetings tab opens. **Back to demo users**: SCR-01.
+- **States.** Waiting for Zoom: spinner in place of the button. Cancelled or failed: red line "Zoom was not connected." under the navigation bar with **Dismiss**, button remains. If the link drops later in a session the gate does not return; the banner is used.
+- **Roles.** Everyone whose Zoom is Not connected.
+
+##### SCR-19 Conversations (Stretch, sheet)
+- **Goal.** Return to a saved conversation.
+- **Rationale.** SM-14: follow-ups only make sense with history.
+- **Layout.** Navigation bar: **Done** (top right), title **Conversations**. List newest first: the first question and the date. Swipe a row to **Delete**.
+- **Actions.** Tap a row: the current thread is saved, that conversation replaces it in Ask, and the sheet closes. A thread is saved when it is replaced, started over, or the person switches user.
+- **States.** Empty: "No saved conversations."
+- **Roles.** A person sees only their own conversations.
+
+##### SCR-20 Zoom sign-in (demo stand-in, sheet)
+- **Goal.** Let a tester complete or refuse the Zoom connection without a real Zoom account.
+- **Rationale.** The real step is a Zoom web page outside the app; this sheet makes both outcomes testable.
+- **Layout.** Navigation bar title **Zoom**; the sentence "Ingenious Meetings wants to read your meeting transcripts."; two buttons **Allow** (blue) and **Cancel** (gray) in the body, because it stands in for a web page. When it is started from the Register sheet it opens over that sheet.
+- **Actions.** **Allow**: the sheet closes and the connection is confirmed. **Cancel**: the sheet closes and the cancelled path shows.
+- **States.** None.
+- **Roles.** Everyone.
+
+---
+
+#### 9. Traceability: StoryMap card to screens
+
+| Card | Screens |
+| --- | --- |
+| SM-01 | SCR-18, SCR-20, SCR-16, SCR-13, banners on SCR-02 and SCR-13 |
+| SM-02 | SCR-03, SCR-02 |
+| SM-03, SM-04 | SCR-02 (badge), SCR-04, SCR-05 |
+| SM-05 | SCR-04, SCR-05, SCR-06, SCR-07 |
+| SM-06 | Every list and detail screen (section 3, rules 12 and 13), SCR-17 |
+| SM-07 | SCR-02 (badge), SCR-04, SCR-05, SCR-16 |
+| SM-08 | SCR-04 (tags), SCR-05 (tasks found), SCR-07 (Where this came from) |
+| SM-09 | SCR-07, SCR-09, SCR-10, SCR-14, SCR-15 |
+| SM-10 | SCR-06 (For you), SCR-07, SCR-08 |
+| SM-11, SM-12 | SCR-11 (no screen of their own) |
+| SM-13 | SCR-11, SCR-12 |
+| SM-14 (Stretch) | SCR-11 (Conversations, Start over), SCR-19 |
+| SM-15 (Stretch) | SCR-11 ("Right now" lines) |
+| SM-16 (Stretch) | SCR-15, SCR-13 (Leave) |
+
+---
+
+#### 10. Assumptions to check
+
+1. One organization is active at a time; creating and choosing organizations are not designed, so the founder-becomes-leader rule and cross-organization separation are not visible in this prototype.
+2. No real Zoom meeting is needed to test; everything runs on the prepared data in section 5.
+3. The real Zoom sign-in is a web page outside the app; the demo uses the stand-in sheet SCR-20.
+4. Notifications are limited to the two tab badges; there are no push notifications.
+5. The text recorded about a task is visible to anyone who may see the task, even when it came from an executives-only meeting (rule 13). The team should confirm this is the intended privacy policy. The line "Update on Oct 14" tells a member only that the task changed that day, not that a hidden meeting exists.
+6. Whether a task is completed is known only from what later meetings say; a person cannot mark a task Done.
+7. Executives registering a meeting default to **Everyone**; the safer default for confidential content is a product decision to confirm.
+
+---
+
+### Exhibit G-DA: Summary of all Goldfish 1 output (usability critique of E-DA)
+
+**Who.** Goldfish 1 was six brand-new sessions, each acting as a Principal Native Mobile UI/UX Developer and given only the current E-DA. For every screen each session gave its purpose, the most obvious tap and whether the transition is ambiguous, the top three visual elements in order, and up to three confusing things, then listed gaps and questions.
+
+| Round | Version reviewed | Verdict | What dominated the findings |
+| --- | --- | --- | --- |
+| 1 | v1 | Substantial | The "hidden means absent" rule was contradicted by History, Mentioned in, chips and passages; controls were named but never placed; save, confirm and absent-versus-disabled patterns differed from sheet to sheet |
+| 2 | v2 | Substantial | Hidden content handled three different ways; who may remove a member; manual task changes versus "left out"; missing state machines and demo reset; success outcomes missing |
+| 3 | v3 | Substantial | Prototype behavior and data unspecified; Switch user wiped the data so roles could not be compared; error lines "above" a button that sits in the navigation bar |
+| 4 | v4 | Substantial | Red-line position collided with helper text; custom parts versus "standard controls only"; Ask thread leaked an executives-only answer across Switch user; no passage text; duplicate-looking citations |
+| 5 | v5 | Substantial | Almost entirely internal contradictions and test-data mistakes (3 new tasks versus 4; "no one assigned" versus Jordan assigned); unreachable error states; request for wireframes |
+| 6 | v6 | Substantial ("I could build roughly 80 percent of this tomorrow") | Small contradictions and wrong examples; one product decision (the visibility policy) that the spec itself flags |
+
+**How the design changed because of it.** The spec gained a single rule for what a member may learn about an executives-only meeting; one confirm-and-save pattern for every sheet; a fixed navigation rule (the app never switches tabs by itself); a status table with words, symbols and colors; a full prototype section with seed meetings, tasks, overviews, passages, scripted timers, Ask answers and Demo only controls; tab badges as the only notifications; explicit empty-state grids; a Zoom gate and a stand-in sign-in sheet so both outcomes can be tested; and a role-by-reason table for recovering a failed meeting.
+
+**What was not resolved.** The reviewers kept returning "Substantial" because each round found fresh small contradictions or wanted more detail, not because the structure was in doubt. The loop was stopped after round 6 for time. The last round's findings were fixed in v7 but not re-reviewed by a seventh fresh session. One decision remains for the team: whether text recorded about a task may be shown to members when it came from an executives-only meeting (assumption 5 in E-DA).
+
+**Later changes.** After this loop, E-DA moved to v8 and v9 because of Goldfish 3's review of the mockups (G-DC): the rule wording for tags, the Updated row, destructive actions and disabled bar buttons, a digit hint and Done key on the number pad, and a disabled Remove row with a reason. Goldfish 1 did not review those two versions.
+
+#### Round records
+
+These are condensed records of each fresh reviewer's report (the reviewers' full replies were returned to the coordinating session and not kept as files); each record lists the verdict, the main problems and the other findings.
+
+##### Goldfish 1, round 1 (Principal Native Mobile UI/UX Developer; given only E-DA v1)
+
+**Verdict: Substantial.** The reviewer read every screen and listed purpose, main tap, visual order and up to three confusions each, then a gap list. This file keeps the findings that drove the revision.
+
+**Three most important problems**
+1. "Hidden means absent" was contradicted by the spec's own screens: History source names, "Mentioned in", source chips and the evidence passage could expose an executives-only meeting's name, date or text.
+2. Controls and behaviors were referenced but never placed or defined: the Assign button, New conversation and Earlier conversations, the reconnect banner, Departments and People chips, the "system search sheet", the button when Zoom is Connected, how Ask threads behave, and any way to switch the demo user.
+3. Save, confirm and disabled-versus-absent patterns were inconsistent across SCR-03, 09, 10 and 15, and "top of list" conflicted with "newest first".
+
+**Misreads (each is a clarity problem)**
+- "SCR-02 to SCR-04" read as a range including the Register sheet.
+- "Confirm in the sheet" read as a second dialog; Save is the only control.
+- "Chevron only for executives" read as "members don't see the row".
+- "Tap Assign" with no Assign button in the layout.
+- "Everyone else sees the reason and no button" read as "cannot open See details".
+- "Earlier conversations" assumed to live in the Ask tab.
+- Departments and People chips: purpose unclear.
+- Evidence to Task detail: which tab's stack?
+
+**Per-screen findings (short form)**
+- SCR-01: app name never given; no way to switch user; two equal buttons against the one-accent rule.
+- SCR-02: "newest first" versus "appears at the top"; status third in each row; Waiting meetings sort above Ready ones; "Problem" vague; no timeout for Waiting.
+- SCR-03: Departments and People unexplained; disabled segment cannot show a sentence on tap and contradicts "hidden means absent"; digit rule (9 to 11) versus when Register enables; default visibility unstated; landing place when opened from Organization.
+- SCR-04: tasks (the payoff) last and an admin row first; Waiting copy wrong for a future meeting; "Not found" never designed; no route to SCR-05 from a Ready meeting.
+- SCR-05: "items" undefined; unmatched row orphaned for Ready meetings; overlapping status words; who registered a meeting not shown; what Try again redoes; retry limit.
+- SCR-06: no sort or grouping; row crams five things; initials break "names, not codes"; no state filter.
+- SCR-07: Assign has no location; read-only to-dos look tappable; People too low; "Mentioned in ... tap only if visible" implies hidden names are shown.
+- SCR-08: date of a manual change; exec-only meeting name leaks as a source; what counts as a version; no "current" marker.
+- SCR-09: Save versus confirmation unclear; no warning for Executives only to Everyone; title does not name the item; radio rows versus segmented control elsewhere.
+- SCR-10: no Cancel; saves per tap or on Done; wall of repeated disabled text; unassign confirmation; dismiss with unsaved changes.
+- SCR-11: one question or a thread; example questions send or fill; cancel and concurrent questions; which five sources; "Ask again" versus "Try again"; field listed last.
+- SCR-12: destination stack and Back; leak of passage and date; "passage" undefined; SM-15 placement.
+- SCR-13: Register row opens a sheet but looks like a push row; Zoom status too quiet; "who am I signed in as" nowhere.
+- SCR-14: "system search sheet of known people" does not exist on iOS; plain executive taps a person and gets an empty sheet.
+- SCR-15: example sentence cannot occur in the demo; consequence sentences missing; sheet types overloaded.
+- SCR-16: three statuses, two button labels; Connected state button; real Zoom login in the demo; reconnect banner undefined.
+
+**Gaps and questions (grouped)**
+App name and symbols; switching user; shared screens across tabs and Back; one rule for what a member may see about an executives-only meeting; location of Assign, New conversation, Earlier conversations, reconnect banner and Not found; registration details (defaults, demo numbers, landing); Zoom ownership; retry rules; saving and confirming; disabled versus absent; Ask behavior; task sorting and editing; people-management edge cases; refresh interval; Dynamic Type and VoiceOver; Not-found and Welcome wording; consequence sentences.
+
+##### Goldfish 1, round 2 (fresh session; given only E-DA v2)
+
+**Verdict: Substantial.** The structure (four tabs, sheets, role rules) was judged buildable, but with many guesses.
+
+**Three most important problems**
+1. Contradictions in the permission and hidden-content rules: hidden meetings were handled three different ways (Mentioned in, History, Source); who may remove a member (Flow 8 versus SCR-14); whether manual task changes exist (Section 2 versus SCR-08); Flow 3 versus SCR-04 order.
+2. Missing state machines and untestable demo paths: meeting status transitions and timeouts, Upcoming versus Past, what a "visit" is, unreachable Zoom failure states, no successful Add member, no demo reset.
+3. Missing success outcomes and visual detail: what happens after Save, Done and Add; where the banner goes; where Register lands; no hierarchy, symbols or row anatomy.
+
+**Misreads (clarity problems)**
+- Flow 3 said summary then tasks; SCR-04 put tasks first.
+- "Upcoming (soonest first; Waiting meetings)" read as "only Waiting".
+- Sources "nearest first" read as nearest in date.
+- SCR-15 role line unclear about whose role changes.
+- Flow 8 versus SCR-14 on removing members.
+- Rule 11's example read as a member viewing an executives-only task.
+- "Example questions" in section 5 not tied to the Ask screen.
+- Banner on Meetings pointing at a screen drawn only under Organization.
+- "Retrying" state on SCR-05 unreachable because SCR-04's Processing state had no Processing details row.
+
+**Notable per-screen findings**
+- SCR-01: button styling; static role lines; no demo reset.
+- SCR-02: sections undefined; one empty state for two sections; banner shown to members.
+- SCR-03: spaces and dashes; no demo trigger for two errors; link to SCR-16 from a sheet.
+- SCR-04: no Processing details row while Processing; "People" meaning; tasks empty state.
+- SCR-05: audience; reasons never listed; unmatched line has no action.
+- SCR-06: no symbols named; collapsed Done versus My tasks empty; same first names; no overdue marker.
+- SCR-07: nine blocks without emphasis; Who can see this far from People; empty states.
+- SCR-08: sorted by recorded time but shows meeting date; manual versions; change-line format.
+- SCR-09: success outcome missing; consequence line on open; Try again as text.
+- SCR-10: reason on item; Cancel versus swipe; search with four people.
+- SCR-11: "visit"; polling lag; leaving the tab; thread looks like a conversation.
+- SCR-12: "notes" undefined; meeting link missing; "no longer available" differs from Not found.
+- SCR-14: removal path; no "you" marker.
+- SCR-15: options table missing; fixed example names inconsistent with demo roles.
+- SCR-16: reconnect failure; unreachable states in the demo.
+- SCR-17: two back controls; wording hints something exists.
+- SCR-18: no demo email that matches; account-probing privacy note; Add location.
+
+##### Goldfish 1, round 3 (fresh session; given only E-DA v3)
+
+**Verdict: Substantial**, with the findings shifting from design contradictions to prototype behavior and testability.
+
+**Three most important problems**
+1. The prototype's behavior and data were not specified: what changes a meeting's status, what registering creates, what Ask answers to an arbitrary question, which tasks come from which meetings and what each version contains.
+2. The demo could not show its own point: Switch user wiped the data, so comparing roles, the non-leader executive view, overdue tasks and the error and reconnect states were unreachable.
+3. Several patterns could not be built as written or contradicted each other: a red line "above" a button that sits in the navigation bar, failure text inside a system alert, rule 12 versus Try again for the registrant, chevron meaning (push versus expand), SCR-05 row order.
+
+**Misreads**
+- Switch user "to compare roles" versus "restores data".
+- SCR-05 failed row "directly above Try again" while Registered by was last.
+- "Above its button" with the button in the nav bar.
+- Stretch "History" on Ask read as the task History screen.
+- "Waiting" versus "Waiting for transcript"; "(Stretch)" placed on options and on a viewer; "Open" used four ways; Mentioned in to meeting missing from the diagram; "Who can see this" only under Ready.
+
+**Other per-screen findings**
+- SCR-02: status-first rows versus name-first in SCR-06; banner position; Problem meetings sink in a date-ordered list.
+- SCR-03: footer help comes too late; generic failure not listed; where to find the number.
+- SCR-04: single Problem sentence wrong for most reasons; Visible-to line duplicates the row; fix is two taps away.
+- SCR-05: no In progress value; no summary-failure reason; "matched" is not plain English; reconnect advice wrong for a viewer who is not the registrant.
+- SCR-07: Assign should read Edit once people exist; controls mixed into data; "Mentioned in" and "version" read badly.
+- SCR-08: sort versus displayed dates; whole People list versus only what changed; policy on passages from executives-only meetings.
+- SCR-09: understated effect of a meeting going Executives only.
+- SCR-10: role label versus disabled reason; search untestable with four people.
+- SCR-11: "answered on its own" versus Flow 9; History screen undefined; character limit behavior; field clears.
+- SCR-15: alert cannot hold a failure line; leader removing an executive; irreversible transfer wording.
+- SCR-16: Reconnect while Connected; explanation unwritten; all states unreachable in the demo.
+- SCR-17: symbol; pushed screen versus in-place; item vanishing while a sheet is open.
+- SCR-18: Return key; edit after match; "account" with no accounts.
+- Platform: minimum iOS, VoiceOver beyond status-first, Dynamic Type cap; rationale citations not resolvable inside the file.
+
+##### Goldfish 1, round 4 (fresh session; given only E-DA v4)
+
+**Verdict: Substantial**, but the reviewer called the document "unusually detailed for a prototype spec"; the remaining findings were contradictions in error and transition rules and gaps in prototype data.
+
+**Three most important problems**
+1. Error and transition rules contradicted themselves or were incomplete: the red failure line collided with the helper text under the title on SCR-03; durations were missing; rule 3 said "standard controls only" while the spec needed banners, tags, cards and a docked input bar; Try again on SCR-04 and the Connect Zoom link from the Register sheet were undefined.
+2. Prototype data and the Switch user rules were incomplete: missing overviews, to-dos and source passages; undefined behavior for unscripted meeting numbers; the Ask thread persisted across Switch user and leaked an executives-only answer; Welcome sublines and the Zoom link control scope undefined; Reset vague.
+3. The core trust flow (Ask, Source, Task) was under-designed: citations looked like duplicates, the passage came before the task it belongs to, the main action was last, three exits, and no passage text.
+
+**Misreads:** the composed meeting title read as a single string; "Taken from Zoom" versus "Untitled meeting"; four sign-in users read from the people table; "History · 2 changes" counting creation; two red-line positions on SCR-03; example questions read as "tap to ask".
+
+**Other findings:** pushed detail titles (large or inline) unspecified; "From meetings" header contradicts rule 13; "Edit" reads as editing the task; History shows only new values for due date and people; "Updated" tag says nothing about what changed; Reconnect Zoom while connected does nothing visible; a non-registrant executive sees Try again that cannot work after lost Zoom access; SCR-15 alert has no name and uses "Confirm"; no path from leader to remove an executive; SCR-19 sheet or push, delete, and what happens to the current thread; Waiting polls forever; the diagram missing arrows.
+
+##### Goldfish 1, round 5 (fresh session; given only E-DA v5)
+
+**Verdict: Substantial**, but the findings were now almost entirely internal contradictions and test-data mistakes that the author could fix, plus a request for wireframes.
+
+**Three most important problems**
+1. Rules contradict each other exactly where a builder must choose: tabs never switch, yet "View in Meetings" sat on the wrong tab; rows capped at three lines but required to wrap; Try again "disabled" in one place and "absent" in another; orange and red used where the color rule did not allow; a "Look up" button that no longer exists.
+2. The prototype's own data did not match its text, and several states could not be reached: the General meeting report said 3 new tasks while four came from it; the "Not applied" example said no one was assigned while Jordan was; Not connected, cancelled sign-in, lost Zoom access and the "Zoom isn't connected" register error were unreachable.
+3. Conditional logic was scattered over rationale lines, flows and footnotes, with no wireframes; controls were inconsistent between screens (Who can see this at the top of meetings and the bottom of tasks; Assign inline versus Executive controls).
+
+**Misreads:** "Meeting registered. View in Meetings" read as a tab switch; the Meetings badge read as "unread"; "Not applied ... tasks the person may see" read as "assigned to the person"; "three users" versus four people; SCR-18 missing; "disabled" versus "absent"; the stale "Look up"; Who can see this placed differently.
+
+**Other findings:** SCR-03 helper paragraph outranks the field and a number pad cannot type spaces; gate has no exit and no Dismiss; "Process" retry button above the reason; SCR-04 "Updated" tag limited to one field; History rows for role changes; SCR-09 Save disabled when only the apply-to-tasks switch is on; SCR-10 rows move only after Done; Ask Stretch buttons collide in name with History and the New tag; Error Try again replaces or adds a card; SCR-15 for a non-leader executive has a Save that can never enable; SCR-16 back destinations; SCR-17 "replaces"; SCR-19 Done versus Cancel; Meetings registered by others and the New tag; today as a constant.
+
+##### Goldfish 1, round 6 (fresh session; given only E-DA v6)
+
+**Verdict: Substantial**, in the reviewer's words "I could build roughly 80 percent of this tomorrow". The remaining findings were small contradictions, wrong examples and a few undefined behaviors.
+
+**Three most important problems**
+1. The visibility policy is a product decision that the spec flags itself (task text from executives-only meetings is visible to anyone who may see the task; "Update on Oct 14").
+2. Some actions completed silently: registering from the Organization tab showed nothing.
+3. Internal contradictions and wrong examples: Try again versus the Ask button rule; orange outside the banner; Sam Rivera listed as a member removed from a task; Jordan's Zoom state; "Done" meaning four things; Stretch items mixed into baseline layouts; Cancel versus Close.
+
+**Other findings:** the Flow 4 role table was not self-contained; "New" meant three things; the "Updated" tag listed at most two fields; task rows in a meeting showed no state; the Reconnect Zoom action on the meeting screen had no destination; "Processing again" was nearly unreachable; the SCR-09 example contradicted the seed data; the SCR-10 button said Done while SCR-09 said Save; a stale Look up reference; a garbled sentence in SCR-08's rationale; Leave versus Demo only order; the diagram missed two arrows.
+
+**Disposition:** every item above except the visibility policy was fixed in v7. The policy is recorded as assumption 5 for the team.
+
+---
+
+### Exhibit G-DB: Summary of all Goldfish 2 output (product quality audit of E-DA)
+
+**Who.** Goldfish 2 was three brand-new sessions acting as a Product Quality Auditor, each given the current E-DA, the Project Proposal deck text, the StoryMap's cards and image, and the look-and-feel preference. Each listed discrepancies under Coverage, Conflicts (with the look and feel or Apple's guidelines) and Extras (anything the inputs do not require, including hardening and standard supporting flows).
+
+| Round | Version reviewed | Verdict | Main findings |
+| --- | --- | --- | --- |
+| 1 | v4 | Substantial | Zoom was only a repair screen, not a required step; no reaction to a failure for whoever added the meeting; thin processing report; missing "also apply to tasks" choice; no leave action for the leader; three equal blue buttons; extra colors; a redundant sheet-then-alert; errors that vanish after five seconds; a forced tab switch and animation; Add member by email is outside the StoryMap |
+| 2 | v5 | Substantial | All 16 cards mapped to screens; remaining: a count that could include an executives-only task; data that contradicted itself; a stale button reference; red used for actions the color rule did not allow; the gate had no exit; the "View in Meetings" line contradicted "no tab switching"; unreachable failure states |
+| 3 | v6 | Substantial | Every card that needs interaction has a screen except organization creation and choice; more colors than one accent; contrast; custom error line; silent success from the Organization tab; scripted failures made the main flow look broken; whole rows not tappable; Proposal items left out |
+
+**How the design changed.** Zoom connection became a required gate (SCR-18) with a stand-in sign-in; the processing report gained tasks found, items left out and not-applied assignments, filtered by role; the meeting badge and the "For you" tag give whoever added a meeting or a task a signal; the visibility sheet gained "also apply to tasks"; Add member and the Stretch extras were trimmed or labeled; the palette was reduced to red for problems, orange for the banner, and gray otherwise; confirmations were unified; scripted failures moved behind Demo only switches; whole rows became tappable; and the Organization-tab registration shows a plain line.
+
+**What stays on purpose.** The Proposal items the StoryMap excludes (scheduling and calendar, file upload and organizing, editing summaries, push notifications, chat integrations, points) are listed in Section 2 with the reason. Creating and choosing organizations is not designed, so the founder-becomes-leader and cross-organization rules are not visible in this prototype. The demo scaffolding is labeled as test scaffolding, not product scope. The loop was stopped after round 3 for time; the final round's items were fixed in v7 without a fourth audit.
+
+**Later changes.** After this audit, E-DA moved to v8 and v9 because of Goldfish 3's review of the mockups (G-DC), with small wording and control changes. Goldfish 2 did not audit those two versions against the Proposal and the StoryMap.
+
+#### Round records
+
+These are condensed records of each fresh reviewer's report (the reviewers' full replies were returned to the coordinating session and not kept as files); each record lists the verdict, the main problems and the other findings.
+
+##### Goldfish 2, round 1 (Product Quality Auditor; given E-DA v4, the Proposal, the StoryMap and the look-and-feel)
+
+**Verdict: Substantial.** The core path (connect, register, status, summary, tasks, ask, controls) is covered end to end. The gaps are the Zoom-gated account step, several report and notice moments, and Proposal items with no design and no "Left out" entry.
+
+###### A. Coverage gaps
+- SM-01: Zoom is a required step before an account is active; the spec only offers a repair screen after the person is in. "Not connected" is never prompted.
+- SM-07: reconnecting Zoom does not visibly restart the meeting.
+- SM-04 and SM-07: the final error is meant to be reported to whoever added the meeting; the spec shows only a passive Problem status.
+- SM-05: the processing report is thin (no count of new tasks, no problems list).
+- SM-09 and SM-10: ineligible or ambiguous assignees "are reported"; nowhere does a person learn that.
+- SM-09 step 6: the optional "also apply to the tasks this meeting created" choice is missing from SCR-09.
+- SM-16: the leader cannot leave before handing over (no leave action); transferring to an ordinary member takes two steps.
+- SM-02, SM-06, SM-08: organization choice and founding are not designed (deliberate).
+- SM-02 and SM-04: what later occurrences of a recurring meeting look like.
+- SM-14 (Stretch): the Stretch version of Ask is not described; no way to remove a saved conversation.
+- Proposal: event scheduling and calendar view; editing summaries, file upload and file organization; knowing a task is completed; notification for delegated tasks; points system and third-party event tracking (not named in "Left out").
+
+###### B. Conflicts with the look-and-feel or Apple HIG
+- Three equal filled blue buttons on Welcome against one accent and one prominent button.
+- Extra colors (green, red, orange) on top of blue; blue on non-tappable status text; low contrast of small gray, green and orange text.
+- Action sheet followed by an alert is redundant; "Confirm" is not a specific verb.
+- Error lines that vanish after five seconds.
+- Forced tab switch and highlight animation after registering.
+- Square-and-pencil as a "opens a sheet" marker is non-standard.
+- Connect Zoom link inside the Register sheet closes it and discards input without the Discard prompt.
+- Long segmented labels truncate at larger sizes.
+- Welcome tagline and app name read as a splash.
+- Absent versus disabled used inconsistently.
+- Row density.
+
+###### C. Extras not required by the Proposal or StoryMap
+- Sign-in stand-in and user switching; the Demo only section.
+- Add member by email (the StoryMap puts a full membership-management interface out of scope).
+- Design detail beyond the cards: the Not found screen, absent versus disabled rules, Retrying state, two-minute timeout, one-question rule, polling, 1,000-character limit with counter, My tasks remembered choice, "+N" and same-first-name rule.
+- Current state block on Source (SM-15 is about the answer).
+- Assignment changes recorded in History.
+
+##### Goldfish 2, round 2 (Product Quality Auditor; given E-DA v5, the Proposal, the StoryMap and the look-and-feel)
+
+**Verdict: Substantial**, but the auditor found that all 16 StoryMap cards map to screens and the traceability table holds. Remaining issues: contradictions inside the spec, a count leak, some hardening the spec says it excludes, and a few look-and-feel and HIG conflicts.
+
+###### A. Coverage
+- Proposal items with no screen: editing summaries, uploading and organizing files; event scheduling and calendar display (Section 2 should cite the exact StoryMap exclusion); notification for delegated tasks only as a badge; completion known only from later meetings (consistent with SM-10).
+- SM-06 founding and SM-02 organization selection have no UI (acknowledged).
+- The failure paths exist but are unreachable in the prototype (sign-in sheet always succeeds; no scripted failure for Try again, Ask or Save).
+- SCR-05 "Tasks found" and "Items left out" counts are not filtered by role and could include an executives-only task (breaks rule 13 and SM-06).
+- SCR-05 has no meeting time; departments appear nowhere.
+- Data inconsistency: the General meeting report says "3 new" but four tasks came from it.
+- The "Not applied" example names "Chris", yet the task shows Jordan, Jordan's passage and answer.
+- Tags cover only Updated state, due date and people, not overview or to-dos.
+
+###### B. Conflicts
+- A second accent (orange) in the banner and Zoom row; custom tags and cards with fixed fills may not adapt to dark mode; six non-problem states all gray and low contrast.
+- A chevron on rows that open a sheet signals a push on iOS.
+- Rows capped at three lines versus wrapping under Dynamic Type; segmented labels may truncate.
+- The numeric keypad has no Return key and no way to reach Title.
+- SCR-20 gate has no exit.
+- SCR-15 Stretch sheet shows Save that can never enable when the only action is Remove.
+- "Discard changes?" should be an action sheet.
+- Red used for Leave, Transfer and Remove although rule 14 limits red to problems and overdue.
+- "No extra message on success" versus the "Meeting registered" line.
+- Rule 8 mentions a Look up button that no longer exists.
+- Try again disabled versus absent for the same case; "Try again" used for three different things.
+- Screen ids jump from SCR-17 to SCR-19.
+
+###### C. Extras
+- Demo scaffolding (Welcome, Demo only section, scripted timers) is not product scope.
+- Information hiding beyond SM-06 (rules 12 and 13, Not found), polling, timeouts, one-question rule, character limit, Retrying state, search threshold, conversation delete, Reconnect while connected, All/My switch and overdue marking, a second registration entry point, assignment entries in History, Members list visible to members.
+- Members, Person, Leave, Remove and Transfer sit close to the StoryMap's out-of-scope "full membership-management interface" (Stretch parts are marked).
+
+##### Goldfish 2, round 3 (Product Quality Auditor; given E-DA v6, the Proposal, the StoryMap and the look-and-feel)
+
+**Verdict: Substantial.** Every StoryMap card that needs a person to interact has a designed screen, except the organization-creation and organization-choice parts of SM-06 and SM-02. The larger gaps are against the Proposal, which the spec leaves out on purpose and cites.
+
+###### A. Coverage
+- SM-06 founding and SM-02 organization choice have no UI (acknowledged); SM-01 has no "Zoom account does not match" message; the report omits departments and tentative or ambiguous assignees; stuck Waiting or Processing meetings have no "taking longer" state; the error to the person who added the meeting is only a badge; Ask answers only on three keywords.
+- Proposal items left out and cited: scheduling and calendar, editing summaries and files, marking work done, push notifications, chat integrations, points, leadership handover in the baseline.
+
+###### B. Conflicts
+- More colors than one accent; low contrast of gray status and tags; a custom red line instead of system patterns; silent success from the Organization tab; whole rows not tappable (Manage, Assign); gray tappables and buttons in the body (SCR-18, SCR-20); a long wrapping title on SCR-09; Cancel versus Close on view-only sheets; Try again versus the Ask button; mixed confirmation styles.
+
+###### C. Extras
+- Demo scaffolding and scripted failures in the main flow ("the hero flow will look broken"); polling, timeouts and limits; overdue marking, All/My switch, History entries for assignment changes, read-only People list, Reconnect while connected, example questions, title override, duplicate entry points, the badge shown to all executives (the audience is an open decision), Start over and delete in Stretch.
+
+**Disposition in v7:** scripted failures moved behind Demo only switches; Ask got a "decid" answer; whole rows tappable; SCR-09 title shortened; Done on view-only sheets; silent success fixed; contrast wording tightened; the rest are accepted exclusions or open decisions cited in the spec.
+
+---
+
+### Exhibit E-DB: Screen Mockups for Usability Testing (index)
+
+The 242 screens are in the repository folder [docs/ux/screens](https://github.com/JackTaylor42/Ingenious/tree/main/docs/ux/screens) (`svg/` for the vector files, `png/` for previews). The flow map below is [flow-map.svg](https://github.com/JackTaylor42/Ingenious/blob/main/docs/ux/screens/flow-map.svg).
+
+![UI/UX flow map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/ux/screens/flow-map.png?raw=true)
+
+**Source:** E-DA version 9 (UX interactions specification). **Files:** 242 SVG files in `docs/ux/screens/svg/`, one per screen state, iPhone portrait 390 by 844 points; PNG previews of every file are in `docs/ux/screens/png/`; everything is produced by `docs/ux/screens/gen_screens.py`.
+
+**Conventions.** Each file is a standalone, minimal, low-fidelity screen with no arrows, callouts or annotations. Tab roots use a large title; pushed screens use a short inline title that names the kind of screen ("Meeting", "Task", "Source", "History", "People", "Processing details", "Zoom connection") with the item's full name as the first line of content, and a short Back label naming the screen or tab it came from (it falls back to "Back" when the full label would crowd the centered title). Sheets show a grabber, Cancel at top left and the confirming action at top right (plain secondary-label text when disabled) over a dimmed strip of the screen behind; the Register form is an inset grouped form with the label at the left of each row. Blue is used only on tappable things, red only for problems, overdue and destructive actions (plus the Meetings tab badge, which counts Problem meetings), and orange only for the banner fill and the warning symbol. The Tasks tab badge is dark gray because E-DA allows red only for those three meanings; switches are green when on (system color). Empty, error and Not found states share one pattern: a centered symbol, one sentence and, where it helps, one blue button. Rows that push show a right chevron; rows that expand in place show a down chevron that turns up when open. Symbols are simple line stand-ins for the SF Symbols named in E-DA rule 14; in SCR-05, "Not applied" and the zero-count "Tasks found" row use a neutral gray circle with a dash as a stand-in, because E-DA names symbols only for good, failed and waiting rows, and "Registered by" has no symbol. Rows are at least 60 points tall and every tappable control at least 44 points (segmented controls are drawn 44 points tall; the Ask button is a 64 by 44 pill); text wraps instead of truncating, and tag text is in the primary label color. A full-width pink line under the navigation bar is the failure line with its Dismiss button; a disabled button keeps secondary-label text with a thin outline. A screen that is longer than the phone is drawn in full and the viewport clips it at the tab bar; a thin scroll indicator sits at the right edge and a second file with the suffix `-scrolled` shows the same screen scrolled to its end, with content running up under a navigation bar that is a 92 percent white fill with a hairline. Ask threads are shown scrolled so the newest card is visible. Four screens (Tasks, a Ready meeting, a task and an answered question) are also drawn at an accessibility text size, about 1.5 times larger. Dates show month and day only, "today" is Oct 16, and meetings whose time E-DA does not give are shown at 6:00 PM, the General meeting's time. States marked Stretch are not part of the baseline build. Interactions are not described here; E-DA does that.
+| File | Screen | State or role | E-DA section |
+| --- | --- | --- | --- |
+| `SCR-01-welcome.svg` | SCR-01 | Welcome, starting roles | §8 SCR-01; §5.1 |
+| `SCR-01-welcome-jordan-executive.svg` | SCR-01 | Welcome after the leader made Jordan Lee an executive (current roles shown) | §8 SCR-01; §5.1 |
+| `SCR-02-list-empty.svg` | SCR-02 | Empty: no meetings yet (symbol, sentence, blue button) | §8 SCR-02 States; §3 rule 8 |
+| `SCR-02-list-error.svg` | SCR-02 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-02-list-executive.svg` | SCR-02 | Executive (Alex or Sam), starting data, Meetings badge 2, no banner | §8 SCR-02; §3 rules 14, 16; §5.2, 5.3 |
+| `SCR-02-list-executive-banner.svg` | SCR-02 | Executive, with the "Zoom needs reconnecting" banner row | §8 SCR-02; §7 Flow 1 |
+| `SCR-02-list-executive-fundraiser-ready.svg` | SCR-02 | Executive, after Fundraiser planning became Ready (badge still 2) | §5.3 Meeting status; §8 SCR-02 |
+| `SCR-02-list-executive-just-registered.svg` | SCR-02 | Executive, after registering 987 654 321: row tagged Just registered, Waiting for transcript, at its date position | §7 Flow 2; §8 SCR-02; §5.3 Registering |
+| `SCR-02-list-executive-just-registered-scrolled.svg` | SCR-02 | Executive, after registering 987 654 321: row tagged Just registered, Waiting for transcript, at its date position, scrolled to the end of the screen | §7 Flow 2; §8 SCR-02; §5.3 Registering |
+| `SCR-02-list-executive-refreshing.svg` | SCR-02 | Executive, pull to refresh: the list pulled down a little with the system spinner above the first row | §3 rule 9 |
+| `SCR-02-list-loading.svg` | SCR-02 | Loading: centered spinner | §3 rule 8 |
+| `SCR-02-list-member.svg` | SCR-02 | Member (Jordan), starting data, Meetings badge 1, no executives-only meeting, no banner | §8 SCR-02; §3 rule 13; §5.3 Badges |
+| `SCR-02-list-member-banner.svg` | SCR-02 | Member, with the banner row | §8 SCR-02; §7 Flow 1 |
+| `SCR-02-list-member-no-badge.svg` | SCR-02 | Member (Jordan) after Volunteer social became Ready: no Meetings badge; Tasks badge 1 | §3 rule 16; §5.3 |
+| `SCR-03-register-discard.svg` | SCR-03 | Executive, unsaved changes: Cancel pressed, action sheet Discard Changes / Keep Editing | §3 rule 11 |
+| `SCR-03-register-error-already-registered.svg` | SCR-03 | Member, error under the number field: already registered | §8 SCR-03 States |
+| `SCR-03-register-error-connection.svg` | SCR-03 | Member, failure not about the number: red line under the navigation bar | §3 rule 10; §8 SCR-03 States |
+| `SCR-03-register-error-not-host.svg` | SCR-03 | Member, error under the number field: not the host | §8 SCR-03 States |
+| `SCR-03-register-error-personal-number.svg` | SCR-03 | Executive, error under the number field: personal meeting number | §8 SCR-03 States |
+| `SCR-03-register-error-unknown.svg` | SCR-03 | Executive, error under the number field (hint hidden): unknown to Zoom | §8 SCR-03 States |
+| `SCR-03-register-error-zoom-not-connected.svg` | SCR-03 | Executive, error under the number field: Zoom isn't connected, with the Connect Zoom row (blue, chevron) | §8 SCR-03 States; §3 rule 3; §5.1 Zoom link state |
+| `SCR-03-register-executive-after-zoom-connected.svg` | SCR-03 | Executive, back on the form after connecting Zoom inside the sheet: typed values and choice kept, error gone | §8 SCR-03 States; §8 SCR-16 States |
+| `SCR-03-register-executive-empty.svg` | SCR-03 | Executive, empty form (gray placeholder "9 to 11 digits", Register disabled), Who can see it control shown | §8 SCR-03 |
+| `SCR-03-register-executive-executives-only.svg` | SCR-03 | Executive, Executives only chosen (no extra line) | §8 SCR-03 |
+| `SCR-03-register-executive-filled.svg` | SCR-03 | Executive, number and title filled (Register enabled) | §8 SCR-03; §5.3 Registering |
+| `SCR-03-register-executive-registering.svg` | SCR-03 | Executive, registering: spinner in place of Register, fields locked | §8 SCR-03 States |
+| `SCR-03-register-executive-title-keyboard.svg` | SCR-03 | Executive, typing the title: text keyboard open, Register enabled | §8 SCR-03 |
+| `SCR-03-register-executive-typing.svg` | SCR-03 | Executive, typing the number: number pad open with the Done bar above it, Register still disabled (7 digits) | §8 SCR-03 |
+| `SCR-03-register-member-empty.svg` | SCR-03 | Member, empty form (Register disabled), plain visibility line, no control | §8 SCR-03 |
+| `SCR-03-register-member-filled.svg` | SCR-03 | Member, number filled, title left empty (Register enabled) | §8 SCR-03 |
+| `SCR-04-detail-error.svg` | SCR-04 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-04-detail-loading.svg` | SCR-04 | Loading: centered spinner | §3 rule 8 |
+| `SCR-04-detail-problem-lostzoom-executive.svg` | SCR-04 | Problem (Zoom access lost), executive who did not register it: Process again disabled with reason | §3 rule 17; §3 rule 12 |
+| `SCR-04-detail-problem-lostzoom-member.svg` | SCR-04 | Problem (Zoom access lost), member who did not register it: reason only | §3 rule 17 |
+| `SCR-04-detail-problem-lostzoom-registrant.svg` | SCR-04 | Problem (Zoom access lost), registrant (Jordan, a member): Reconnect Zoom row (blue, chevron), no Process again | §3 rules 3, 17; §7 Flow 4 |
+| `SCR-04-detail-problem-nozoom-executive.svg` | SCR-04 | Problem (no transcript), executive who did not register it (Sam): Process again (Drawn the same as the registrant view because E-DA gives both the same action) | §3 rule 17; §7 Flow 4 |
+| `SCR-04-detail-problem-nozoom-member.svg` | SCR-04 | Problem (no transcript), member: reason only, no action | §3 rule 17; §3 rule 12 |
+| `SCR-04-detail-problem-nozoom-processing-again.svg` | SCR-04 | Problem (no transcript), executive: Process again tapped, spinner on the button | §8 SCR-04 Actions |
+| `SCR-04-detail-problem-nozoom-registrant.svg` | SCR-04 | Problem (no transcript), registrant (Alex): Process again | §3 rule 17; §7 Flow 4; §8 SCR-04 Problem |
+| `SCR-04-detail-problem-start-error.svg` | SCR-04 | Problem, executive: Process again could not be started, red line with Dismiss | §8 SCR-04 States |
+| `SCR-04-detail-processing-alumni-executive.svg` | SCR-04 | Processing, Alumni mixer after Process again, executive | §5.3 Meeting status; §8 SCR-04 Actions |
+| `SCR-04-detail-processing-executive.svg` | SCR-04 | Processing, Fundraiser planning, executive | §8 SCR-04 Processing |
+| `SCR-04-detail-processing-member.svg` | SCR-04 | Processing, member | §8 SCR-04 Processing |
+| `SCR-04-detail-processing-volunteer-member.svg` | SCR-04 | Processing, Volunteer social after Zoom was reconnected, member (Jordan) | §5.3 Meeting status; §8 SCR-04 |
+| `SCR-04-detail-ready-alumni-executive.svg` | SCR-04 | Ready, Alumni mixer after Process again succeeded, executive | §5.3 Meeting status; §8 SCR-04 |
+| `SCR-04-detail-ready-fundraiser-executive.svg` | SCR-04 | Ready, Fundraiser planning after it finished processing, executive | §5.3 Meeting status; §8 SCR-04 |
+| `SCR-04-detail-ready-general-executive.svg` | SCR-04 | Ready, General meeting, executive: four tasks tagged New, summary, Processing details, Executive controls | §8 SCR-04 Ready; §5.2 |
+| `SCR-04-detail-ready-general-executive-large-text.svg` | SCR-04 | Ready, General meeting, executive, at an accessibility text size (about 1.5 times larger) | §3 rules 5, 15; §8 SCR-04 Ready |
+| `SCR-04-detail-ready-general-executive-large-text-scrolled.svg` | SCR-04 | Ready, General meeting, executive, at an accessibility text size (about 1.5 times larger), scrolled to the end of the screen | §3 rules 5, 15; §8 SCR-04 Ready |
+| `SCR-04-detail-ready-general-executive-scrolled.svg` | SCR-04 | Ready, General meeting, executive: four tasks tagged New, summary, Processing details, Executive controls, scrolled to the end of the screen | §8 SCR-04 Ready; §5.2 |
+| `SCR-04-detail-ready-general-member.svg` | SCR-04 | Ready, General meeting, member: no Executive controls | §8 SCR-04 Roles; §3 rule 12 |
+| `SCR-04-detail-ready-general-member-no-tasks.svg` | SCR-04 | Ready, General meeting, member, after its tasks became Executives only: "No tasks to show for this meeting." | §8 SCR-04 Ready; §3 rule 13 |
+| `SCR-04-detail-ready-general-member-scrolled.svg` | SCR-04 | Ready, General meeting, member: no Executive controls, scrolled to the end of the screen | §8 SCR-04 Roles; §3 rule 12 |
+| `SCR-04-detail-ready-volunteer-member.svg` | SCR-04 | Ready, Volunteer social after Zoom was reconnected, member (Jordan); empty Decisions and People lists are not drawn | §5.3 Meeting status; §8 SCR-04 Ready |
+| `SCR-04-detail-ready-weekly-executive.svg` | SCR-04 | Ready, Weekly exec meeting (Executives only tag after the date), executive: Updated task with "Changed" line, New task | §8 SCR-04 Layout, Ready; §5.2 |
+| `SCR-04-detail-ready-weekly-executive-from-source.svg` | SCR-04 | Weekly exec meeting pushed from a Source origin row: Ask tab selected, Back label "Source" | §3 rule 2; §8 SCR-12 Actions |
+| `SCR-04-detail-ready-weekly-executive-from-source-scrolled.svg` | SCR-04 | Weekly exec meeting pushed from a Source origin row: Ask tab selected, Back label "Source", scrolled to the end of the screen | §3 rule 2; §8 SCR-12 Actions |
+| `SCR-04-detail-ready-weekly-executive-from-task.svg` | SCR-04 | Weekly exec meeting pushed from a task's "Where this came from": Tasks tab selected, Back label "Task" | §3 rule 2; §8 SCR-07 Actions |
+| `SCR-04-detail-ready-weekly-executive-from-task-scrolled.svg` | SCR-04 | Weekly exec meeting pushed from a task's "Where this came from": Tasks tab selected, Back label "Task", scrolled to the end of the screen | §3 rule 2; §8 SCR-07 Actions |
+| `SCR-04-detail-ready-weekly-executive-scrolled.svg` | SCR-04 | Ready, Weekly exec meeting (Executives only tag after the date), executive: Updated task with "Changed" line, New task, scrolled to the end of the screen | §8 SCR-04 Layout, Ready; §5.2 |
+| `SCR-04-detail-waiting-executive.svg` | SCR-04 | Waiting for transcript, Open house planning, executive | §8 SCR-04 Waiting |
+| `SCR-04-detail-waiting-just-registered.svg` | SCR-04 | Waiting for transcript, the meeting just registered (Ingenious planning session), executive | §7 Flow 2; §8 SCR-04 |
+| `SCR-04-detail-waiting-member.svg` | SCR-04 | Waiting for transcript, member (no Executive controls) | §8 SCR-04 Waiting |
+| `SCR-05-details-error.svg` | SCR-05 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-05-details-loading.svg` | SCR-05 | Loading: centered spinner | §3 rule 8 |
+| `SCR-05-details-problem-lostzoom-executive.svg` | SCR-05 | Failed meeting (Zoom access lost), executive who did not register it: Process again disabled with reason | §8 SCR-05; §3 rule 17 |
+| `SCR-05-details-problem-lostzoom-member.svg` | SCR-05 | Failed meeting (Zoom access lost), member who did not register it: reason only | §8 SCR-05 Roles; §3 rule 17 |
+| `SCR-05-details-problem-lostzoom-registrant.svg` | SCR-05 | Failed meeting (Zoom access lost), registrant (Jordan): single Reconnect Zoom row (blue, chevron) below the rows | §8 SCR-05; §3 rules 3, 17 |
+| `SCR-05-details-problem-nozoom-executive.svg` | SCR-05 | Failed meeting (no transcript), executive who did not register it (Sam): Process again below the rows (Drawn the same as the registrant view because E-DA gives both the same action) | §8 SCR-05; §3 rule 17 |
+| `SCR-05-details-problem-nozoom-member.svg` | SCR-05 | Failed meeting (no transcript), member: reason only, no action | §8 SCR-05 Roles; §3 rule 17 |
+| `SCR-05-details-problem-nozoom-processing-again.svg` | SCR-05 | Failed meeting, Process again tapped: spinner on the button | §8 SCR-05 States |
+| `SCR-05-details-problem-nozoom-registrant.svg` | SCR-05 | Failed meeting (no transcript), registrant: red triangle on the failed row, neutral dash symbol on the zero-count row, Process again below the rows | §8 SCR-05; §3 rule 17 |
+| `SCR-05-details-problem-start-error.svg` | SCR-05 | Failed meeting, Process again could not be started: red line with Dismiss | §8 SCR-05 States |
+| `SCR-05-details-processing.svg` | SCR-05 | Processing: transcript stored, summary in progress | §8 SCR-05 |
+| `SCR-05-details-ready-general.svg` | SCR-05 | Ready meeting (General meeting): every row starts with its symbol; 4 created 0 changed, items left out, not applied | §8 SCR-05; §5.2 Processing report |
+| `SCR-05-details-ready-general-member-restricted.svg` | SCR-05 | Ready meeting (General meeting), member, after its tasks became Executives only: 0 created, 0 changed and no Not applied row (Reachable by turning the switch on in SCR-09; the left-out row stays because it is not about a task) | §8 SCR-05 Layout; §3 rule 13; §8 SCR-09 Layout |
+| `SCR-05-details-ready-weekly-executive.svg` | SCR-05 | Ready meeting (Weekly exec meeting), executive: 1 created, 1 changed; no left-out rows | §8 SCR-05; §5.2 |
+| `SCR-05-details-waiting.svg` | SCR-05 | Waiting for transcript: clock symbols on the waiting rows | §8 SCR-05 Reasons |
+| `SCR-06-tasks-all-empty.svg` | SCR-06 | Empty: All tasks, none at all | §8 SCR-06 States |
+| `SCR-06-tasks-all-executive.svg` | SCR-06 | All tasks, executive, Done collapsed (count 1, down chevron), overdue in red, Executives only tag | §8 SCR-06; §3 rules 3, 14 |
+| `SCR-06-tasks-all-executive-done-expanded.svg` | SCR-06 | All tasks, executive, Done expanded (chevron turned up) | §8 SCR-06 |
+| `SCR-06-tasks-all-executive-for-you.svg` | SCR-06 | All tasks, executive (Sam) after Prepare the sponsor pitch appeared: row tagged For you | §3 rule 16; §5.3 Badges |
+| `SCR-06-tasks-all-executive-large-text.svg` | SCR-06 | All tasks, executive, at an accessibility text size (about 1.5 times larger): rows grow and wrap | §3 rules 5, 15; §8 SCR-06 |
+| `SCR-06-tasks-all-executive-large-text-scrolled.svg` | SCR-06 | All tasks, executive, at an accessibility text size (about 1.5 times larger): rows grow and wrap, scrolled to the end of the screen | §3 rules 5, 15; §8 SCR-06 |
+| `SCR-06-tasks-all-member.svg` | SCR-06 | All tasks, member (no executives-only task) | §8 SCR-06 Roles |
+| `SCR-06-tasks-all-member-for-you.svg` | SCR-06 | All tasks, member (Jordan) after Recruit volunteers appeared: row tagged For you (tab badge already cleared) | §3 rule 16; §5.3 Badges |
+| `SCR-06-tasks-all-none-open.svg` | SCR-06 | All tasks, none open: "Nothing open." and the Done group | §8 SCR-06 States |
+| `SCR-06-tasks-error.svg` | SCR-06 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-06-tasks-loading.svg` | SCR-06 | Loading: centered spinner | §3 rule 8 |
+| `SCR-06-tasks-my-empty.svg` | SCR-06 | Empty: My tasks, none at all | §8 SCR-06 States |
+| `SCR-06-tasks-my-executive.svg` | SCR-06 | My tasks, executive (Alex); Done count 0 has no chevron | §8 SCR-06 |
+| `SCR-06-tasks-my-member.svg` | SCR-06 | My tasks, member (Jordan) | §8 SCR-06 |
+| `SCR-06-tasks-my-none-open.svg` | SCR-06 | My tasks, none open: "Nothing open is assigned to you." and the Done group | §8 SCR-06 States |
+| `SCR-07-task-av-overdue-executive.svg` | SCR-07 | Confirm the AV rental (Open, overdue Oct 15 in red), executive, History · 1 entry | §8 SCR-07; §3 rule 14 |
+| `SCR-07-task-av-overdue-executive-scrolled.svg` | SCR-07 | Confirm the AV rental (Open, overdue Oct 15 in red), executive, History · 1 entry, scrolled to the end of the screen | §8 SCR-07; §3 rule 14 |
+| `SCR-07-task-email-done-member.svg` | SCR-07 | Send the follow-up email (Done, no to-dos), member, History · 1 entry | §8 SCR-07; §5.2 |
+| `SCR-07-task-error.svg` | SCR-07 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-07-task-loading.svg` | SCR-07 | Loading: centered spinner | §3 rule 8 |
+| `SCR-07-task-pitch-executive.svg` | SCR-07 | Prepare the sponsor pitch (scripted, from Fundraiser planning), executive (Sam) | §5.3 Meeting status; §8 SCR-07 |
+| `SCR-07-task-pitch-executive-scrolled.svg` | SCR-07 | Prepare the sponsor pitch (scripted, from Fundraiser planning), executive (Sam), scrolled to the end of the screen | §5.3 Meeting status; §8 SCR-07 |
+| `SCR-07-task-speaker-executive.svg` | SCR-07 | Book the alumni speaker (scripted, from Alumni mixer), executive (Sam) | §5.3 Meeting status; §8 SCR-07 |
+| `SCR-07-task-speaker-executive-scrolled.svg` | SCR-07 | Book the alumni speaker (scripted, from Alumni mixer), executive (Sam), scrolled to the end of the screen | §5.3 Meeting status; §8 SCR-07 |
+| `SCR-07-task-sponsor-executive.svg` | SCR-07 | Review sponsor contracts (Executives only tag after the name), executive, History · 1 entry | §8 SCR-07; §5.2 |
+| `SCR-07-task-sponsor-executive-scrolled.svg` | SCR-07 | Review sponsor contracts (Executives only tag after the name), executive, History · 1 entry, scrolled to the end of the screen | §8 SCR-07; §5.2 |
+| `SCR-07-task-tshirts-no-people-executive.svg` | SCR-07 | Order T-shirts after everyone was unassigned: "No one is assigned yet.", executive | §8 SCR-07; §8 SCR-10 |
+| `SCR-07-task-tshirts-no-people-executive-scrolled.svg` | SCR-07 | Order T-shirts after everyone was unassigned: "No one is assigned yet.", executive, scrolled to the end of the screen | §8 SCR-07; §8 SCR-10 |
+| `SCR-07-task-venue-after-assign-executive.svg` | SCR-07 | Book the venue after Jordan Lee was assigned: two people, History · 3 entries, executive | §8 SCR-07; §8 SCR-08 |
+| `SCR-07-task-venue-after-assign-executive-scrolled.svg` | SCR-07 | Book the venue after Jordan Lee was assigned: two people, History · 3 entries, executive, scrolled to the end of the screen | §8 SCR-07; §8 SCR-08 |
+| `SCR-07-task-venue-executive.svg` | SCR-07 | Book the venue (In progress), executive: Assign, both origins tappable, History · 2 entries, Executive controls | §8 SCR-07; §5.2 |
+| `SCR-07-task-venue-executive-from-meeting.svg` | SCR-07 | Book the venue pushed from a meeting: Meetings tab selected, Back label "Meeting" | §3 rule 2; §8 SCR-04 Actions |
+| `SCR-07-task-venue-executive-from-meeting-scrolled.svg` | SCR-07 | Book the venue pushed from a meeting: Meetings tab selected, Back label "Meeting", scrolled to the end of the screen | §3 rule 2; §8 SCR-04 Actions |
+| `SCR-07-task-venue-executive-from-source.svg` | SCR-07 | Book the venue pushed from a Source with Open task: Ask tab selected, Back label "Source" | §3 rule 2; §8 SCR-12 Actions |
+| `SCR-07-task-venue-executive-from-source-scrolled.svg` | SCR-07 | Book the venue pushed from a Source with Open task: Ask tab selected, Back label "Source", scrolled to the end of the screen | §3 rule 2; §8 SCR-12 Actions |
+| `SCR-07-task-venue-executive-large-text.svg` | SCR-07 | Book the venue, executive, at an accessibility text size (about 1.5 times larger) | §3 rules 5, 15; §8 SCR-07 |
+| `SCR-07-task-venue-executive-large-text-scrolled.svg` | SCR-07 | Book the venue, executive, at an accessibility text size (about 1.5 times larger), scrolled to the end of the screen | §3 rules 5, 15; §8 SCR-07 |
+| `SCR-07-task-venue-executive-scrolled.svg` | SCR-07 | Book the venue (In progress), executive: Assign, both origins tappable, History · 2 entries, Executive controls, scrolled to the end of the screen | §8 SCR-07; §5.2 |
+| `SCR-07-task-venue-member.svg` | SCR-07 | Book the venue, member: no Assign, no Executive controls; hidden origin reads "Update on Oct 14" in the primary color | §8 SCR-07 Roles; §3 rule 13 |
+| `SCR-07-task-venue-member-scrolled.svg` | SCR-07 | Book the venue, member: no Assign, no Executive controls; hidden origin reads "Update on Oct 14" in the primary color, scrolled to the end of the screen | §8 SCR-07 Roles; §3 rule 13 |
+| `SCR-07-task-volunteers-member.svg` | SCR-07 | Recruit volunteers (scripted, from Volunteer social), member (Jordan) | §5.3 Meeting status; §8 SCR-07 |
+| `SCR-08-history-after-assignment.svg` | SCR-08 | Book the venue, executive, after an assignment change: new top entry "Changed by Alex Kim · Oct 16" | §8 SCR-08 Layout |
+| `SCR-08-history-error.svg` | SCR-08 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-08-history-executive.svg` | SCR-08 | Book the venue, executive: two entries collapsed (down chevrons), top entry tagged Current | §8 SCR-08; §5.2 |
+| `SCR-08-history-executive-expanded.svg` | SCR-08 | Book the venue, executive: top entry expanded in place (chevron turned up) | §8 SCR-08 Actions |
+| `SCR-08-history-loading.svg` | SCR-08 | Loading: centered spinner | §3 rule 8 |
+| `SCR-08-history-member.svg` | SCR-08 | Book the venue, member: hidden source reads "Update on Oct 14" | §8 SCR-08 Roles; §3 rule 13 |
+| `SCR-08-history-single-entry-av.svg` | SCR-08 | Confirm the AV rental, executive: one entry | §8 SCR-08 States |
+| `SCR-08-history-single-entry-email.svg` | SCR-08 | Send the follow-up email, member: one entry (created as Done) | §8 SCR-08 States |
+| `SCR-08-history-single-entry-pitch.svg` | SCR-08 | Prepare the sponsor pitch, executive (Sam): one entry | §5.3 Meeting status; §8 SCR-08 |
+| `SCR-08-history-single-entry-speaker.svg` | SCR-08 | Book the alumni speaker, executive (Sam): one entry | §5.3 Meeting status; §8 SCR-08 |
+| `SCR-08-history-single-entry-sponsor.svg` | SCR-08 | Review sponsor contracts, executive: one entry | §8 SCR-08 States |
+| `SCR-08-history-single-entry-tshirts.svg` | SCR-08 | Order T-shirts, member: a task with one entry shows just its Created row | §8 SCR-08 States |
+| `SCR-08-history-single-entry-volunteers.svg` | SCR-08 | Recruit volunteers, member (Jordan): one entry | §5.3 Meeting status; §8 SCR-08 |
+| `SCR-08-history-tshirts-after-unassign.svg` | SCR-08 | Order T-shirts, executive, after Jordan Lee was unassigned or removed: two entries, newest is the assignment change (E-DA SCR-08 gives the "People: old → new" format; the new value reads "No one") | §8 SCR-08 Layout; §8 SCR-07 Layout |
+| `SCR-09-visibility-meeting-discard.svg` | SCR-09 | Meeting, unsaved choice: Cancel pressed, action sheet Discard Changes / Keep Editing | §3 rule 11 |
+| `SCR-09-visibility-meeting-error.svg` | SCR-09 | Meeting, save failed: red line "Nothing was changed." with Dismiss, sheet stays open | §8 SCR-09 States; §3 rule 10 |
+| `SCR-09-visibility-meeting-general-to-everyone-switch-on.svg` | SCR-09 | General meeting saved as Executives only, changed to Everyone, switch on: the four tasks | §8 SCR-09 Layout |
+| `SCR-09-visibility-meeting-general-to-executives-switch-off.svg` | SCR-09 | General meeting saved as Everyone, changed to Executives only, switch off | §8 SCR-09 Layout |
+| `SCR-09-visibility-meeting-general-to-executives-switch-on.svg` | SCR-09 | General meeting changed to Executives only, switch on (green): the four tasks and the member removed | §8 SCR-09 Layout |
+| `SCR-09-visibility-meeting-saving.svg` | SCR-09 | Meeting, saving: spinner in place of Save | §8 SCR-09 States |
+| `SCR-09-visibility-meeting-unchanged.svg` | SCR-09 | Meeting (General meeting), saved as Everyone, switch off, nothing changed (no lines) | §8 SCR-09 |
+| `SCR-09-visibility-meeting-weekly-to-everyone-switch-off.svg` | SCR-09 | Weekly exec meeting saved as Executives only, changed to Everyone, switch off | §8 SCR-09 Layout |
+| `SCR-09-visibility-meeting-weekly-to-everyone-switch-on.svg` | SCR-09 | Weekly exec meeting saved as Executives only, changed to Everyone, switch on: its one task | §8 SCR-09 Layout |
+| `SCR-09-visibility-task-discard.svg` | SCR-09 | Task, unsaved choice: Cancel pressed, action sheet Discard Changes / Keep Editing | §3 rule 11 |
+| `SCR-09-visibility-task-error.svg` | SCR-09 | Task, save failed: red line "Nothing was changed." with Dismiss, sheet stays open | §8 SCR-09 States; §3 rule 10 |
+| `SCR-09-visibility-task-saving.svg` | SCR-09 | Task, saving: spinner in place of Save | §8 SCR-09 States |
+| `SCR-09-visibility-task-to-everyone.svg` | SCR-09 | Task saved as Executives only, changed to Everyone | §8 SCR-09 Layout |
+| `SCR-09-visibility-task-to-executives.svg` | SCR-09 | Task changed to Executives only, one member removed: consequence lines, Save enabled | §8 SCR-09 Layout |
+| `SCR-09-visibility-task-to-executives-no-removal.svg` | SCR-09 | Task (Book the venue) changed to Executives only, no member on it: "No one will be removed." (The line about recording the removal in history is left out when no one is removed, because changing visibility alone records nothing (SCR-08)) | §8 SCR-09 Layout |
+| `SCR-09-visibility-task-unchanged.svg` | SCR-09 | Task (Order T-shirts), saved as Everyone, nothing changed (Save disabled, no lines) | §8 SCR-09 |
+| `SCR-10-assign-discard.svg` | SCR-10 | Unsaved change: Cancel pressed, action sheet Discard Changes / Keep Editing | §3 rule 11 |
+| `SCR-10-assign-done-task.svg` | SCR-10 | A Done task can be assigned: every row enabled, Jordan ticked, Save enabled (E-DA only says a Done task can be assigned, so nothing is disabled) | §8 SCR-10 Layout |
+| `SCR-10-assign-editing.svg` | SCR-10 | Editing: Jordan ticked but the row stays in Others until Save; Save enabled | §8 SCR-10 Layout |
+| `SCR-10-assign-error.svg` | SCR-10 | Save failed: red line "Couldn't save changes." with Dismiss, sheet stays open | §8 SCR-10 States |
+| `SCR-10-assign-executives-only-task.svg` | SCR-10 | Executives-only task: ordinary members disabled with "Can't hold an executives-only task" | §8 SCR-10 Layout; §3 rule 12 |
+| `SCR-10-assign-none-assigned.svg` | SCR-10 | Nobody assigned yet (all people under Others) | §8 SCR-10 |
+| `SCR-10-assign-saving.svg` | SCR-10 | Saving: spinner in place of Save | §8 SCR-10 States |
+| `SCR-10-assign-steady.svg` | SCR-10 | Book the venue: Alex assigned (Assigned group), others listed; Save disabled | §8 SCR-10 |
+| `SCR-11-ask-answered-decided.svg` | SCR-11 | Answered for a question containing "decid", one source (Book the venue · Oct 7) | §5.3 Ask |
+| `SCR-11-ask-answered-shirt.svg` | SCR-11 | Answered with one source (Order T-shirts) | §5.3 Ask |
+| `SCR-11-ask-answered-sponsor-executive.svg` | SCR-11 | Answered for an executive: sponsor contracts, one source | §5.3 Ask; §8 SCR-11 Roles |
+| `SCR-11-ask-answered-venue.svg` | SCR-11 | Answered with two sources ("Book the venue · Oct 14" and "· Oct 7", then the passage start) | §8 SCR-11 States; §5.3 Ask |
+| `SCR-11-ask-answered-venue-large-text.svg` | SCR-11 | Answered with two sources at an accessibility text size (about 1.5 times larger) | §3 rules 5, 15; §8 SCR-11 |
+| `SCR-11-ask-answered-venue-large-text-scrolled.svg` | SCR-11 | Answered with two sources at an accessibility text size (about 1.5 times larger), scrolled to the end of the screen | §3 rules 5, 15; §8 SCR-11 |
+| `SCR-11-ask-empty.svg` | SCR-11 | Empty: centered line, "Try asking" heading with two example rows, input bar | §8 SCR-11 Layout; §5.3 Ask |
+| `SCR-11-ask-error.svg` | SCR-11 | Error: "Couldn't get an answer." with Try again on the card | §8 SCR-11 States; §3 rule 8 |
+| `SCR-11-ask-example-filled.svg` | SCR-11 | An example tapped: the field is filled, Ask enabled, nothing sent yet | §8 SCR-11 Actions |
+| `SCR-11-ask-keyboard.svg` | SCR-11 | Keyboard open: input bar directly above the keyboard, tab bar behind it | §8 SCR-11 Layout |
+| `SCR-11-ask-not-enough-information.svg` | SCR-11 | Not enough information, no sources (example question about the budget) | §8 SCR-11 States |
+| `SCR-11-ask-not-enough-information-sponsor-member.svg` | SCR-11 | Not enough information for a member asking about sponsor contracts (no sign anything was left out) | §5.3 Ask; §8 SCR-11 Roles; §3 rule 13 |
+| `SCR-11-ask-stretch-answered.svg` | SCR-11 | Stretch: Conversations and Start over, "Ask a follow-up", one Right now line, no gray follow-up note | §7 Flow 9; §8 SCR-11 (Stretch) |
+| `SCR-11-ask-stretch-right-now-three.svg` | SCR-11 | Stretch: an answer with three Right now lines (one per cited task, Footnote size) (Stretch only; the question and answer text are illustrative because the scripted answers cite one task) | §8 SCR-11 States (Stretch) |
+| `SCR-11-ask-stretch-thread.svg` | SCR-11 | Stretch: follow-up thread, "Ask a follow-up" field, Start over and Conversations, no baseline footnote (older cards scrolled under the title) | §7 Flow 9; §8 SCR-11 (Stretch) |
+| `SCR-11-ask-thread.svg` | SCR-11 | Thread of two questions, newest at the bottom | §8 SCR-11 Layout |
+| `SCR-11-ask-working.svg` | SCR-11 | Working: question with "Looking through your meetings and tasks…", Ask disabled | §8 SCR-11 States |
+| `SCR-12-source-error.svg` | SCR-12 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-12-source-loading.svg` | SCR-12 | Loading: centered spinner | §3 rule 8 |
+| `SCR-12-source-long-passage.svg` | SCR-12 | A longer passage: six lines, then Show more (The passage text is illustrative; the demo passages are short) | §8 SCR-12 Layout |
+| `SCR-12-source-sponsor-oct14-executive.svg` | SCR-12 | Source Review sponsor contracts, recorded Oct 14, executive | §5.2 Passages |
+| `SCR-12-source-tshirts-oct7.svg` | SCR-12 | Source Order T-shirts, recorded Oct 7 | §5.2 Passages |
+| `SCR-12-source-venue-oct14-executive.svg` | SCR-12 | Source Book the venue, recorded Oct 14, executive: origin row tappable | §8 SCR-12; §5.2 Passages |
+| `SCR-12-source-venue-oct14-member.svg` | SCR-12 | Source Book the venue, recorded Oct 14, member: origin reads "Update on Oct 14", primary color, no chevron | §8 SCR-12 Roles; §3 rule 13 |
+| `SCR-12-source-venue-oct7.svg` | SCR-12 | Source Book the venue, recorded Oct 7: origin General meeting is visible to everyone | §8 SCR-12; §5.2 |
+| `SCR-13-org-error.svg` | SCR-13 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-13-org-executive.svg` | SCR-13 | Executive, not the leader (Sam), no banner | §8 SCR-13 |
+| `SCR-13-org-leader.svg` | SCR-13 | Leader (Alex), Zoom connected, no banner; Demo only section with switches (off) | §8 SCR-13; §5.1 |
+| `SCR-13-org-leader-banner.svg` | SCR-13 | Leader with the banner and the Zoom connection row showing the orange warning symbol | §8 SCR-13; §3 rule 14 |
+| `SCR-13-org-loading.svg` | SCR-13 | Loading: centered spinner | §8 SCR-13 States |
+| `SCR-13-org-member.svg` | SCR-13 | Member (Jordan), no banner (all rows shown) | §8 SCR-13 Roles |
+| `SCR-13-org-member-banner.svg` | SCR-13 | Member with the banner | §8 SCR-13; §7 Flow 1 |
+| `SCR-13-org-not-connected.svg` | SCR-13 | Leader after Zoom link state was set to Not connected: row value Not connected with warning symbol, no banner | §5.1 Zoom link state; §8 SCR-13 |
+| `SCR-13-org-registered-line.svg` | SCR-13 | Leader after registering a meeting from this tab: plain, non-tappable line "Registered. It is in your Meetings list." at the top (no symbol, no divider) | §3 rule 10; §7 Flow 2 |
+| `SCR-13-org-stretch-leave-leader.svg` | SCR-13 | Stretch: leader with Leave in gray and "Transfer leadership first, in People" | §3 rule 12; §8 SCR-13 (Stretch) |
+| `SCR-13-org-stretch-leave-leader-scrolled.svg` | SCR-13 | Stretch: leader with Leave in gray and "Transfer leadership first, in People", scrolled to the end of the screen | §3 rule 12; §8 SCR-13 (Stretch) |
+| `SCR-13-org-stretch-leave-member.svg` | SCR-13 | Stretch: member with the red Leave Demo Student Club row above Demo only | §7 Flow 8 (Stretch); §8 SCR-13 |
+| `SCR-13-org-stretch-leave-member-scrolled.svg` | SCR-13 | Stretch: member with the red Leave Demo Student Club row above Demo only, scrolled to the end of the screen | §7 Flow 8 (Stretch); §8 SCR-13 |
+| `SCR-13-reset-alert.svg` | SCR-13 | Demo only: alert "Restore the demo data?" with Restore (red, bold) and Cancel (blue) | §5.1 Reset demo data; §8 SCR-13 Actions |
+| `SCR-13-zoom-link-state-list.svg` | SCR-13 | Demo only: the Zoom link state list (Connected / Needs reconnecting / Not connected), Connected selected (Demo control without its own screen id in E-DA; filed under SCR-13) | §5.1 Zoom link state |
+| `SCR-14-people-error.svg` | SCR-14 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-14-people-executive.svg` | SCR-14 | Executive, not the leader (Sam): no Manage rows (baseline) | §8 SCR-14 table |
+| `SCR-14-people-leader.svg` | SCR-14 | Leader (Alex): Manage on every other person; own row shows (You) | §8 SCR-14 table |
+| `SCR-14-people-leader-jordan-executive.svg` | SCR-14 | Leader after saving Jordan Lee as Executive: Jordan now under Executives | §7 Flow 8; §8 SCR-15 |
+| `SCR-14-people-loading.svg` | SCR-14 | Loading: centered spinner | §3 rule 8 |
+| `SCR-14-people-member.svg` | SCR-14 | Member (Jordan): read-only list, no Manage | §8 SCR-14 Roles |
+| `SCR-14-people-stretch-after-remove.svg` | SCR-14 | Stretch: after Jordan Lee was removed from the organization (no longer listed) | §8 SCR-15 Actions (Stretch) |
+| `SCR-14-people-stretch-after-transfer.svg` | SCR-14 | Stretch: after leadership moved to Jordan Lee; former leader (viewer) under Executives | §8 SCR-15 States (Stretch) |
+| `SCR-14-people-stretch-executive.svg` | SCR-14 | Stretch: executive (Sam) sees Manage on ordinary members | §8 SCR-14 table (Stretch) |
+| `SCR-15-alert-remove.svg` | SCR-15 | Stretch: alert "Remove Jordan Lee?" with Remove (red) and Cancel | §8 SCR-15 Actions (Stretch) |
+| `SCR-15-alert-transfer.svg` | SCR-15 | Stretch: alert "Transfer leadership to Jordan Lee?" with Transfer (red) and Cancel | §8 SCR-15 Actions (Stretch) |
+| `SCR-15-person-discard.svg` | SCR-15 | Unsaved role change: Cancel pressed, action sheet Discard Changes / Keep Editing | §3 rule 11 |
+| `SCR-15-person-error.svg` | SCR-15 | Save failed: red line "Nothing was changed." with Dismiss | §8 SCR-15 States |
+| `SCR-15-person-leader-to-executive.svg` | SCR-15 | Role changed to Executive: consequence line, Save enabled | §8 SCR-15; §3 rule 10 |
+| `SCR-15-person-leader-to-member.svg` | SCR-15 | Sam Rivera changed from Executive to Member: consequence line, Save enabled | §8 SCR-15; §3 rule 10 |
+| `SCR-15-person-leader-unchanged.svg` | SCR-15 | Leader viewing Jordan Lee (Member): Role control, Save disabled | §8 SCR-15 |
+| `SCR-15-person-saving.svg` | SCR-15 | Saving: spinner in place of Save | §8 SCR-15 States |
+| `SCR-15-person-stretch-executive.svg` | SCR-15 | Stretch: leader viewing an executive: red Transfer leadership row, Remove from organization disabled (gray) with "Set the role to Member and save first." | §8 SCR-15 (Stretch) |
+| `SCR-15-person-stretch-member.svg` | SCR-15 | Stretch: leader viewing an ordinary member: red Transfer leadership and Remove from organization rows | §8 SCR-15 (Stretch) |
+| `SCR-15-person-stretch-remove-only.svg` | SCR-15 | Stretch: non-leader executive viewing an ordinary member: Done, role row, red Remove from organization | §8 SCR-15 (Stretch) |
+| `SCR-16-zoom-cancelled.svg` | SCR-16 | Cancelled while not connected: red line "Zoom was not connected." with Dismiss, status unchanged | §8 SCR-16 States |
+| `SCR-16-zoom-cancelled-reconnect.svg` | SCR-16 | Cancelled while reconnecting: red line "Zoom was not reconnected." with Dismiss | §8 SCR-16 States |
+| `SCR-16-zoom-connected.svg` | SCR-16 | Connected as Alex Kim, with Reconnect Zoom as a secondary action row (pushed from the Meetings tab) | §8 SCR-16 |
+| `SCR-16-zoom-error.svg` | SCR-16 | Error: "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-16-zoom-failed.svg` | SCR-16 | Failed: red line "Zoom did not confirm." with Dismiss, status unchanged | §8 SCR-16 States |
+| `SCR-16-zoom-from-organization.svg` | SCR-16 | Needs reconnecting, pushed from the Organization tab (Back label and selected tab differ) | §3 rule 2; §8 SCR-16 |
+| `SCR-16-zoom-in-register-sheet.svg` | SCR-16 | Not connected, pushed inside the Register a meeting sheet (sheet navigation) | §3 rule 2; §8 SCR-03 States; §8 SCR-16 |
+| `SCR-16-zoom-loading.svg` | SCR-16 | Loading: centered spinner | §3 rule 8 |
+| `SCR-16-zoom-needs-reconnecting.svg` | SCR-16 | Needs reconnecting, with the Reconnect Zoom button | §8 SCR-16; §7 Flow 1 |
+| `SCR-16-zoom-not-connected.svg` | SCR-16 | Not connected, with the Connect Zoom button | §8 SCR-16 |
+| `SCR-16-zoom-reconnected-waiting-meetings.svg` | SCR-16 | Success after reconnecting (Jordan): Connected as, plus "Meetings that were waiting on this will be tried again." | §8 SCR-16 States; §7 Flow 1 |
+| `SCR-16-zoom-waiting.svg` | SCR-16 | Waiting for Zoom: spinner in place of the button | §8 SCR-16 States |
+| `SCR-17-not-found.svg` | SCR-17 | Not found, reached from the Meetings list (same screen for gone and for not allowed) | §8 SCR-17; §3 rule 13 |
+| `SCR-17-not-found-from-source.svg` | SCR-17 | Not found, reached from a source (only the Back label and tab differ) | §8 SCR-17; §3 rule 13 |
+| `SCR-17-not-found-from-task.svg` | SCR-17 | Not found, reached from a task (only the Back label and tab differ) | §8 SCR-17; §3 rule 13 |
+| `SCR-18-gate.svg` | SCR-18 | Connect Zoom gate, default | §8 SCR-18; §7 Flow 1 |
+| `SCR-18-gate-cancelled.svg` | SCR-18 | Connect Zoom gate after Cancel: red line "Zoom was not connected." with Dismiss | §8 SCR-18 States |
+| `SCR-18-gate-waiting.svg` | SCR-18 | Connect Zoom gate, waiting for Zoom: spinner in place of the button | §8 SCR-18 States |
+| `SCR-19-conversations-empty.svg` | SCR-19 | Stretch: empty, "No saved conversations." | §8 SCR-19 States (Stretch) |
+| `SCR-19-conversations-error.svg` | SCR-19 | Stretch: error, "Couldn't load this." with Try again | §3 rule 8 |
+| `SCR-19-conversations-list.svg` | SCR-19 | Stretch: saved conversations, newest first, Done at top right | §8 SCR-19 (Stretch) |
+| `SCR-19-conversations-loading.svg` | SCR-19 | Stretch: loading, centered spinner | §3 rule 8 |
+| `SCR-19-conversations-swipe-delete.svg` | SCR-19 | Stretch: the first row swiped to reveal Delete (red) | §8 SCR-19 (Stretch) |
+| `SCR-20-zoom-signin.svg` | SCR-20 | Zoom sign-in stand-in sheet: Allow and Cancel | §8 SCR-20 |
+| `SCR-20-zoom-signin-over-register.svg` | SCR-20 | Stand-in sheet opened over the Register a meeting sheet (lower sheet edge visible) | §8 SCR-20 Layout |
+
+---
+
+### Exhibit G-DC: Summary of all Goldfish 3 output (review of the E-DB mockups against E-DA)
+
+**Who.** Goldfish 3 was two brand-new sessions acting as a Principal Native Mobile UI/UX Developer, each given E-DA and the E-DB screens as contact sheets (four 390 by 844 point screenshots per sheet, with file names) and nothing else. Each reported contradictions with E-DA, non-native patterns, cramped, low-contrast or small-target problems, missing states and anything else a tester would stumble on.
+
+| Round | Screens | Verdict | Main findings |
+| --- | --- | --- | --- |
+| 1 | 169 (E-DA v7) | Substantial | History counts that did not add up; one visibility screen staged with the wrong item; inline titles that named the item; expanding rows that looked like pushing rows; custom colors for tags, disabled buttons and switches; three different empty and error patterns; a form that was not inset grouped; many missing states (loading, in-progress spinners, recovery cells, scripted tasks, keyboard, Show more, Stretch follow-up, larger text) |
+| 2 | 213 (E-DA v8) | Minor | Text matched E-DA almost word for word. Open: no file showed a task, meeting or Source pushed from another screen with the right Back label; two Stretch files not reachable with the scripted data; Ask, Try again and Show more under 44 points; gray Cancel on the Zoom sheet; no Done key on the number pad; shortened inline titles; Restore in blue; checkmarks on rows that are not successes; no loading or error files for six screens |
+
+**How the design changed.** After round 1, E-DA became v8 and E-DB was rebuilt from 169 to 213 screens. After round 2, E-DA became v9 with seven clarifications (disabled text buttons in a bar, Restore as destructive, the Updated row's fourth line, a button on the empty Meetings screen, a digit hint and Done key on the number pad, and a disabled Remove row with its reason), and E-DB grew to 242 screens: gray state words in task detail, a plain registered line, a blue Cancel on the Zoom sheet, a 44 point Ask button, Try again and Show more, no symbol on "Registered by" and a dash symbol on "Not applied", opaque navigation bars on scrolled screens, and 29 new files (task, meeting and Source pushed from each other with their Back labels, loading and error states, History after a removal, meeting versions of the visibility sheet states, a Done task in Assign, a restricted member's processing details, pull to refresh, two more larger-text screens).
+
+**What stays on purpose.**
+- The Tasks tab badge is dark gray, because E-DA allows red only for problems, overdue and destructive actions; the Meetings badge counts problem meetings and is red.
+- Welcome rows are blue names, because blue marks tappable things.
+- Two Stretch files (three "Right now" lines, a long passage with Show more) are illustrative: the scripted data cannot produce them, and E-DB marks them as illustrative.
+- Leave Demo Student Club (Stretch) has no alert file; E-DA does not describe the tap.
+- The red failure line with its Dismiss button is a custom pattern, kept on purpose; the keyboard return key is not relabeled.
+
+**Not re-reviewed.** The loop stopped after round 2 because the verdict was Minor and the work was due. The v9 changes and the 29 new files were checked by the generator's text-width test and by looking at the changed files, not by a third Goldfish.
+
+#### Round records
+
+These are condensed records of each fresh reviewer's report (the reviewers' full replies were returned to the coordinating session and not kept as files); each record lists the verdict, the main problems and the other findings.
+
+##### Goldfish 3, round 1 (fresh session; given E-DA v7 and the 169-screen contact sheets of the first E-DB)
+
+**Verdict: Substantial.** The screens matched the wording of E-DA almost word for word; what was found was native-look and legibility problems, a few contradictions and many missing states. This record is a short note of the findings as they were fed back to the generator, not the reviewer's full text.
+
+**Contradictions**
+- History counts did not match the tasks' entries (for example "History · 1 entry" on a task with several rows).
+- One visibility screen (SCR-09) was staged with the wrong item and wrong consequences text.
+- Some inline titles named the item instead of the kind of screen.
+
+**Non-native patterns**
+- Expanding rows used the same right chevron as pushing rows.
+- Tags and disabled buttons used custom colors instead of system ones; switches were not system green.
+- Empty and error states used different patterns on different screens.
+- Form rows were not an inset grouped form.
+
+**Legibility**
+- Text close to row edges, small tags, and no larger-text examples.
+
+**Missing states**
+- Loading, in-progress spinners (Register, Process again, Save, Waiting for Zoom).
+- Recovery cells of rule 17 (lost Zoom as a member or executive, no transcript as a non-registrant).
+- The three scripted tasks (pitch, speaker, volunteers), Ask with keyboard open, Show more on a long passage, Stretch follow-up thread, Stretch People list after Remove, Not found from a task and from a source.
+
+**Result:** E-DA went from v7 to v8 (wording of rules 13 and 14, example rows) and the generator was given a 27-item fix list; E-DB was regenerated as 213 screens.
+
+##### Goldfish 3, round 2 (fresh session; given E-DA v8, INDEX.txt and the 54 contact sheets of the 213-screen E-DB)
+
+**Verdict: Minor.** The reviewer checked every string, count, badge, role, date and data value it compared against E-DA sections 3, 5 and 8 and found them matching. What remained was a short list of control-level fixes and missing files.
+
+**Three most important problems**
+1. Navigation context is never shown: no file shows a task pushed from a meeting, a meeting pushed from a task, or either pushed from Source with the right Back label (rule 2).
+2. Two Stretch files are not reachable with the scripted data (three "Right now" lines; long passage with Show more), and the Order T-shirts History after removal and the Leave tap have no file or text.
+3. Small or weak controls: the text-only Ask button, "Try again" and "Show more" under 44 points; gray Cancel on the Zoom sheet reads as disabled; no Done key on the number pad; titles shortened to "Zoom conn…" and "Zoom link…".
+
+**Contradictions (9)**
+- Three-line limit broken by the Updated row's "Changed:" line; Register disabled with no digit hint; disabled Ask and Register had no outline; SCR-07 state word and symbol black but gray in rows; "Overdue Oct 15" in red not in SCR-07's layout; Registered line drawn as a status row; SCR-02 empty state said "action row" but showed a button; the two unreachable files above.
+
+**Non-native (8)**
+- No Done key on the number pad; return key labelled "return"; gray Cancel on the Zoom sheet; truncated inline titles; gray Tasks badge reads as inactive; Reset demo data and Restore in blue; Welcome rows blue without chevrons; custom red error bar (acceptable).
+
+**Small or cramped (12 items)**
+- Ask, Try again, Show more and Dismiss targets; gray-on-gray footnotes and Stretch lines; date broken across lines; separator against the input bar; a tag close to the chevron; large-text blank band; glyphs cut under the bar in scrolled files.
+
+**Missing states (9 groups)**
+- Cross-stack navigation; loading or error for SCR-12, 16, 05, 08, 14, 19; History after removal; Leave (Stretch); SCR-09 meeting variants of discard, saving and error; SCR-10 Done-task assign; SCR-05 for a member; more large-text screens; pull to refresh.
+
+**Other**
+- Remove row absent for an executive with no reason (rule 12); "Update on Oct 14" semibold like tappable rows; a checked person under Others until Save; checkmark symbols on Registered by and Not applied reading as success.
+
+**Action taken (final pass, not re-reviewed by a further Goldfish):** E-DA v9 clarifications (rules 5, 14, 15, SCR-02, SCR-03, SCR-15) and a bounded fix pass on E-DB; see G-DC.
 
 ---
