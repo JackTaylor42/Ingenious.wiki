@@ -1,18 +1,135 @@
 # Project Architecture and Features
 
-**Team:** Ingenious · **Project:** Meeting-to-Task Assistant for Student Organizations (backend scope)
-**Status:** v4 — revised after three rounds each of independent technical review (Goldfish 7) and implementation-readiness review (Goldfish 8), then checked against the E-J v2 Amendments. The review record is [Review Audit](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Review%20Audit.md). Sources: Exhibits E-H (scope), E-I (technical proposal), E-J (acceptance criteria) and [E-J v2 Amendments](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-J%20Amendments.md), the [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md), and the design decisions recorded in Exhibits E-A to E-G.
+**Team:** Ingenious · **Project:** Meeting-to-Task Assistant for Student Organizations (planned as a backend only; built as a backend plus an iPhone app)
+**Status:** The [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026) section was checked against the repository on November 11, 2026. Parts 1 to 4 are the original design, written before any code existed. They are v4 — revised after three rounds each of independent technical review (Goldfish 7) and implementation-readiness review (Goldfish 8), then checked against the E-J v2 Amendments. The review record is [Review Audit](https://github.com/JackTaylor42/Ingenious/blob/main/docs/exhibits/Review%20Audit.md). Sources: Exhibits E-H (scope), E-I (technical proposal), E-J (acceptance criteria) and [E-J v2 Amendments](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Exhibit%20E-J%20Amendments.md), the [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md), and the design decisions recorded in Exhibits E-A to E-G.
 
-**How to read this page.** It has four parts, written for different readers:
+**This page was the planning document the team gave to coding agents, and it is kept here as history.** Most of its design was not built. The team built a smaller system: manual Zoom steps instead of a webhook, no queue or workers, no vector search, and an iPhone app. The **As built** section comes first and says what exists. Each section of the design carries a note that says whether it was built.
+
+**How to read this page.** It has an As built section, then four parts of original design, written for different readers:
 
 | Part | Reader | What it answers |
 | --- | --- | --- |
+| As built | Anyone | What exists now, and which parts of the design were built, partly built, or not built? |
 | 1. Elevator Pitch | Anyone | What is this and why does it exist? |
 | 2. Technical Plan | A teammate or instructor skimming the design | What are the main pieces, and how do they fit together? |
 | 3. Alternatives | A reviewer asking "why this way?" | What did we reject, and why? |
 | 4. Detailed Implementation | A developer (or coding agent) building it | Exactly what to build: tables, endpoints, messages, algorithms, tests |
 
-**Labels used throughout.**
+---
+
+# As built (checked against repo commit fa74cc3, November 11, 2026)
+
+This section says what exists in the repository: the service in [`core/`](https://github.com/JackTaylor42/Ingenious/tree/main/core) and the iPhone app in [`frontend/`](https://github.com/JackTaylor42/Ingenious/tree/main/frontend). Where it disagrees with Parts 1 to 4, this section is right. To build and run the project, see [Getting Started](Getting-Started). For the screens, see [View UI/UX](View-UI-UX). The endpoints are specified in [`core/API usage.md`](https://github.com/JackTaylor42/Ingenious/blob/main/core/API%20usage.md). That file still lists a field `api_meeting_id` for registering a meeting; the code no longer uses it.
+
+## What the system is
+
+Ingenious Meetings is a native SwiftUI iPhone app (iOS 26) and a FastAPI service that the app calls over HTTPS. People create accounts, sign in, and create or join student organizations. Each organization has one Leader, any number of Executives, and Members. An executive registers a Zoom meeting. After it ends, an executive picks the ended Zoom session in the app, and the service saves Zoom's own meeting summary (Meeting Summary with AI Companion). In a second manual step, a language model turns that summary into topics, decisions and new tasks tied to the responsible people. Tasks can also be created and edited by hand, and every change is kept as a history snapshot. Each meeting and task is visible to Everyone in the organization or to Executives only. The Ask tab streams a chat answer, but the chat cannot look up the organization's meetings or tasks. Nothing runs on its own: there is no Zoom webhook, message queue, worker process, embedding or vector search. One Granian process serves every request.
+
+## Components and calls
+
+```mermaid
+flowchart LR
+    App["iPhone app<br/>(SwiftUI, iOS 26)"]
+    API["Back end service<br/>(FastAPI on Granian)"]
+    DB[("PostgreSQL 18<br/>nine tables, no extensions")]
+    Files["Server folders<br/>Zoom summaries (.md)<br/>AI summaries (.json)"]
+    ZoomOAuth["Zoom OAuth<br/>(sign-in page, token endpoint)"]
+    ZoomAPI["Zoom REST API"]
+    Models["Model providers<br/>(Cerebras, Groq, Mistral AI,<br/>NVIDIA, OpenRouter)"]
+    Weather["Open-Meteo<br/>(demo weather tool)"]
+
+    App <-->|"HTTPS POST, JSON: user_id, args, bearer ticket<br/>(/chat replies as a text stream)"| API
+    App -->|"opens Zoom sign-in page"| ZoomOAuth
+    ZoomOAuth -->|"code, to /oauth/zoom/callback"| API
+    API -->|"redirect to the app"| App
+    API <-->|"plain SQL"| DB
+    API <-->|"read and write files"| Files
+    API -->|"exchange and refresh tokens"| ZoomOAuth
+    API -->|"meetings, past sessions, meeting summary"| ZoomAPI
+    API -->|"summary extraction and chat"| Models
+    API -->|"chat tool call"| Weather
+```
+
+The app is the only client. There are 39 routes in `core/main.py`: 38 are `POST` and one is the Zoom redirect (`GET`).
+
+## One request, step by step
+
+Every call except sign-up, sign-in and the Zoom redirect has the same shape. As an example, an executive opens the Tasks tab and the app sends `POST /tasks/list`.
+
+1. **Request.** The app sends JSON `{"user_id": <number>, "args": {...}}` with the header `Authorization: Bearer <ticket>`. The ticket came from `POST /users/login`, and the app keeps it in memory only.
+2. **Ticket check** (`parse_api_request` in `core/utils/verify/verify.py`). The service checks the JSON shape, hashes the ticket with SHA-256, and compares it with the one `sessions` row for that user. A missing, wrong, replaced or expired ticket gets 401. For a good ticket, the expiry moves to one hour from now, and that is saved before any other work.
+3. **Role check.** The handler reads the caller's current role in the named organization from the database (`belongs`, plus `organizations.leader_id` for Leader) and compares it with the least role the action needs. The role never comes from the ticket or the app. For reads, the handler then keeps only the items that role may see.
+4. **Work and reply.** The handler runs plain SQL on a pooled connection. Changes take a lock on the organization row first. The reply is JSON (200 or 201), an empty 204, or `{"detail": "..."}` with an error status. Role and visibility failures answer 422, so a hidden item and a missing item look the same.
+
+## Data tables
+
+`core/db/create.sql` creates nine tables and no extensions. It also seeds one admin user and one organization.
+
+| Table | What it holds |
+| --- | --- |
+| `users` | Accounts: unique username, first and last name, scrypt password hash, sign-up time. |
+| `sessions` | One row per signed-in user: SHA-256 hash of the bearer ticket, start time, end time. A new login replaces the row. |
+| `credentials` | A user's Zoom connection: Zoom user ID, access token, refresh token, expiry. Users who connect the same Zoom account share one token pair. |
+| `organizations` | Organization name, `leader_id`, registration time. |
+| `belongs` | Membership: user, organization, and stored position (`Member` or `Executive`). The Leader is the user in `organizations.leader_id`, stored as `Executive`. |
+| `meetings` | One registered Zoom meeting: title, Zoom number, optional occurrence ID, join link, scheduled time, the chosen session's UUID and actual start (set after it ends), visibility, `transcript_status` and `summary_status` (each `pending`, `ready` or `error`), and the user who registered it. |
+| `tasks` | A task's stable ID and its organization. |
+| `tasks_history` | One complete snapshot per change: name, status (`incomplete` or `complete`), visibility, overview, due date, to-dos, assignees, time, and its source, which is a meeting or a manual editor. The snapshot with the highest ID is the task's current state. |
+| `messages` | Each user's saved chat messages (human, AI and tool), in order. |
+
+The two summaries are files, not rows. Both are named by meeting ID: Zoom's summary is a `.md` file in the folder named by `TRANSCRIPT_DIRECTORY`, and the AI summary (topics, decisions, people mentioned, tasks not applied) is a `.json` file in the folder named by `SUMMARY_DIRECTORY`. The Zoom tokens are plain text columns; the code has no encryption step.
+
+## From a Zoom meeting to tasks
+
+1. **Connect Zoom** (any signed-in user). The app opens Zoom's sign-in page. Zoom redirects to the service (`GET /oauth/zoom/callback`), which redirects on to the app. The app checks its `state` value and sends the code to `POST /zoom/connect`. The service swaps the code for tokens, asks Zoom who the user is, and saves the tokens in `credentials`. It refreshes a token when less than a minute is left. If Zoom rejects the refresh, the saved connection is deleted and the call answers 403 "Zoom authorization required."
+2. **Register** (saving the meeting needs Executive or Leader). `POST /zoom/meeting/check` takes the Zoom meeting number and asks Zoom for the meeting. It accepts only a scheduled meeting hosted by the connected Zoom account, not a personal meeting room; for a recurring meeting it lists the occurrences. `POST /zoom/meeting/add` saves the `meetings` row with a title and a visibility. An organization can have only one not-yet-held meeting per Zoom number.
+3. **Pick the ended session and save Zoom's summary** (Executive or Leader). `POST /zoom/meeting/sessions` lists the completed sessions of that Zoom number, from the start of last month to now, that the connected account hosted. The executive picks one. `POST /zoom/meeting/transcript` links that session to the meeting, fetches Zoom's meeting summary for it, saves it as the `.md` file, and sets `transcript_status` to `ready`. Despite the route and column name, this is Zoom's summary text, not the transcript. A session can be linked to only one meeting in an organization, and a meeting whose AI summary is already `ready` is refused with 409.
+4. **Create the summary and tasks** (Executive or Leader). `POST /meetings/summary` takes the meeting ID and the caller's time zone, and needs `transcript_status` to be `ready`. The service gives a model the saved Zoom summary, the meeting date in that time zone, and the organization's member list, with one submission tool and no chat history. It checks the result, creates each task as a new incomplete task with the meeting's visibility and a first snapshot that names the meeting as its source, writes the AI summary file, and sets `summary_status` to `ready`. It never matches a task to an existing one. In an Executives-only meeting, a task assigned to an ordinary Member is not created; it is listed under "not applied" in the summary instead. Each model attempt has a 120 second limit. The service tries the configured providers in weighted random order and moves on only if one failed before producing output.
+5. **Every step is manual.** There is no automatic processing, polling or retry. A step that fails part-way sets its status to `error`, and an executive runs it again. A guard inside the server process stops two runs for the same meeting at once (409).
+
+## Roles and visibility
+
+| Role | How a person gets it | What they can do |
+| --- | --- | --- |
+| Member | Joins an organization with `/organizations/add-member`. There is no approval step. | Read the roster, and the meetings and tasks visible to Everyone. Leave the organization. |
+| Executive | A Leader promotes a Member. | What a Member can, plus read Executives-only items; register meetings; fetch the Zoom summary and create the AI summary; change meeting visibility and delete meetings; create, edit, assign and delete tasks; remove ordinary Members. |
+| Leader | Creates the organization, or is handed leadership. One per organization; stored as an Executive. | What an Executive can, plus promote and demote, transfer leadership, and delete the organization. A Leader cannot leave, or delete their account, until leadership is transferred. |
+
+Each meeting and each task is visible to **Everyone** (`all` in the database) or to **Executives only** (`executives`). The two settings are independent. A new task starts with the visibility of the meeting that made it. After that, a change to either one does not change the other, unless an executive chooses to apply a meeting's new setting to its linked tasks. The newest snapshot of a task decides who can read the task and all of its history, and a history entry names its source meeting only to people who can see that meeting. An Executives-only task can be assigned only to Executives and the Leader. Making a task Executives-only, or demoting an Executive, removes ordinary Members from the affected tasks as new snapshots. Lists leave out what the caller may not see.
+
+## What the chat does and does not do
+
+- **Does.** `POST /chat` takes `args.prompt` and streams the model's reply as server-sent events: text chunks, then `done`, or an `error` event. It keeps one conversation per user in `messages`, across all of that user's organizations, and sends the whole saved conversation back to the model with each prompt. It tries the configured model providers in weighted random order, with a 120 second limit per attempt, and allows one chat request per user at a time. Its one tool, `getWeather`, returns the current temperature at a latitude and longitude from Open-Meteo.
+- **Does not.** It cannot read meetings, tasks, summaries or the roster, so it cannot answer from the organization's records, cite sources, or say the records lack an answer. It does no search and uses no embeddings. The Ask screen's hint, "Ask about tasks, meetings, and the organization," promises more than the service does. It has no organization context, so it applies no role or visibility rules. It does not limit the length of the history it sends. No endpoint returns the saved conversation.
+
+## Designed versus built
+
+| Design element | Status | What the code shows |
+| --- | --- | --- |
+| Zoom connection (OAuth, token refresh) | Built | Authorization-code flow and refresh in `core/utils/zoom/zoom.py`. Tokens are not encrypted at rest, which the design required. There is no connection-status or disconnect endpoint. |
+| Meeting registration by the host, tied to one organization | Built | `/zoom/meeting/check` and `/zoom/meeting/add`; the Zoom host must be the connected account. |
+| Zoom "transcript ready" webhook | Not built | No webhook route in `core/main.py`. `core/README.md` says no webhook route or polling worker is registered. |
+| Transcript download | Not built | An executive picks an ended session and the service saves Zoom's meeting summary instead (`load_zoom_meeting_summary`). No transcript file is fetched. |
+| Message queue, outbox, workers, retries and leases | Not built | No RabbitMQ or `aio-pika`. The work runs inside the request. A failed step sets `error` and an executive repeats it. |
+| Summary and task extraction by a model | Partly built | A model reads Zoom's summary, not a transcript, and returns topics, decisions, people and tasks (`core/utils/harness/summary.py`). There are no per-task chunks. |
+| Matching tasks across meetings | Not built | Every extracted task becomes a new task (`handle_generate_meeting_summary` in `core/handlers/meetings.py`). |
+| Per-task versioning | Partly built | `tasks_history` keeps a full snapshot for every change, from a meeting or a manual editor. The highest snapshot ID is current. The design chose by Zoom evidence time, and no later meeting ever updates a task. |
+| Two roles and two visibility settings | Built | Checked against the database on every call (`core/utils/information/members.py`). A Leader role was added. |
+| Leadership transfer, leaving, member removal (Stretch) | Built | `/organizations/transfer-leadership`, `/organizations/leave` and `/organizations/remove-member`. |
+| Embeddings, pgvector, permission-filtered search | Not built | No embedding code, and no extension in `core/db/create.sql`. |
+| Grounded, cited answers (RAG) | Not built | The chat has no access to meetings or tasks. There are no sources and no "not enough evidence" answer. |
+| Streaming answers | Built | The design set streaming aside (D20). `/chat` streams server-sent events. |
+| Saved conversations with bounded history (Stretch) | Partly built | History is saved per user and replayed in full. There is no token budget, no summary of old messages, and no endpoint to read it back. |
+| Processing reports, source-error entries, job lists | Not built | A meeting has only `transcript_status` and `summary_status`. |
+| UI/UX | Built | Out of scope in the design (E-H §5). The SwiftUI app in `frontend/` has four tabs: Meetings, Tasks, Ask and Organization. |
+| Accounts and sign-in | Partly built | The design used email, password and a signed token. The built system uses a username and password (scrypt) and a random ticket stored as a hash, with one session per user and a one-hour sliding expiry. |
+| API shape (`/v1`, problem+json errors, pagination) | Not built | 39 routes with no `/v1`. Errors are `{"detail": "..."}`. Lists are not paged. |
+| Stack (PostgreSQL 16 with extensions, `app/` layout, uvicorn, `aio-pika`, React Native) | Not built | PostgreSQL 18 with no extensions; code in `core/`; Granian; LangChain model runners; a native SwiftUI app. Versions are in [Getting Started](Getting-Started). |
+| Bare-metal Ubuntu with systemd, no containers | Built | One unit, `core/ingenious.service`, and no containers. |
+
+---
+
+**Labels used in Parts 1 to 4.**
 
 - **Settled** — approved in E-H / E-I / E-J.
 - **Default (DD-n)** — a value this page chooses for something E-I left open (timeouts, completion states, and so on). Each default is listed in [§4.13](#413-defaults-chosen-for-open-items) and can be changed by configuration or a one-line edit. *They need a team sign-off.*
@@ -23,15 +140,21 @@
 
 # Part 1 — Elevator Pitch
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 Student organizations make their decisions in Zoom meetings, but members who miss a meeting, or simply forget what was agreed, have nothing reliable to go back to. Our app connects to each meeting host's Zoom account and, when a registered meeting ends, automatically turns its transcript into a plain-language summary and a list of tasks tied to the people responsible. Every summary and task follows the organization's own rules: executives see everything, while ordinary members see only what the club has opened up to everyone. Members can then ask the app a question in everyday language and get an answer drawn only from the meetings and tasks they are allowed to see; when the records don't contain the answer, it says so instead of guessing.
 
 ---
 
 # Part 2 — Technical Plan
 
+*Original design; mostly not built as described. Each section below has its own note. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 ## 2.1 What we are building (and not building)
 
-This delivery is a **backend**: it receives Zoom's "transcript ready" signal, processes the transcript with a language model, stores the results under strict access rules, and answers questions from permitted records. The mobile app will be a client of this backend later; *no screens, navigation, or streaming interface are built now* (E-H §5). Success is judged by backend requests, results, and errors (E-J F72).
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
+In the original plan, this delivery was a **backend**: it would receive Zoom's "transcript ready" signal, process the transcript with a language model, store the results under strict access rules, and answer questions from permitted records. The mobile app was to be a client of this backend later; *no screens, navigation, or streaming interface were to be built* (E-H §5). Success was to be judged by backend requests, results, and errors (E-J F72). As built, the project also has an iPhone app and a streaming chat endpoint, and it has no webhook, transcript download or record-based answers.
 
 | Tier | What it delivers | Story Map cards |
 | --- | --- | --- |
@@ -41,9 +164,11 @@ This delivery is a **backend**: it receives Zoom's "transcript ready" signal, pr
 
 **Deferred scope variance (DD-21).** E-I and E-J describe leadership transfer, leave and removal rules (F13–F15, F22) and bounded conversation history (F59–F65) as settled behavior. The Story Map deliberately places them **below the MVP line** (SM-14 to SM-16). This page specifies them in full, but the build does not have to ship them; the team accepts that variance explicitly, and the leadership invariants (one leader, who is an executive, who cannot be demoted through the executive-list endpoint) are tested in the MVP regardless.
 
-**Not built, by design (E-H §5):** UI/UX; Google Calendar; availability heat maps; Zoom meeting creation or cancellation; standalone transcript upload; push notifications and reminders; group management; a full membership-management interface; shared meetings or tasks across organizations; keyword (BM25) or hybrid ranking.
+**Out of scope in the original plan (E-H §5):** UI/UX (an iPhone app was built anyway); Google Calendar; availability heat maps; Zoom meeting creation or cancellation; standalone transcript upload; push notifications and reminders; group management; a full membership-management interface; shared meetings or tasks across organizations; keyword (BM25) or hybrid ranking.
 
 ## 2.2 The system at a glance
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 ```mermaid
 flowchart LR
@@ -76,6 +201,8 @@ Two outside services are called only from workers: **Zoom** (to fetch the transc
 
 ## 2.3 Seven design ideas that explain most of the system
 
+*Original design; built only in part. Ideas 1 to 3 hold in the built system. Ideas 4 to 7 were not built. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 1. **The backend does all AI.** The phone only sends requests and shows results (E-C; Alternatives D1).
 2. **One organization owns every record.** A meeting, its transcript, its tasks and its chunks all belong to exactly one organization; nothing is shared across organizations.
 3. **Two roles, two visibility settings.** Members are *executives* or *ordinary*; meetings and tasks are *executive-only* or *everyone-in-the-organization*. Meeting visibility and task visibility are **independent**, so a task can be open to everyone even if the meeting it came from is executive-only.
@@ -85,6 +212,8 @@ Two outside services are called only from workers: **Zoom** (to fetch the transc
 7. **Work out who a chunk belongs to before making it searchable.** A chunk is embedded and retrievable only after its task identity and visibility are resolved, so a chunk can never be found by someone who shouldn't see its task.
 
 ## 2.4 The life of a meeting (ingestion)
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 ```mermaid
 sequenceDiagram
@@ -130,6 +259,8 @@ Download and summarization each get **three attempts total, with five seconds be
 
 ## 2.5 How a question gets answered (MVP)
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 ```mermaid
 flowchart TD
     Q1["Member asks a question<br/>(request service saves a job)"] --> Q2["Agent queue"]
@@ -152,6 +283,8 @@ Three details matter. **Permission filtering happens before ranking**, so a rest
 
 ## 2.6 Who can see what
 
+*Original design; built only in part. The roles and the two visibility settings are built, with a Leader role added. Processing reports, chunks and saved answers are not. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 | Object | Governed by | Executive of the org | Ordinary member of the org | Not a member |
 | --- | --- | --- | --- | --- |
 | Full transcript, full meeting summary, source-error entry, processing report | The **meeting's** visibility | See both visibilities | Only if the meeting is *everyone* | Never |
@@ -166,6 +299,8 @@ Three details matter. **Permission filtering happens before ranking**, so a rest
 Role and membership are checked on **every read** against the *current* database state, so promotions, demotions and departures take effect on the next request. Executive status is per organization: being an executive elsewhere grants nothing here. Only executives of the owning organization can change meeting or task visibility or assign people; ordinary members can never be assigned an executive-only task, and an automatic process can't loosen visibility to make an assignment fit.
 
 ## 2.7 When things go wrong
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 | What fails | What happens | What the person sees |
 | --- | --- | --- |
@@ -187,19 +322,25 @@ Role and membership are checked on **every read** against the *current* database
 
 ## 2.8 Technology choices (summary)
 
-| Concern | Choice | Status |
-| --- | --- | --- |
-| Backend language and API | Python 3.12+ with FastAPI (async) and Pydantic v2 for request parsing | Draft recommendation (E-I); latest-toolchain rule from the course `AGENTS.md` |
-| Database | PostgreSQL 16+ with the pgvector extension, accessed with `psycopg` 3 and **plain SQL (no ORM)** | PostgreSQL + pgvector: E-I draft. No-ORM: **course rule** |
-| Queue and workers | RabbitMQ with **plain asyncio consumers (`aio-pika`)**; retries via broker-side delay queues | "Use real queues" is **settled**. The consumer library is a **default**: it replaces E-I's draft Celery to follow the course's lightweight / native-async rules |
-| Zoom integration | OAuth 2.0 (authorization code), webhooks, Cloud Recording API | Settled direction |
-| LLM / embeddings | One small module of `async` functions per configured provider; **no model or provider named here** | Settled (model-neutral) |
-| Future mobile client | React Native with Expo | Draft recommendation; not built now |
-| Deployment | **Bare-metal Ubuntu, systemd services; no containers** | **Course rule**; hosting provider left open (DD-13) |
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
+The last column was added later and shows what was built.
+
+| Concern | Choice | Status | As built |
+| --- | --- | --- | --- |
+| Backend language and API | Python 3.12+ with FastAPI (async) and Pydantic v2 for request parsing | Draft recommendation (E-I); latest-toolchain rule from the course `AGENTS.md` | Python 3.12+ and FastAPI, served by Granian. Request bodies are parsed by hand in `parse_api_request`; Pydantic types appear only in the summary tool. |
+| Database | PostgreSQL 16+ with the pgvector extension, accessed with `psycopg` 3 and **plain SQL (no ORM)** | PostgreSQL + pgvector: E-I draft. No-ORM: **course rule** | PostgreSQL 18 with no extensions, so no pgvector. `psycopg` 3 and plain SQL with no ORM, as designed. |
+| Queue and workers | RabbitMQ with **plain asyncio consumers (`aio-pika`)**; retries via broker-side delay queues | "Use real queues" is **settled**. The consumer library is a **default**: it replaces E-I's draft Celery to follow the course's lightweight / native-async rules | Not built. There is no queue and there are no workers. |
+| Zoom integration | OAuth 2.0 (authorization code), webhooks, Cloud Recording API | Settled direction | OAuth 2.0 (authorization code) and Zoom REST calls for meetings, past sessions and the meeting summary. No webhook and no Cloud Recording API. |
+| LLM / embeddings | One small module of `async` functions per configured provider; **no model or provider named here** | Settled (model-neutral) | LangChain model runners for five providers, listed in `core/utils/harness/runners.toml`. No embeddings. |
+| Future mobile client | React Native with Expo | Draft recommendation; not built now | Built, as a native SwiftUI app for iOS 26 in `frontend/`, not React Native. |
+| Deployment | **Bare-metal Ubuntu, systemd services; no containers** | **Course rule**; hosting provider left open (DD-13) | Bare-metal Ubuntu with one systemd service, `ingenious.service`. No containers. |
 
 **Course rules.** The course's `AGENTS.md` requires flat, lightweight code with no enterprise abstractions, dependency injection or ORM/DTO wrappers; native async and structured concurrency instead of legacy thread queues; atomic upserts; and bare-metal Ubuntu with **no Docker or other containers**. Where E-I's draft recommendations (Celery) or an earlier draft of this page (container-based deployment, an ORM) conflicted, the course rules won. Why each choice beat its alternatives is in **Part 3**.
 
 ## 2.9 How the build is sequenced
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 Sprint order follows the Story Map's dependency chain: **SM-06 and SM-01 → SM-02 → SM-03 → SM-04 → SM-05** (Skeletal), then recovery and task identity (SM-07, SM-08), then executive controls and tracking (SM-09, SM-10), then RAG (SM-11 → SM-12 → SM-13). The first technical checkpoint is a *real* Zoom authorization → registered meeting → transcript-ready notice → successful transcript retrieval with one real host, **before** any extensive AI work, because successful OAuth does not prove the host has a transcript to fetch (E-I; E-J F07). Section 4.12 gives the card-by-card order and each card's "done" check.
 
@@ -208,12 +349,42 @@ Sprint order follows the Story Map's dependency chain: **SM-06 and SM-01 → SM-
 
 # Part 3 — Alternatives
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
+The table below the provenance tags says what became of each decision.
+
 This part records the major architectural decisions, what we chose, and **at least two alternatives rejected for each**, with the reason. Every decision carries a provenance tag so the page never claims more than the team actually did:
 
 - **[Team]** — the team weighed this in its design sessions with the AI assistant (Exhibits E-C, E-H, E-I and the sessions behind them) and chose the option shown. The rejected options were discussed or ruled out there.
 - **[Evaluated here]** — the team has not yet ruled on this; E-I only recommended a technology as a draft. These alternatives were weighed while writing this page and **need a team sign-off**.
 - **[Set aside]** — not rejected for the product as a whole, but outside this delivery's scope (E-H §5).
 - **[Course rule]** — fixed by the course's `AGENTS.md` template (for example, no containers, no ORM), so it is not the team's discretionary choice.
+
+**What became of each decision (as built).** The decisions below are the plan's. This table checks each one against the code.
+
+| Decision | Status | What was built |
+| --- | --- | --- |
+| D1 Where the AI runs | Built | All AI runs on the back end (summary extraction and chat). The app only sends requests and shows results. |
+| D2 Where meeting content comes from | Not built | There is no webhook and no transcript. The service saves Zoom's meeting summary, which is the first rejected alternative, and an executive fetches it by hand. |
+| D3 How a meeting is tied to an organization | Built | An executive registers a Zoom meeting in one chosen organization, and the Zoom host must be the connected account. There are no notices to route. |
+| D4 The access-control model | Built | Two stored positions and two visibility settings. A Leader is shown as a third role, stored as an Executive. |
+| D5 Do tasks inherit visibility? | Built | A task has its own visibility, in its newest snapshot. A new task starts with its meeting's visibility. |
+| D6 How background jobs are carried | Not built | There are no background jobs. The work runs inside the request. |
+| D7 How many workers | Not built | There are no workers. |
+| D8 Moving a job from saved to queued | Not built | There is no outbox and no queue. |
+| D9 Retry policy | Not built | There are no automatic retries. A failed step sets `error` and an executive runs it again. |
+| D10 Duplicate transcripts | Partly built | A Zoom session can be linked to only one meeting in an organization, and a meeting with a finished AI summary cannot fetch again. |
+| D11 Keeping confidential detail out of task chunks | Not built | There are no chunks. |
+| D12 When a chunk becomes searchable | Not built | There are no chunks, embeddings or search. |
+| D13 How retrieval ranks and filters | Not built | There is no retrieval. |
+| D14 When permissions are checked for an answer | Not built | The chat does not read records. Every other call checks the role when it runs. |
+| D15 Current task facts in answers | Not built | The chat does not read tasks. |
+| D16 What decides a task's current state | Partly built | Every change is a new snapshot and nothing is overwritten. The snapshot with the highest ID is current, which is the processing order that D16 rejected. |
+| D17 Conversation history in answers | Partly built | The conversation is saved per user and sent in full. There is no token budget and no summary of old messages. |
+| D18 How tasks are matched across meetings | Not built | Every extracted task is a new task. |
+| D19 Technology stack | Partly built | FastAPI, `psycopg` with plain SQL, and bare-metal Ubuntu with systemd were built. RabbitMQ, `aio-pika`, pgvector and React Native were not. See [2.8](#28-technology-choices-summary). |
+| D20 How answers are delivered | Not built | The plan chose a queued job and set streaming aside. The chat streams server-sent events, and there is no queue. |
+| D21 Signing members in | Partly built | Username and password give a random ticket with a one-hour sliding expiry. There is no email and no signed token. |
 
 ## D1 · Where the AI runs — [Team]
 **Chosen:** all AI processing (summarizing, matching, embedding, answering) runs on the backend; the phone is only an interface.
@@ -393,6 +564,8 @@ Sign-in is a supporting step, not a counted feature (E-E). **Chosen:** email + p
 
 # Part 4 — Detailed Implementation
 
+*Original design; mostly not built as described. Each section below has its own note. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 This part is written so a developer or coding agent can build the backend **without asking further questions**. It is organized so each Story Map card can be built from a handful of sections:
 
 | Card | Build from sections |
@@ -416,6 +589,8 @@ This part is written so a developer or coding agent can build the backend **with
 
 ## 4.1 Stack and repository layout
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).* The stack that was built is listed in [Getting Started](Getting-Started).
+
 ### 4.1.1 Course constraints this design follows
 
 The course's `AGENTS.md` template fixes several choices. **They override the earlier "draft recommendations" in E-I** (for example Celery) and shape everything below:
@@ -433,6 +608,8 @@ The course's `AGENTS.md` template fixes several choices. **They override the ear
 
 ### 4.1.2 Libraries (use current idioms; avoid legacy patterns)
 
+*As built: Granian replaces `uvicorn`, and PostgreSQL 18 with no extensions replaces PostgreSQL 16 with four. There is no RabbitMQ, `aio-pika`, `pgvector` package, migration runner, `cryptography`, `argon2-cffi`, `PyJWT`, `pydantic-settings`, `email-validator` or `jsonschema`; passwords use `hashlib.scrypt`. Model calls go through LangChain and its provider packages. The test tools are `pytest`, `pytest-asyncio` and `pytest-cov`, with no linter or type checker. The locked versions are in [Getting Started](Getting-Started), section 3.*
+
 | Layer | Use | Notes |
 | --- | --- | --- |
 | Language | Python 3.12+ | Full type hints with the modern union operator; `match`; `datetime.UTC`. |
@@ -448,6 +625,8 @@ The course's `AGENTS.md` template fixes several choices. **They override the ear
 | Lint / format | `ruff` (lint + format), `mypy --strict` on `app/` | |
 
 ### 4.1.3 Repository layout
+
+*As built: the service is in `core/` (`main.py`, `handlers/`, `utils/`, `db/create.sql`, `bin/`, `test/` and the systemd unit `ingenious.service`) and the iPhone app is in `frontend/`. There is no `app/` package, `sql/migrations/`, `workers/` or `deploy/` folder.*
 
 ```
 meeting-assistant/
@@ -488,6 +667,8 @@ meeting-assistant/
 ```
 
 ## 4.2 Configuration
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).* The variables the built service reads are in [Getting Started](Getting-Started), section 4.
 
 All configuration is read from environment variables through one `Settings` object. **Secrets live only in the environment (or the host's secret store), never in code, logs, queue messages or API responses.** Provider and model names are *configuration*, deliberately not named in this document.
 
@@ -546,6 +727,8 @@ All configuration is read from environment variables through one `Settings` obje
 
 ## 4.3 Conventions
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 - **IDs** are UUIDs (`gen_random_uuid()`), except `outbox.id` and `task_versions.processing_seq`, which are monotonic integers.
 - **Timestamps** are `timestamptz`, stored and returned in UTC as ISO-8601 with `Z` (for example `2026-10-21T18:30:00Z`). Dates without times (task due dates) are `YYYY-MM-DD`.
 - **JSON** uses `snake_case` keys and lowercase snake enums (for example `executive_only`).
@@ -571,6 +754,8 @@ All configuration is read from environment variables through one `Settings` obje
 - **Transactions.** A router handler or a worker step runs inside one `async with conn.transaction()` unless §4.8–4.9 says otherwise. Anything described as "together" or "atomically" is one transaction.
 
 ## 4.4 Data model
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 Tier tags show which card first needs the table (migration staging is described at the top of Part 4). **Migration `0001` creates the tables first and adds the circular foreign keys afterwards with `ALTER TABLE … ADD CONSTRAINT`** (`tasks.current_version_id` ↔ `task_versions`, and `tasks.origin_chunk_id` ↔ `task_chunks.task_id`), and creates the sequence `task_version_seq` before `task_versions`. **Every `created_at`, `joined_at` and `received_at` column has `DEFAULT now()`.** Columns marked 🔒 are encrypted at rest.
 
@@ -931,6 +1116,8 @@ Primary key `(chunk_id, embedding_model)`. **Why no fixed dimension and a model 
 
 ## 4.5 The authorization module (`app/authz.py`) — SM-06, SM-09
 
+*Original design; built only in part. The role and visibility rules are built, in `core/utils/information/members.py`, not in `app/authz.py`. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 **One module, called by every read and write.** No router, worker or service may decide access by itself. Every function reads the **current** `memberships` row — nothing is cached between requests and nothing is read from the token.
 
 ### 4.5.1 The two rules everything reduces to
@@ -986,6 +1173,8 @@ Executive status and leadership are **per organization**.
 **Expected HTTP outcomes (the role-matrix tests assert these).** A by-ID read the caller may not see → **404**; a list → **200** containing only visible items (possibly empty); an organization-path request by a non-member → **403 `NOT_A_MEMBER`**; an action the caller can see but may not perform → **403**; a *meeting-governed* sub-resource (transcript, summaries, jobs, reports, chunks) of a meeting the caller cannot see → **404**.
 
 ## 4.6 External integrations
+
+*Original design; built only in part. Zoom OAuth with token refresh is built, and model calls are built through LangChain. The webhook, the transcript download and the embedding calls are not. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 ### 4.6.1 Zoom OAuth and token handling — SM-01 (`services/zoom.py`)
 
@@ -1103,6 +1292,8 @@ One small module wraps whichever endpoint is configured (F03-S02). It is a plain
 Tests replace these four functions with deterministic fakes using `pytest`'s `monkeypatch`. Every prompt's system message **begins with a marker line** `[[KIND:extract]]`, `[[KIND:match]]`, `[[KIND:track]]`, `[[KIND:answer]]` or `[[KIND:history]]`; the fake `extract_json`/`complete` dispatch on it, and the fake `embed` maps text to a stable vector — so no test needs a network or a paid key.
 
 ## 4.7 API contracts
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).* The built endpoints are in [`core/API usage.md`](https://github.com/JackTaylor42/Ingenious/blob/main/core/API%20usage.md).
 
 Base path `/v1`. All bodies are JSON. Unless stated, `Authorization: Bearer <token>` is required (§4.3). Error bodies and the 403/404 rules follow §4.3; codes are in §4.10. **Every list returns `{"items": [...], "next_cursor": ...}`** (§4.3).
 
@@ -1234,6 +1425,8 @@ Two unauthenticated endpoints outside `/v1`. **`GET /healthz` — liveness:** `2
 
 
 ## 4.8 Queues, workers and job reliability — SM-03, SM-04, SM-07, SM-13
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 ### 4.8.1 Topology and message contracts
 
@@ -1430,6 +1623,8 @@ UPDATE attempt_count = attempt_count + 1, status = 'running',
 | Whole summarization job | `completed_steps` records finished steps; a retry skips them and **reuses the saved extraction** instead of calling the LLM again (F33-S01) |
 
 ## 4.9 Pipelines, step by step
+
+*Original design; built only in part. Summary extraction (4.9.C and 4.9.D), manual task changes (4.9.F and 4.9.H) and the leadership rules (4.9.I) exist in a different form. The webhook, download, matching, retrieval and recovery pipelines were not built. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 ### 4.9.A Receiving the Zoom notice — SM-03 (request service)
 
@@ -1707,6 +1902,8 @@ These are the only ways to move a *terminal* job or registration. The first and 
 
 ## 4.10 Error codes
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 **HTTP API errors** (returned in the problem+json body, §4.3):
 
 | Code | HTTP | Meaning |
@@ -1769,6 +1966,8 @@ These are the only ways to move a *terminal* job or registration. The first and 
 
 ## 4.11 Testing and verification
 
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).* The tests that exist are in `core/test/`; see [Getting Started](Getting-Started), section 2.3.
+
 Tests are written against **E-J scenarios**, which describe behavior for *any* valid users, organizations, meetings, transcripts and tasks. So tests must **generate** their data (factories, and `hypothesis` for properties) rather than lean on fixed sample records.
 
 ### 4.11.1 Layers and fakes
@@ -1814,6 +2013,8 @@ Tests are written against **E-J scenarios**, which describe behavior for *any* v
 
 ## 4.12 Build order, deployment and "done" checks
 
+*Original design; built only in part. Deployment is bare-metal Ubuntu with systemd, but as one service, not four processes. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
+
 ### 4.12.1 Order (matches the Story Map sprints)
 
 | Sprint | Cards | Build, in this order | Done when |
@@ -1827,6 +2028,8 @@ Tests are written against **E-J scenarios**, which describe behavior for *any* v
 | *If time* | SM-14, SM-15, SM-16 | Per §4.9.I | Per their E-J scenarios |
 
 ### 4.12.2 Running it (bare-metal Ubuntu, no containers)
+
+*As built: one systemd service, `ingenious.service`, runs `core/bin/start.sh`, which starts Granian with one worker on HTTPS port 443 and terminates TLS itself. The only other service is PostgreSQL 18. There is no RabbitMQ, publisher, worker or reverse proxy. The steps are in [Getting Started](Getting-Started), section 2.1.*
 
 **Production target:** an Ubuntu 24.04 LTS server. Install the services from the distribution: `postgresql-16`, `postgresql-16-pgvector`, `rabbitmq-server`, and a TLS reverse proxy (for example `caddy`, which obtains certificates automatically for a domain you own). Python 3.12+ and the app's dependencies live in a virtual environment created with `uv` (or `python -m venv`).
 
@@ -1855,6 +2058,8 @@ Structured JSON logs carry: timestamp, level, `request_id`, route, status, `job_
 - **Re-driving stuck work.** The stuck-job sweep and the retry endpoint (§4.9.J) cover transcript, summarization and agent jobs; there is **no** backfill for task versions of tasks created before SM-10 (they gain versions when a later meeting mentions them) — a known limitation.
 
 ## 4.13 Defaults chosen for open items
+
+*Original design; not built as described. See [As built](#as-built-checked-against-repo-commit-fa74cc3-november-11-2026).*
 
 E-H and E-I deliberately left these open. **This page proposes the values below so the build can proceed without questions.** Each is configuration or a one-line change; the team should approve or amend them.
 
