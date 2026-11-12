@@ -214,7 +214,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 - **On the screen.** Cancel, the title, and Register (disabled until a meeting is chosen and its title is not blank). A **Zoom meeting** section with the meeting number (number pad) and **Find meeting**. The footer reads "The number from the Zoom invite. Finds meetings you host, past or upcoming, from the start of last month." Spaces and dashes in the number are ignored.
 - **After Find meeting.** A "Choose the meeting" list shows each match with its start time and a "Past" label for meetings already held. If exactly one matches, it is selected. If none match: "No meetings match." Once a meeting is chosen, a **Name in Ingenious** field (starting from Zoom's title) and a **Who can see this** control (Everyone by default, or Executives only) appear. If Zoom is not connected, "Zoom authorization required." appears with a Connect Zoom button, and the search runs again after connecting.
 - **By role.** Executives and the leader only. Members never reach it.
-- **Why.** E-DA SCR-03 and the StoryMap card SM-02: a meeting has one owning organization and one audience, and everything made from it inherits them. The two-step find-then-choose flow follows the server, which checks the number against the host's Zoom account. Letting the executive pick the audience at registration keeps the safe choice visible from the start.
+- **Why.** E-DA SCR-03 and the Meeting Registration card: a meeting has one owning organization and one audience, and everything made from it inherits them. The two-step find-then-choose flow follows the server, which checks the number against the host's Zoom account. Letting the executive pick the audience at registration keeps the safe choice visible from the start.
 - **Differs from the design.** The design validated a 9 to 11 digit number on Register and showed the number errors under the field. The app shows the server's sentence in the red line.
 
 ### Meeting detail
@@ -264,7 +264,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 
 - **On the screen.** Cancel, the title, and Save. The meeting's name, a control for Everyone or Executives only, and a switch **Also apply to tasks linked to this meeting**. A sentence appears when the choice changes ("Members will no longer see this meeting at all." or "Everyone in the organization will be able to read this meeting."). With the switch off: "Tasks linked to this meeting keep who can see them." With it on, a **These tasks also change** list names each task and says "Removes <names>" or "No one removed". Save works only when the audience changed, or the switch is on and the list is not empty. The list is loaded from the server before anything is saved.
 - **By role.** Executives and the leader only.
-- **Why.** E-DA SCR-09, StoryMap cards SM-06 and SM-09: visibility is the control that makes the app safe for leadership content, so the consequence is shown before Save. G-DB round 1 asked for the "also apply to tasks" choice.
+- **Why.** E-DA SCR-09 and the Role-Based Visibility, Change Meeting Visibility and Change Task Visibility cards: visibility is the control that makes the app safe for leadership content, so the consequence is shown before Save. G-DB round 1 asked for the "also apply to tasks" choice.
 - **Differs from the design.** The preview is a list of tasks and the people each change would remove. It does not repeat the full-sentence summary the mockup showed.
 
 ### Tasks (list)
@@ -299,7 +299,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 - **On the screen.** Inline title Task, then the task name and these rows: **State** (Todo or Completed; **Mark complete** or **Reopen**), **Due date** (**Edit**), **People** (**Assign**), **Overview** (**Edit**), **To-dos** (**Edit**), **History · N entries**, and, for executives and the leader, **Executive controls** with **Who can see this** and **Delete task**. Delete asks: "This permanently deletes the task and its history. Meetings it came from stay." Opening a task marks it as seen, which lowers the Tasks badge.
 - **Edit sheets.** Mark complete and Reopen act at once. Every other edit opens a sheet with Cancel and Save, and Save stays disabled until something changes: **Due date** (a calendar, and a red Clear due date), **Assign people** (checkmarks; on an executives-only task members are listed greyed under "Executives only"), **Overview**, **To-dos** (add, delete, reorder) and **Who can see this** (Everyone or Executives only; choosing Executives only says which members will be removed from the task and that the removal goes into History).
 - **By role.** Members read every field and History but see no buttons and no Executive controls.
-- **Why.** E-DA SCR-07, SCR-09 and SCR-10, StoryMap cards SM-09 and SM-10. Each field has its own action beside it, so the control sits next to what it changes. Showing the members who would be removed before Save is the rule that "changes to who can see something show a consequence line".
+- **Why.** E-DA SCR-07, SCR-09 and SCR-10 and the Change Task Visibility, Assign People to Tasks and Track Task History cards. Each field has its own action beside it, so the control sits next to what it changes. Showing the members who would be removed before Save is the rule that "changes to who can see something show a consequence line".
 - **Differs from the design.** E-DA let executives change only the assignees, and said state, due date and to-dos came from meetings. The built app also lets them edit those by hand. The Assign sheet has no search field and no Assigned/Others grouping.
 
 ### History
@@ -308,7 +308,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 
 - **On the screen.** Inline title History and the task name. Entries, newest first. The top entry carries the tag **Current**. Each entry lists only what changed: "State: Todo → Completed", "Due date: Nov 12 → Nov 14", "Overview updated", "To-dos updated", "Who can see this: Everyone", "People: Sam, Jordan". The oldest entry reads "Created: Oct 28" with a line such as "Todo · Due: Nov 12 · People: Ingenious". Under each entry is its **source**: "Edited by <name> · date" for a manual edit, or the meeting's title and date. Tapping an entry expands it to show State, Overview, Due date, To-dos and People as they were then.
 - **By role.** Anyone who can see the task can see its History.
-- **Why.** E-DA SCR-08 and SM-10 (dated versions). Showing where each change came from lets a person tell a meeting decision from a manual edit. The changes are worked out by comparing neighbouring entries.
+- **Why.** E-DA SCR-08 and the Track Task History card (dated versions). Showing where each change came from lets a person tell a meeting decision from a manual edit. The changes are worked out by comparing neighbouring entries.
 - **Differs from the design.** Close to the design. A source line "Update on Oct 14" became "From a meeting" when the title is hidden. A task's People line uses first names.
 
 ### Ask
@@ -345,7 +345,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 - **On the screen.** An **Add people** row ("Share an invite to join <organization>."). Then the sections **Leader**, **Executives** and **Members**, with "(You)" beside your own name and **Manage** on every person you may manage. **Add people** opens the iOS share sheet with a message that names the organization and the server address and says: sign in or create an account, tap Join an organization, search the name and tap Join.
 - **Manage sheet** (leader). A **Role** control (Member or Executive), with a sentence about the effect. Promoting says the person "will see executives-only meetings and tasks and can change who sees what". Demoting says they "will lose access to executives-only meetings and tasks" and lists the tasks they will be removed from, taken from the server before Save. **Transfer leadership** asks "<name> becomes the leader and you stay an executive. Only the new leader can hand it back." **Remove from organization** asks once. For an executive, Remove is greyed with "Set the role to Member and save first."
 - **By role.** The leader manages everyone but themselves. An executive manages members only and sees "Member" and Remove. A member sees names only.
-- **Why.** E-DA SCR-14 and SCR-15, SM-09 and SM-16: roles drive what each person may see, so a person's role is visible and changeable in one place. The consequence is shown before Save.
+- **Why.** E-DA SCR-14 and SCR-15 and the CRUD people, Change Membership and Remove Member and Leave cards: roles drive what each person may see, so a person's role is visible and changeable in one place. The consequence is shown before Save.
 - **Differs from the design.** Transfer leadership and Remove were Stretch in the design and are built. Add people is new: the server has no call to add another person, so the app shares an invite.
 
 ### Switch organization, Join and Create
@@ -370,7 +370,7 @@ Each section lists what is on the screen, what each role sees, why the screen is
 - **On the screen.** Your name and username. A **Zoom** section: before connecting, "Connect the Zoom account that hosts your meetings so executives can register them and fetch their summaries." and **Connect Zoom**. After connecting: a check and "Already connected to Zoom." with **Reconnect Zoom**. The button opens Zoom's own sign-in page in a web session and returns to the app. An **Account** section with **Sign out** and **Delete account** (red; asks "You will leave every organization and your chat history will be deleted.").
 - **Details.** Sign out is only here. The "connected" mark is remembered on the device for each server and user and cleared when Zoom says authorization is needed, because the server cannot report it.
 - **By role.** The same for everyone. Only executives and the leader need Zoom.
-- **Why.** E-DA SCR-16 and SM-01: the pipeline depends on the Zoom link, so the person can check and repair it. Keeping it here, and offering it again inside the Zoom actions, keeps members out of a step they do not need.
+- **Why.** E-DA SCR-16 and the Zoom Authentication and Zoom Token Renewal cards: the pipeline depends on the Zoom link, so the person can check and repair it. Keeping it here, and offering it again inside the Zoom actions, keeps members out of a step they do not need.
 - **Differs from the design.** The design made Zoom a required gate with a stand-in sign-in sheet. The built app uses Zoom's real sign-in page.
 - **The two screenshots.** The Connect Zoom state was captured on the local test server. The "Already connected to Zoom." state was captured on November 10 and matches the current code.
 
@@ -462,19 +462,19 @@ Tasks 5 to 7 were written for a Figma prototype with three task sections (Todo, 
 
 ## Flows
 
-The specification describes nine flows. This is how each fares in the built app.
+The specification describes nine flows. This is how each fares in the built app. The cards in brackets are cards on the team's Trello board.
 
 | # | Flow | Built app |
 | --- | --- | --- |
-| 1 | Connect Zoom, and repair the link later (SM-01) | Changed: from Account, or from the sheet that needs it. No gate. |
-| 2 | Register a meeting (SM-02) | Built, with find-then-choose. |
-| 3 | Read what a meeting produced (SM-03 to SM-05, SM-08) | Built. |
-| 4 | Recover a failed meeting (SM-07) | Changed: Get Zoom summary, then Create summary. |
-| 5 | See who has a task and what changed (SM-05, SM-10) | Built. |
-| 6 | Ask a question (SM-12, SM-13) | Built without sources. |
-| 7 | Decide who can see something and who is responsible (SM-09) | Built. |
-| 8 | Manage people (SM-09, SM-16) | Built, including Transfer leadership and Remove. |
-| 9 | Follow up in a conversation (SM-14, Stretch) | Not built. The server remembers the conversation, but the app shows only the current thread. |
+| 1 | Connect Zoom, and repair the link later (Zoom Authentication, Zoom Token Renewal) | Changed: from Account, or from the sheet that needs it. No gate. |
+| 2 | Register a meeting (Meeting Registration) | Built, with find-then-choose. |
+| 3 | Read what a meeting produced (Get Zoom Summary, Summary Task and Detail Extraction) | Built. |
+| 4 | Recover a failed meeting (Get Zoom Summary, Summary Task and Detail Extraction) | Changed: Get Zoom summary, then Create summary. |
+| 5 | See who has a task and what changed (Summary Task and Detail Extraction, Track Task History) | Built. |
+| 6 | Ask a question (Agent Loop, RAG, Cited Chunk Reference) | Built without sources. |
+| 7 | Decide who can see something and who is responsible (Change Meeting Visibility, Change Task Visibility, Assign People to Tasks) | Built. |
+| 8 | Manage people (CRUD people, Change Membership, Remove Member and Leave) | Built, including Transfer leadership and Remove. |
+| 9 | Follow up in a conversation (Context Compression, a Stretch Goal) | Not built. The server remembers the conversation, but the app shows only the current thread. |
 
 ## Known gaps on this page
 

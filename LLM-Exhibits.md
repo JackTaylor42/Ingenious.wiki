@@ -2,6 +2,8 @@
 
 The three items from the Scoping exercise, in one file: (1) a one-page audit table, (2) a one-page summary of each of Exhibits E-A to E-G and G-A to G-E in chronological order, and (3) the full Exhibits E-A to E-G and G-A to G-E in chronological order. The UI/UX exercise adds Exhibits E-DA, E-DB, G-DA, G-DB and G-DC to each of the three parts, after the scoping exhibits.
 
+**Card ids.** The SM-nn ids in these exhibits are the ids of the first Story Map. The Trello board now uses card names; the [Project Architecture and Features](Project-Architecture-and-Features#card-names-v1-ids-and-the-trello-board) page maps each id to its Trello card name.
+
 ## 1. Audit table: critiques, adjustments, outcomes
 
 | Exhibit Name | Key Criticisms Identified | Adjustment Made | Final Outcome |
