@@ -2,7 +2,7 @@
 
 **Ingenious Meetings** is a native iPhone app (SwiftUI, iOS 26) for the Meeting-to-Task Assistant. It runs in portrait, in light mode only, and uses the Figtree typeface. This page shows the app as built, with a screenshot of each screen, who sees what, why each screen is designed the way it is, and where the built app differs from the earlier design mockups.
 
-The page was first written when only the design mockups existed. It was updated on November 11, 2026 to match the app in the repository's `main` branch at commit `fa74cc3` ([source](https://github.com/JackTaylor42/Ingenious/tree/main/frontend/Ingenious)).
+The page was first written when only the design mockups existed. It was updated on November 11, 2026 to match the app in the repository's `main` branch at commit `fa74cc3` ([source](https://github.com/JackTaylor42/Ingenious/tree/main/frontend/Ingenious)). Since commit `62b8343` the app's files are in feature folders, with no change to what the app does; see [Frontend Layout](Frontend-Layout).
 
 - **Specification:** [Exhibit E-DA](LLM-Exhibits#exhibit-e-da-ux-interactions-specification-ios), version 9. It describes the design the app was built from.
 - **Design mockups:** [Exhibit E-DB](LLM-Exhibits#exhibit-e-db-screen-mockups-for-usability-testing-index), 242 screen files. They are listed in [Design mockups (E-DB) and what became of each](#design-mockups-e-db-and-what-became-of-each).

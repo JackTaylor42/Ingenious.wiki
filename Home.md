@@ -10,8 +10,10 @@ An iPhone app and a backend service for student organizations. An executive regi
 2. [LLM Exhibits](LLM-Exhibits) — the audit table, a one-page summary, and the full exhibits E-A to E-G and G-A to G-E, followed by the UI/UX exhibits E-DA, E-DB and G-DA to G-DC.
 3. [Project Architecture and Features](Project-Architecture-and-Features) — an As built section first (what exists now, with a diagram, the data tables, the roles and a designed-versus-built table), then the original design, kept as history: elevator pitch, technical plan, alternatives, and detailed implementation.
 4. [View UI/UX](View-UI-UX) — the UI/UX design as built: the flow map, one section per screen with screenshots, what changed from the mockups and why, the usability evidence, and the E-DB mockup index.
-5. [Team Roster](Team-Roster) — who is on the team and what each member contributed.
-6. [AGENTS.md and Honor Code and Peer-Review Pledge](AGENTS.md-and-Honor-Code-and-Peer-Review-Pledge) — the coding-agent rules for this repository and the signed pledge.
+5. [Frontend Layout](Frontend-Layout) — the app's feature folders, what each file is for, and which files each Trello card uses.
+6. [Code Review](Code-Review) — who owns and backs up each part of the code.
+7. [Team Roster](Team-Roster) — who is on the team and what each member contributed.
+8. [AGENTS.md and Honor Code and Peer-Review Pledge](AGENTS.md-and-Honor-Code-and-Peer-Review-Pledge) — the coding-agent rules for this repository and the signed pledge.
 
 ## Where the planning documents live
 

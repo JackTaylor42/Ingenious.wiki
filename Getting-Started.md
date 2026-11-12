@@ -69,7 +69,7 @@ Run every command from the repository root (the last block in step 6 changes int
 
 1. Open `frontend/Ingenious.xcodeproj` in Xcode 26. There are no Swift packages to resolve.
 2. Choose the **Ingenious** scheme and an iPhone simulator running iOS 26 (the screenshots on [View UI/UX](View-UI-UX) use the iPhone 17 Pro simulator). Press Run.
-3. On the Welcome screen, check the **Server address** field at the bottom. It starts with the team's deployed back end (`AppModel.defaultServer` in `frontend/Ingenious/AppModel.swift`), so you can use the app without running your own back end. To use a local back end, enter `http://127.0.0.1:8000`. `frontend/Ingenious-Info.plist` allows plain HTTP to local network addresses only. The address is saved on the device.
+3. On the Welcome screen, check the **Server address** field at the bottom. It starts with the team's deployed back end (`AppModel.defaultServer` in `frontend/Ingenious/App/AppModel.swift`), so you can use the app without running your own back end. To use a local back end, enter `http://127.0.0.1:8000`. `frontend/Ingenious-Info.plist` allows plain HTTP to local network addresses only. The address is saved on the device.
 4. Choose **Create account** (first name, last name, username, and a password of 8 to 20 characters with no spaces) or **Sign in**. The session ticket is kept in memory only and expires after an hour without requests.
 5. **Running on a physical iPhone.** The checked-in project is set to one team member's Apple developer team and the bundle identifier `com.jack.ingenious`. In Xcode, open the Ingenious target, Signing & Capabilities, and choose your own team. If Xcode reports that the identifier is taken, change it to one unique to your team. A real phone cannot reach `127.0.0.1` on your Mac, so it needs the deployed server or your Mac's network address.
 6. **Zoom from the app.** Connect Zoom opens a web sign-in session, so the server address must be an HTTPS address that is registered as the redirect URL in the Zoom app (section 4). The Zoom client ID is compiled into the app as `AppModel.zoomClientID`. It is public by design. If you use your own Zoom app, change that constant to your client ID.
@@ -205,12 +205,12 @@ Needed only for the Zoom features. Create a **user-managed General App** in the 
 
 1. Add these user-level scopes: `user:read:user`, `meeting:read:list_meetings`, `meeting:read:meeting`, `meeting:read:list_past_instances`, `meeting:read:past_meeting` and `meeting:read:summary`. After a scope change, each user must authorize again.
 2. Register `https://<your back end>/oauth/zoom/callback` as the OAuth redirect URL and in the allow list. Set the same value as `ZOOM_REDIRECT_URL`. For local testing, use Zoom's development credentials.
-3. Set `ZOOM_CLIENT_ID` and `ZOOM_CLIENT_SECRET` in `core/.env`, and the client ID in `AppModel.zoomClientID` in the app.
+3. Set `ZOOM_CLIENT_ID` and `ZOOM_CLIENT_SECRET` in `core/.env`, and the client ID in `AppModel.zoomClientID` in the app (`frontend/Ingenious/Zoom/ZoomActions.swift`).
 4. The meeting host needs a paid license and must have Meeting Summary with AI Companion started, manually or automatically. Participants may be on a Basic plan. End-to-end encrypted meetings are not supported. Only non-PMI scheduled meetings (one-time, or recurring with a fixed time) can be registered.
 
 ### App
 
-The app reads no environment variables and holds no secret. The two values to know are the server address, which you type on the Welcome screen, and the public Zoom client ID in `AppModel.zoomClientID`.
+The app reads no environment variables and holds no secret. The two values to know are the server address, which you type on the Welcome screen, and the public Zoom client ID in `AppModel.zoomClientID` (`frontend/Ingenious/Zoom/ZoomActions.swift`).
 
 ## 5. Where to read next
 

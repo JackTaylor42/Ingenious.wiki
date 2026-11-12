@@ -50,7 +50,7 @@ flowchart LR
     API -->|"chat tool call"| Weather
 ```
 
-The app is the only client. There are 39 routes in `core/main.py`: 38 are `POST` and one is the Zoom redirect (`GET`).
+The app is the only client. There are 39 routes in `core/main.py`: 38 are `POST` and one is the Zoom redirect (`GET`). The app's code is in feature folders; see [Frontend Layout](Frontend-Layout) for where each part lives.
 
 ## One request, step by step
 
