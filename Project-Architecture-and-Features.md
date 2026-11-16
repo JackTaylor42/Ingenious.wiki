@@ -127,30 +127,28 @@ Each meeting and each task is visible to **Everyone** (`all` in the database) or
 | Stack (PostgreSQL 16 with extensions, `app/` layout, uvicorn, `aio-pika`, React Native) | Not built | PostgreSQL 18 with no extensions; code in `core/`; Granian; LangChain model runners; a native SwiftUI app. Versions are in [Getting Started](Getting-Started). |
 | Bare-metal Ubuntu with systemd, no containers | Built | One unit, `core/ingenious.service`, and no containers. |
 
-## Card names: v1 ids and the Trello board
+## Trello cards and the Story Map
 
-Parts 1 to 4 below cite the 16 cards of the first Story Map as SM-01 to SM-16. On November 10 to 12 the team renamed, split and cut those cards on the Trello board, which now holds 23 feature cards. The Trello card names are the names to use; this table gives the current name for each v1 id. The full story is in the [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md), section 7.
+Parts 1 to 4 cite the 16 cards of the Story Map as SM-01 to SM-16. The Trello board has one card for each, named `SM-nn · <title>` exactly as in the [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md). Each card's description says what is built, with links to the code, and what is not. A card for a feature that is only partly built holds the acceptance criteria that are met, and the criteria that are not met are on a second card named `SM-nn · <title> (remaining)` in Project Backlog. That applies to SM-01, SM-04, SM-05, SM-10, SM-13, SM-14.
 
-| v1 id | v1 name | Trello card(s) |
+| Card | List | Built |
 | --- | --- | --- |
-| SM-01 | Zoom account connection | Zoom Authentication, Zoom Token Renewal, Sign-In Check on Requests |
-| SM-02 | Meeting registration & organization routing | Meeting Registration |
-| SM-03 | Zoom notice intake | cut |
-| SM-04 | Transcript download & duplicate-safe storage | Get Zoom Summary (manual pick); the rest cut |
-| SM-05 | Structured summary & task chunks | Summary Task and Detail Extraction; the remainder cut |
-| SM-06 | Role-based visibility | Role-Based Visibility (also holds the former Task and Meeting Visibility card); CRUD organization |
-| SM-07 | Resilient processing & recovery | cut |
-| SM-08 | Cross-meeting task matching | cut |
-| SM-09 | Executive controls & assignment rules | Change Meeting Visibility, Change Task Visibility, Assign People to Tasks; CRUD people (role change) |
-| SM-10 | Task tracking with dated versions | Track Task History (built part only) |
-| SM-11 | Chunk embedding | Chunk Embedding |
-| SM-12 | Permission-filtered semantic search | cut |
-| SM-13 | Grounded answering | RAG, Cited Chunk Reference; the streaming answer is on Agent Loop |
-| SM-14 | Conversation history & input budgeting | Context Compression; saved history per person is on Agent Loop |
-| SM-15 | Current-task enrichment for answers | cut |
-| SM-16 | Leadership transfer & member removal | Change Membership, Remove Member and Leave; CRUD people (transfer, remove, leave) |
-
-CRUD task, CRUD meeting and CRUD account have no v1 id.
+| SM-01 · Zoom account connection | Skeletal Product Completed | 3 of 5 criteria met |
+| SM-02 · Meeting registration & org routing | Skeletal Product Completed | All criteria met |
+| SM-03 · Zoom notice intake | Project Backlog | Not built |
+| SM-04 · Transcript download & duplicate-safe storage | Skeletal Product Completed | 1 of 13 criteria met |
+| SM-05 · Structured summary & task chunks | Skeletal Product Completed | 5 of 7 criteria met |
+| SM-06 · Role-based visibility | Skeletal Product Completed | All criteria met |
+| SM-07 · Resilient processing & recovery | Project Backlog | Not built |
+| SM-08 · Cross-meeting task matching | Project Backlog | Not built |
+| SM-09 · Executive controls & assignment rules | MVP Completed | All criteria met |
+| SM-10 · Task tracking with dated versions | MVP Completed | 4 of 8 criteria met |
+| SM-11 · Chunk embedding | Project Backlog | Not built |
+| SM-12 · Permission-filtered semantic search | Project Backlog | Not built |
+| SM-13 · Grounded answering | MVP Completed | 1 of 9 criteria met |
+| SM-14 · Conversation history & budgeting | Stretch Completed | 3 of 6 criteria met |
+| SM-15 · Current-task enrichment | Project Backlog | Not built |
+| SM-16 · Leadership transfer & member removal | Stretch Completed | All criteria met |
 
 ---
 
@@ -159,7 +157,7 @@ CRUD task, CRUD meeting and CRUD account have no v1 id.
 - **Settled** — approved in E-H / E-I / E-J.
 - **Default (DD-n)** — a value this page chooses for something E-I left open (timeouts, completion states, and so on). Each default is listed in [§4.13](#413-defaults-chosen-for-open-items) and can be changed by configuration or a one-line edit. *They need a team sign-off.*
 - **Proposed** — a draft option from E-I that is not yet approved (current-task enrichment, an incomplete-account record, the new-task visibility default). Where a Skeletal or MVP card needs one (F67), this page adopts it as a **Default (DD-n)**; the rest (F68–F70) sit in the Stretch tier.
-- **SM-nn** — the id of a v1 Story Map card that a section implements; the [card names table](#card-names-v1-ids-and-the-trello-board) gives the Trello card name for each id. Tiers: **Skeletal** (first ~6 weeks), **MVP** (end of term), **Stretch** (below the MVP line).
+- **SM-nn** — the feature card in the Story Map that a section implements. Tiers: **Skeletal** (first ~6 weeks), **MVP** (end of term), **Stretch** (below the MVP line).
 
 ---
 
