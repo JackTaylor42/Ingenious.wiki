@@ -129,26 +129,30 @@ Each meeting and each task is visible to **Everyone** (`all` in the database) or
 
 ## Trello cards and the Story Map
 
-Parts 1 to 4 cite the 16 cards of the Story Map as SM-01 to SM-16. The Trello board has one card for each, named `SM-nn · <title>` exactly as in the [Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/Story%20Map.md). Each card's description says what is built, with links to the code, and what is not. A card for a feature that is only partly built holds the acceptance criteria that are met, and the criteria that are not met are on a second card named `SM-nn · <title> (remaining)` in Project Backlog. That applies to SM-01, SM-04, SM-05, SM-10, SM-13, SM-14.
+Parts 1 to 4 cite the 16 cards of the first Story Map as SM-01 to SM-16. On November 19, 2026 the project scope was agreed again, and the [Trello board](https://trello.com/b/fvTBTzUH/ingenious) now names its feature cards as in the [current Story Map](https://github.com/JackTaylor42/Ingenious/blob/main/docs/New%20Story%20Map.md). Each card links the lines of code that implement it. [Code Review](Code-Review) lists those links by owner, and [Frontend Layout](Frontend-Layout) shows which app files each card uses.
 
-| Card | List | Built |
+This table gives the closest current card or cards for each first-map id used in Parts 1 to 4.
+
+| First-map id | First-map name | Current Trello card(s) |
 | --- | --- | --- |
-| SM-01 · Zoom account connection | Skeletal Product Completed | 3 of 5 criteria met |
-| SM-02 · Meeting registration & org routing | Skeletal Product Completed | All criteria met |
-| SM-03 · Zoom notice intake | Project Backlog | Not built |
-| SM-04 · Transcript download & duplicate-safe storage | Skeletal Product Completed | 1 of 13 criteria met |
-| SM-05 · Structured summary & task chunks | Skeletal Product Completed | 5 of 7 criteria met |
-| SM-06 · Role-based visibility | Skeletal Product Completed | All criteria met |
-| SM-07 · Resilient processing & recovery | Project Backlog | Not built |
-| SM-08 · Cross-meeting task matching | Project Backlog | Not built |
-| SM-09 · Executive controls & assignment rules | MVP Completed | All criteria met |
-| SM-10 · Task tracking with dated versions | MVP Completed | 4 of 8 criteria met |
-| SM-11 · Chunk embedding | Project Backlog | Not built |
-| SM-12 · Permission-filtered semantic search | Project Backlog | Not built |
-| SM-13 · Grounded answering | MVP Completed | 1 of 9 criteria met |
-| SM-14 · Conversation history & budgeting | Stretch Completed | 3 of 6 criteria met |
-| SM-15 · Current-task enrichment | Project Backlog | Not built |
-| SM-16 · Leadership transfer & member removal | Stretch Completed | All criteria met |
+| SM-01 | Zoom account connection | [Zoom Authentication](https://trello.com/c/eUZFpbhc/2-zoom-authentication); [Zoom Token Renewal](https://trello.com/c/NRhZncez/75-zoom-token-renewal) |
+| SM-02 | Meeting registration & organization routing | [Create/Delete/Read a Meeting](https://trello.com/c/E6ocLd7R/69-create-delete-read-a-meeting); [Create/Delete/Read an Organization](https://trello.com/c/2cNkk4Ig/70-create-delete-read-an-organization); [Join/Leave an Organization](https://trello.com/c/VUOFpyUu/72-join-leave-an-organization) |
+| SM-03 | Zoom notice intake | [Zoom Notice Intake](https://trello.com/c/edgPY7H4/87-zoom-notice-intake) |
+| SM-04 | Transcript download & duplicate-safe storage | [Get Zoom Summary](https://trello.com/c/8JeVvlHD/5-get-zoom-summary) |
+| SM-05 | Structured summary & task chunks | [Zoom Summary Task Extraction](https://trello.com/c/B3RmHuTm/71-zoom-summary-task-extraction) |
+| SM-06 | Role-based visibility | [Role-Based Visibility](https://trello.com/c/HQGcqCbC/1-role-based-visibility) |
+| SM-07 | Resilient processing & recovery | no card on the current board |
+| SM-08 | Cross-meeting task matching | no card on the current board |
+| SM-09 | Executive controls & assignment rules | [Change Task Visibility](https://trello.com/c/NRMyAW3i/80-change-task-visibility); [Change Meeting Visibility](https://trello.com/c/1g5FvNuN/94-change-meeting-visibility); [Change Member Role](https://trello.com/c/hBI91puz/95-change-member-role) |
+| SM-10 | Task tracking with dated versions | [Task History](https://trello.com/c/kv9Qbzs0/84-task-history); [Create/Delete/Read a Task](https://trello.com/c/KWoGBtSA/68-create-delete-read-a-task) |
+| SM-11 | Chunk embedding | [Chunk Embedding](https://trello.com/c/acz9AuKB/79-chunk-embedding) |
+| SM-12 | Permission-filtered semantic search | [Permission-Filtered Semantic Search (RAG)](https://trello.com/c/7IJGUduC/85-permission-filtered-semantic-search-rag) |
+| SM-13 | Grounded answering | [Embedded Agent](https://trello.com/c/SBMV1TsK/74-embedded-agent) |
+| SM-14 | Conversation history & input budgeting | [Conversation History & Input Budgeting](https://trello.com/c/jUg3pY7z/91-conversation-history-input-budgeting) |
+| SM-15 | Current-task enrichment for answers | no card on the current board |
+| SM-16 | Leadership transfer & member removal | [Leadership Transfer](https://trello.com/c/CNDBXVUe/16-leadership-transfer) |
+
+Other cards on the board: [Adding Unapplied Tasks](https://trello.com/c/U4DsHZGT/104-adding-unapplied-tasks) (Stretch Goals); [Preserve Login Status](https://trello.com/c/mwhRTJmU/105-preserve-login-status) (Stretch Goals); [Disconnect Zoom](https://trello.com/c/zK2BgDmv/106-disconnect-zoom) (Stretch Goals); [Synchronize to Google Calendar](https://trello.com/c/YD0RnW9k/107-synchronize-to-google-calendar) (MVP). [Synchronize to Google Calendar](https://trello.com/c/YD0RnW9k/107-synchronize-to-google-calendar) was added with the instructor’s permission; the first Story Map listed Google Calendar sync as out of scope.
 
 ---
 
