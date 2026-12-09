@@ -327,9 +327,3 @@ Primary owner of `core/*`; backup speaker for `frontend/*`. A card is marked **p
 - [Require current Leader authority](https://github.com/JackTaylor42/Ingenious/blob/b28dafd80cad49317897bbb6cc43cf82f8cca380/core/utils/information/members.py#L52-L57)
 - [Promote recipient to Executive](https://github.com/JackTaylor42/Ingenious/blob/b28dafd80cad49317897bbb6cc43cf82f8cca380/core/utils/db/members.py#L48-L58)
 - [Update organization Leader](https://github.com/JackTaylor42/Ingenious/blob/b28dafd80cad49317897bbb6cc43cf82f8cca380/core/utils/db/organizations.py#L121-L131)
-
-### Ben’s cards with no code yet
-
-These cards are in Project Backlog.
-
-- [Conversation History & Input Budgeting](https://trello.com/c/jUg3pY7z/91-conversation-history-input-budgeting) (Stretch Goals; Sprint 5 (Dec 1–Dec 9))
