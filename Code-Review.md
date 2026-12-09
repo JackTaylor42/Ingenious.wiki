@@ -10,12 +10,6 @@ Every code module has one primary owner and one backup speaker. Below, each memb
 **Primary** Jack \
 **Backup** Ben
 
-Where each part of the app lives, and which files each Trello card uses: [Frontend Layout](Frontend-Layout).
-
-## Jack Taylor (taylojt): the iPhone app
-
-Primary owner of `frontend/*`; backup speaker for `core/*`. A card is marked **primary** when its Trello member label is Jack. On the other cards Jack is responsible for the lines listed here, which are the ones on the card.
-
 ### Skeletal Product
 
 **[Zoom Authentication](https://trello.com/c/eUZFpbhc/2-zoom-authentication)** (primary; Sprint 1 (Oct 9–Oct 22))
