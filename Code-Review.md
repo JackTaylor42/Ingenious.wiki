@@ -347,22 +347,4 @@ Jack:
 - [Transfer confirmation and request](https://github.com/JackTaylor42/Ingenious/blob/b28dafd80cad49317897bbb6cc43cf82f8cca380/frontend/Ingenious/Organization/PeopleScreens.swift#L158-L168)
 - [Transfer API call and membership reload](https://github.com/JackTaylor42/Ingenious/blob/b28dafd80cad49317897bbb6cc43cf82f8cca380/frontend/Ingenious/Organization/OrganizationActions.swift#L123-L128)
 
-### Project Backlog
 
-These cards have no code links on Trello.
-
-[**Zoom Notice Intake**](https://trello.com/c/edgPY7H4/87-zoom-notice-intake) (Stretch Goals; Sprint 5 (Dec 1–Dec 9))
-
-Primary owner: Jack
-
-[**Adding Unapplied Tasks**](https://trello.com/c/U4DsHZGT/104-adding-unapplied-tasks) (Stretch Goals; Sprint 5 (Dec 1–Dec 9))
-
-Primary owner: Jack
-
-[**Preserve Login Status**](https://trello.com/c/mwhRTJmU/105-preserve-login-status) (Stretch Goals; Sprint 5 (Dec 1–Dec 9))
-
-Primary owner: Jack
-
-[**Disconnect Zoom**](https://trello.com/c/zK2BgDmv/106-disconnect-zoom) (Stretch Goals; Sprint 5 (Dec 1–Dec 9))
-
-Primary owner: Jack
