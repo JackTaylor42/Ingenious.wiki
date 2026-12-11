@@ -170,7 +170,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now ingenious.service
 ```
 
-Open `/docs` at your HTTPS address. If you requested a new Certbot certificate, configure Certbot to restart Ingenious after each successful renewal. [Certbot renewal configuration](https://eff-certbot.readthedocs.io/en/stable/using.html#modifying-the-renewal-configuration-of-existing-certificates)
+From your computer, open `https://YOUR_PUBLIC_IPV4/docs` in a browser. Use the server address and port your clients will connect to. If the FastAPI documentation page loads without a certificate warning, the backend is reachable over HTTPS and your browser trusts its certificate.
+
+If you requested a new Certbot certificate, configure Certbot to restart Ingenious after each successful renewal. [Certbot renewal configuration](https://eff-certbot.readthedocs.io/en/stable/using.html#modifying-the-renewal-configuration-of-existing-certificates)
 
 ```bash
 sudo /snap/bin/certbot reconfigure --cert-name ingenious \
