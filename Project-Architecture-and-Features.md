@@ -10,8 +10,6 @@ Ingenious has a SwiftUI iOS app and one FastAPI backend. The app calls the **API
 
 ## Current Implementation
 
-This section describes the implementation at commit `5d87119` and follows the revised Story Map. Two behaviors changed after the Story Map was written. Organizations now support custom roles and multiple Presidents. Meeting extraction now saves task proposals, which a user applies in a separate step. See [Getting Started](Getting-Started) for setup and [View UI/UX](View-UI-UX) for the app screens. [Story Map](https://github.com/JackTaylor42/Ingenious/blob/5d87119/docs/New%20Story%20Map.md) · [Custom roles and task proposals](https://github.com/JackTaylor42/Ingenious/blob/5d87119/core/implementation/custom_roles.md)
-
 ### API and User
 
 **Account creation and sign-in.** Users create an Ingenious account independently of Zoom. The backend normalizes usernames, enforces uniqueness, and stores passwords as salted scrypt hashes. On sign-in, it verifies the password, issues a random session ticket, and stores only the ticket’s hash in PostgreSQL. Each account has one active session, so a new sign-in replaces its previous ticket. [Account creation and sign-in](https://github.com/JackTaylor42/Ingenious/blob/5d87119/core/handlers/users.py#L27-L80) · [Password hashing](https://github.com/JackTaylor42/Ingenious/blob/5d87119/core/utils/common/credential.py#L19-L36)
@@ -77,10 +75,6 @@ This section describes the implementation at commit `5d87119` and follows the re
 ### iOS Calendar Integration
 
 **Synchronize to Google Calendar.** Ingenious uses Apple EventKit to write meetings and due dates for incomplete tasks assigned to the signed-in user. The user can select a writable Google calendar already configured on the device, and iOS synchronizes those entries with Google. Ingenious stores the event identifiers it creates so it can update the same entries on later refreshes and remove entries that no longer apply. [Calendar selection and permissions](https://github.com/JackTaylor42/Ingenious/blob/5d87119/frontend/Ingenious/Calendar/CalendarActions.swift#L55-L89) · [Event creation and reconciliation](https://github.com/JackTaylor42/Ingenious/blob/5d87119/frontend/Ingenious/Calendar/CalendarActions.swift#L97-L162)
-
-### Implementation Boundary
-
-The role-based visibility and task proposal descriptions above reflect the backend API. The checked-in iOS client still sends the earlier `all` and `executives` visibility values. Applying task proposals is currently available through the backend API. [iOS visibility values](https://github.com/JackTaylor42/Ingenious/blob/5d87119/frontend/Ingenious/Shared/SharedModels.swift#L17-L30) · [Task proposal endpoints](https://github.com/JackTaylor42/Ingenious/blob/5d87119/core/main.py#L173-L178)
 
 ## Historical Design
 
