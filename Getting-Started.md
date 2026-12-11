@@ -31,6 +31,8 @@ This creates `core/.venv` and installs the versions in `core/uv.lock`, including
 
 ### 2. Create the PostgreSQL database
 
+The default database connections are defined in `core/config.toml`. If you use a different PostgreSQL connection, copy `core/config.local.example.toml` to `core/config.local.toml` and set `DATABASE_DSN` before creating the database. For database tests, set `TEST_DATABASE_DSN` in the same file if you need to override the test database connection.
+
 Create the `ingenious` database login. When prompted, choose a password using letters and numbers. Enable pgvector in `template1` so the new application database inherits it.
 
 ```bash
@@ -80,6 +82,8 @@ chmod 600 core/secret.toml
 vim core/runner.toml
 ```
 
+Leave `SERVER_IP` blank in `core/config.local.toml` for local development. Fill it in during Step 5 when deploying to a public IP address.
+
 The checked-in `runner.toml` is an example. To use it as written, put your API key in `core/secret.toml` under the name already listed in `[runner.env]`.
 
 To use another model, set `model_provider` and `model` in `[runner]`. Choose a model that supports tool calling and a provider whose LangChain integration is installed. Update or remove the example's provider-specific settings in `[runner.options]`, `[runner.chat]`, and `[runner.summary]`. Use the last two sections for settings specific to chat or meeting summaries.
@@ -100,7 +104,7 @@ MODEL_API_KEY = "YOUR_API_KEY"
 | File | Purpose |
 | --- | --- |
 | `core/config.toml` | Shared database, port, search, and storage defaults. |
-| `core/config.local.toml` | Server settings, including HTTPS certificate paths. |
+| `core/config.local.toml` | Deployment settings, including the public server IP and HTTPS certificate paths. |
 | `core/secret.toml` | Model and Zoom credentials. Git ignores this file. |
 | `core/runner.toml` | Model settings for chat and meeting summaries. |
 | `core/toolbox.toml` | Per-request limits for individual agent tools. |
@@ -182,7 +186,7 @@ sudo /snap/bin/certbot reconfigure --cert-name ingenious \
 ### 6. Create and connect a Zoom app
 
 1. In the Zoom App Marketplace, select **Develop → Build an app → General App**. Choose **User-managed** and use the **Development** settings for testing. Your Zoom account needs developer access. [Zoom app creation instructions](https://developers.zoom.us/docs/integrations/create/)
-2. Set both **OAuth Redirect URL** and the **OAuth Allow Lists** entry to `https://YOUR_PUBLIC_IPV4/oauth/zoom/callback`. If clients connect by hostname, use that hostname in the URL, leave `SERVER_IP` unset, and add `Environment=ZOOM_REDIRECT_URL=https://YOUR_HOSTNAME/oauth/zoom/callback` to the service’s `[Service]` section. Run `sudo systemctl daemon-reload` after editing the service. [Zoom redirect configuration](https://developers.zoom.us/docs/build-flow/basic-info/oauth-info/)
+2. Set both **OAuth Redirect URL** and the **OAuth Allow Lists** entry to `https://YOUR_PUBLIC_IPV4/oauth/zoom/callback`. If clients connect by hostname, use that hostname in the URL, leave `SERVER_IP` blank, and add `Environment=ZOOM_REDIRECT_URL=https://YOUR_HOSTNAME/oauth/zoom/callback` to the service’s `[Service]` section. Run `sudo systemctl daemon-reload` after editing the service. [Zoom redirect configuration](https://developers.zoom.us/docs/build-flow/basic-info/oauth-info/)
 3. Under **Scopes**, add these user-level permissions:
 
    ```text
