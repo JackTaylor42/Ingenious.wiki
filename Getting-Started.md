@@ -258,7 +258,7 @@ It finishes with `BUILD SUCCEEDED` and leaves the app at `frontend/build/Derived
 
 ### 4. Point the app at your backend
 
-The app has no server list. The Welcome screen ends with a **Server address** field, which holds the address the app sends every request to. The app remembers what you type there between launches. The field starts out filled with the address of the team's deployed server. Replace it with your own backend's address before you create an account. Enter the scheme and host, plus a port if the server uses one, with no path and no trailing slash, because the app adds paths such as `/users/login` itself. To change the starting value, edit `defaultServer` in [`AppModel.swift`](https://github.com/JackTaylor42/Ingenious/blob/main/frontend/Ingenious/App/AppModel.swift).
+The app has no server list. The Welcome screen ends with a **Server address** field, which holds the address the app sends every request to. The app remembers what you type there between launches. No server address is built into the app, so the field starts empty with an example shown as a hint, and the sign-in button stays disabled until you enter one. Type your own backend's address before you create an account. Enter the scheme and host, plus a port if the server uses one, with no path and no trailing slash, because the app adds paths such as `/users/login` itself.
 
 For the HTTPS deployment from [step 5 of the Backend section](#5-deploy-over-https), enter `https://YOUR_PUBLIC_IPV4`, or `https://` followed by your hostname. The app uses the system's normal certificate checks and has no option to skip them. The certificate must therefore be one iOS trusts, such as the Let's Encrypt certificate that step requests, and it must cover the address you type.
 
